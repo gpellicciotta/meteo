@@ -13,6 +13,8 @@ A summarized overview of all changes, per version of this project.
 
 ---
 
+## v1.3.1-pre
+
 ## v1.3.0 [released: 2026-11-15]
 - FrontEnd: Adopted accessible light-blue fills and dark labels for dark blue, removing its contrast exceptions.
 - DevEx: Lint and format now use the running interpreter's pinned support-python instead of a global launcher.
