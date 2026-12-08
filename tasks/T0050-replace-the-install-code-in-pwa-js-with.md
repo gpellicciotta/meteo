@@ -1,6 +1,7 @@
 ---
 id: T0050
 owner: "@claude"
+session: claude-20261208-f69256
 needs: []
 branch: task/T0050-replace-the-install-code-in-pwa-js-with
 worktree: .plan/work/T0050-replace-the-install-code-in-pwa-js-with
@@ -20,14 +21,39 @@ Delete the replaced code and its tests, keeping the offline indicator and update
 Completion check: python scripts/devops.py check
 
 ## Task Execution Steps
-- [ ] **[Read]**      Read install-prompt.js, the install code in pwa.js, and tests/pwa.test.js.
-- [ ] **[Implement]** Author tests for the installable, installed, and standalone states through the shared module.
-- [ ] **[Verify]**    Run the new tests and confirm they fail before the switch.
-- [ ] **[Implement]** Switch to attachInstallPrompt and delete the replaced code.
-- [ ] **[Verify]**    Run `python scripts/devops.py check` and the update browser scenario.
-- [ ] **[Doc]**       Update CHANGELOG.md.
+- [x] **[Read]**      Read install-prompt.js, the install code in pwa.js, and tests/pwa.test.js.
+- [x] **[Implement]** Author tests for the installable, installed, and standalone states through the shared module.
+- [x] **[Verify]**    Run the new tests and confirm they fail before the switch.
+- [x] **[Implement]** Switch to attachInstallPrompt and delete the replaced code.
+- [x] **[Verify]**    Run `python scripts/devops.py check` and the update browser scenario.
+- [x] **[Doc]**       Update CHANGELOG.md.
 - [ ] **[Review]**    Obtain review approval of the finished work before completion.
 
 ## Execution Log
 - [2026-12-08] **[Doc]**
   Companion task file scaffolded at task creation.
+
+- [2026-12-08] **[Implement]**
+  Switched pwa.js to attachInstallPrompt, removed the replaced code, and precached the module in sw.js.
+  - Dismissed prompt now hides button until a new event.
+
+- [2026-12-08] **[Verify]**
+  Check and update browser scenario passed; proof recorded.
+  - 224 vitest tests, 48 unittest tests passed.
+
+- [2026-12-08] **[Verify]**
+  Recorded task outcomes.
+  - Files touched: 3.
+  - Lines touched: 127.
+  - Reopenings: 0.
+
+- [2026-12-08] **[Read]**
+  Read install-prompt.js, pwa.js, app.js usage, and tests; no install tests existed.
+
+- [2026-12-08] **[Verify]**
+  New install tests failed before the switch.
+  - 3 of 16 failed in pwa.test.js.
+
+- [2026-12-08] **[Doc]**
+  Added English and Dutch CHANGELOG entries under v1.3.1-pre.
+
