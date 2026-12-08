@@ -11,6 +11,11 @@ ended_at: —
 review: agent
 preview: none
 protocol: standard
+usage:
+  worker: {turns: 1, duration_s: 519.7, input: 88, output: 24389, cache_read: 4354009, cache_write: 99349}
+review_status: pending
+review_round: 1
+review_requested_at: "2026-12-08T09:46:46Z"
 ---
 # T0048: Replace the settings and search form controls with the shared field, checkbox, and switch components
 
@@ -55,4 +60,7 @@ Completion check: python scripts/devops.py check
 
 - [2026-12-08] **[Visual]**
   Before and after screenshots: [before start](T0048-replace-the-settings-and-search-form-controls-with/screenshots/before-start-390-light.png), [after start](T0048-replace-the-settings-and-search-form-controls-with/screenshots/after-start-390-light.png), [before settings](T0048-replace-the-settings-and-search-form-controls-with/screenshots/before-config-390-light.png), [after settings](T0048-replace-the-settings-and-search-form-controls-with/screenshots/after-config-390-light.png). More in validation-proof.md.
+
+- [2026-12-08] **[Review]**
+  Round 1 requested (mode: agent).
 
