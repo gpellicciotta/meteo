@@ -137,8 +137,8 @@ async function openSearch(page) {
 /**
  * Resize the viewport and wait until the page has handled its resize event at the new size.
  *
- * Playwright returns before the page dispatches the event, and app.js blurs a focused tooltip
- * control on resize, so a late event would steal the focus that a following keyboard step sets.
+ * Playwright returns before the page dispatches the event, so a late event could still reposition an
+ * open tooltip or steal the focus that a following keyboard step sets.
  *
  * @param {object} page - Playwright page.
  * @param {number} width - New viewport width in CSS pixels.
@@ -453,6 +453,12 @@ function measureStartLayout(page) {
     const focusedId = await page.evaluate(() => document.activeElement.id);
     const named = await page.getByRole("button", { name: "Use current location", exact: true }).count();
     check(focusedId === "btn-current-location" && named === 1, `the focused icon button is named exactly once (${focusedId}, ${named} match)`);
+    // Descriptions come from aria-describedby, and the old CSS data-tooltip and title copies are gone.
+    const described = await page.getByRole("button", { name: "Open settings", description: "Settings", exact: true }).count();
+    const langDescribed = await page.getByRole("button", { name: "Switch language", description: "Language: [EN] → NL", exact: true }).count();
+    const leftovers = await page.evaluate(() => document.querySelectorAll("[data-tooltip], button[title]").length);
+    check(described === 1 && langDescribed === 1 && leftovers === 0,
+      `the settings and language buttons expose their tooltip as a description, with no data-tooltip or title (${described}, ${langDescribed}, ${leftovers})`);
     check(problems.length === 0, `no console, page or network errors${problems.length ? `:\n${problems.join("\n")}` : ""}`);
   }
   catch (err) {

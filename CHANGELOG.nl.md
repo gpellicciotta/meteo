@@ -13,6 +13,7 @@ Een beknopt overzicht van alle wijzigingen, per versie van dit project.
 ---
 
 ## v1.3.1-pre
+- FrontEnd: De CSS- en title-tooltips van de pictogramknoppen zijn vervangen door de gedeelde tooltip, zodat schermlezers de tooltips van instellingen, installeren en taal als beschrijving voorlezen en de andere knoppen hun naam tonen.
 - FrontEnd: De meegeleverde Lexend-lettertypebestanden staan nu in de cache van de service worker, zodat het lettertype offline werkt.
 - FrontEnd: Het meegeleverde ontwerpsysteem staat nu op v0.6.0, met het lettertype Lexend, de focusgloed en vernieuwde componenten- en bannerafstanden.
 - FrontEnd: Het zoekveld en de keuzelijsten en selectievakjes van de instellingen gebruiken nu de gedeelde veld- en selectievakjecomponenten, met dezelfde labels, id's en bewaarde waarden.

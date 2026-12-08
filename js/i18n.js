@@ -94,8 +94,8 @@ export async function setLang(lang) {
  * Elements with [data-i18n-html] have their innerHTML set instead (for
  * strings that contain safe, controlled HTML such as <kbd> tags).
  *
- * Also fills aria-label, tooltip and placeholder attributes from their
- * data-i18n-aria, data-i18n-tooltip and data-i18n-placeholder keys.
+ * Also fills aria-label and placeholder attributes from their
+ * data-i18n-aria and data-i18n-placeholder keys. Tooltips are filled by tooltips.js.
  *
  * @returns {void}
  */
@@ -111,11 +111,6 @@ export function applyAll() {
   });
   document.querySelectorAll("[data-i18n-aria]").forEach((el) => {
     el.setAttribute("aria-label", t(el.getAttribute("data-i18n-aria")));
-  });
-  document.querySelectorAll("[data-i18n-tooltip]").forEach((el) => {
-    const val = t(el.getAttribute("data-i18n-tooltip"));
-    el.setAttribute("data-tooltip", val);
-    el.setAttribute("title", val);
   });
   document.querySelectorAll("[data-i18n-placeholder]").forEach((el) => {
     el.setAttribute("placeholder", t(el.getAttribute("data-i18n-placeholder")));

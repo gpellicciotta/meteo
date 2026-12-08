@@ -1,5 +1,5 @@
 // Service Worker for the Meteo PWA
-const CACHE_NAME = "meteo-v1.3.1-pre-c6075ac64706ecbf";
+const CACHE_NAME = "meteo-v1.3.1-pre-2d56d90ff8b17759";
 
 const PRECACHE_ASSETS = [
   "./",
@@ -80,6 +80,7 @@ const PRECACHE_ASSETS = [
   "js/pwa.js",
   "js/screens.js",
   "js/theme.js",
+  "js/tooltips.js",
   "js/units.js",
   "js/weather-api.js",
   "assets/icons.svg",
@@ -90,6 +91,8 @@ const PRECACHE_ASSETS = [
   "vendor/design/js/file-download.js",
   "vendor/design/js/sw-update.js",
   "vendor/design/js/install-prompt.js",
+  "vendor/design/js/tooltip.js",
+  "vendor/design/js/anchor.js",
   "data/strings.en.json",
   "data/strings.nl.json",
   "CHANGELOG.md",

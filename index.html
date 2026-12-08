@@ -50,8 +50,8 @@
   <h1 class="app__title about-title hidden" data-screen="about" data-i18n="about.title">About Meteo</h1>
   <h1 id="config-title" class="app__title config-title hidden" data-screen="config" data-i18n="config.title">Settings</h1>
   <div class="app__top-actions">
-    <button id="btn-about-back" class="btn-about-close modal-close view-close-btn hidden" data-screen="about" type="button" aria-label="Close" title="Close" data-i18n-aria="about.btn_close_aria" data-i18n-tooltip="about.btn_close_aria"><span class="modal-close-icon" data-icon="close" aria-hidden="true"></span></button>
-    <button type="button" id="btn-config-close" class="btn-config-close modal-close view-close-btn hidden" data-screen="config" aria-label="Close" title="Close" data-i18n-aria="config.btn_close_aria" data-i18n-tooltip="config.btn_close_aria"><span class="modal-close-icon" data-icon="close" aria-hidden="true"></span></button>
+    <button id="btn-about-back" class="btn-about-close modal-close view-close-btn hidden" data-screen="about" type="button" aria-label="Close" data-i18n-aria="about.btn_close_aria" data-label-tooltip><span class="modal-close-icon" data-icon="close" aria-hidden="true"></span></button>
+    <button type="button" id="btn-config-close" class="btn-config-close modal-close view-close-btn hidden" data-screen="config" aria-label="Close" data-i18n-aria="config.btn_close_aria" data-label-tooltip><span class="modal-close-icon" data-icon="close" aria-hidden="true"></span></button>
   </div>
 </header>
 
@@ -74,9 +74,8 @@
           <!-- First in the markup so the keyboard order matches the visual order. -->
           <button type="button" id="btn-current-location" class="btn-current-location"
                   aria-label="Use current location"
-                  data-tooltip="Use current location"
                   data-i18n-aria="forecast.btn_current_location"
-                  data-i18n-tooltip="forecast.btn_current_location">
+                  data-label-tooltip>
             <span class="btn-current-location-icon" data-icon="locate" data-icon-width="16" data-icon-height="16" aria-hidden="true"></span>
           </button>
           <div class="field start-search-field">
@@ -486,15 +485,13 @@
         <button type="button" id="btn-change-place" class="start-meta-item start-meta-btn start-meta-btn-action hidden"
                 aria-controls="location-form" aria-expanded="true"
                 aria-label="Search another place"
-                data-tooltip="Search another place"
                 data-i18n-aria="start.btn_change_place_aria"
-                data-i18n-tooltip="start.btn_change_place_tooltip">
+                data-label-tooltip>
           <span class="start-meta-svg" data-icon="search" aria-hidden="true"></span>
         </button>
 
         <button type="button" id="btn-config" class="start-meta-item start-meta-btn start-meta-btn-action"
                 aria-label="Open settings"
-                data-tooltip="Settings"
                 data-i18n-aria="start.btn_config_aria"
                 data-i18n-tooltip="start.btn_config_tooltip">
           <span class="start-meta-svg" data-icon="settings" aria-hidden="true"></span>
@@ -502,22 +499,20 @@
 
         <button type="button" id="btn-lang" class="start-meta-item start-meta-btn start-meta-btn-action btn-lang"
                 aria-label="Switch language"
-                data-tooltip="Language: [EN] → NL"
-                data-i18n-aria="start.btn_lang_aria">
+                data-i18n-aria="start.btn_lang_aria"
+                data-runtime-tooltip>
           <span class="btn-lang-label" aria-hidden="true" style="font-weight: 700; font-size: 0.75rem; letter-spacing: 0.5px;">EN</span>
         </button>
 
         <button type="button" id="btn-about" class="start-meta-item start-about-btn start-meta-btn-action"
                 aria-label="About this app (version, release notes &amp; sources)"
-                data-tooltip="About this app (version, release notes &amp; sources)"
                 data-i18n-aria="start.btn_about_aria"
-                data-i18n-tooltip="start.btn_about_tooltip">
+                data-label-tooltip>
           <span class="start-meta-svg" data-icon="help" aria-hidden="true"></span>
         </button>
 
         <button type="button" id="btn-install" class="start-meta-item start-meta-btn start-meta-btn-action btn-install hidden"
                 aria-label="Install as app"
-                data-tooltip="Install app"
                 data-i18n-aria="start.btn_install_aria"
                 data-i18n-tooltip="start.btn_install_tooltip">
           <span class="start-meta-svg" data-icon="install" aria-hidden="true"></span>

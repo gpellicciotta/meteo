@@ -67,7 +67,6 @@
   /* Shadows & Elevation */
   --shadow-sm: 0 1px 2px rgba(0, 0, 0, 0.05);
   --shadow-md: 0 4px 12px rgba(0, 0, 0, 0.05);
-  --shadow-tooltip: 0 4px 14px rgba(0, 0, 0, 0.22);
 }
 
 /* Accent Variant: Blue, the default when the root carries no data-accent */

@@ -9,6 +9,9 @@ import { setLang, detectLang, getLang, applyAll, t, SUPPORTED_LANGS } from "./i1
 import { renderDataIcons } from "./icons.js";
 import { initForecastView } from "./forecast-view.js";
 import { initGuide } from "./guide.js";
+import { initTooltips, refreshTooltips, setTooltipText } from "./tooltips.js";
+
+initTooltips();
 
 /**
  * Replace every [data-icon] placeholder in the document with its SVG icon.
@@ -92,7 +95,7 @@ function checkAutoStart() {
 /**
  * Build the language cycle label shown in the language button tooltip.
  *
- * Brackets the active language, since the CSS tooltip renders plain text and cannot bold it.
+ * Brackets the active language, since a tooltip holds plain text and cannot bold it.
  *
  * @param {string} lang - Active language code.
  * @returns {string} Label listing every language in cycle order, such as "[EN] → NL".
@@ -114,8 +117,7 @@ function updateLangButton() {
   el.btnLang.querySelector(".btn-lang-label").textContent = lang.toUpperCase();
   const tooltip = t("start.btn_lang_tooltip", { cycle: buildLangCycleLabel(lang) });
   el.btnLang.setAttribute("aria-label", t("start.btn_lang_aria"));
-  el.btnLang.setAttribute("data-tooltip", tooltip);
-  el.btnLang.setAttribute("title", tooltip);
+  setTooltipText(el.btnLang, tooltip);
 }
 
 el.btnLang.addEventListener("click", () => {
@@ -126,31 +128,12 @@ el.btnLang.addEventListener("click", () => {
 // Re-render all dynamic strings on language change (covers module-local renders)
 document.addEventListener("languagechange", () => {
   applyAll();
+  refreshTooltips();
   updateLangButton();
   if (currentScreen() === "about") {
     loadChangelog();
   }
 });
-
-/**
- * Hide any tooltip that is open at the moment the layout changes.
- *
- * A tap-focused or touch-hover tooltip would otherwise keep showing, mispositioned,
- * after a resize or orientation change.
- *
- * @returns {void}
- */
-function dismissOpenTooltips() {
-  if (document.activeElement instanceof HTMLElement && document.activeElement.hasAttribute("data-tooltip")) {
-    document.activeElement.blur();
-  }
-  document.body.classList.add("suppress-tooltips");
-  window.requestAnimationFrame(() => {
-    document.body.classList.remove("suppress-tooltips");
-  });
-}
-window.addEventListener("resize", dismissOpenTooltips);
-window.addEventListener("orientationchange", dismissOpenTooltips);
 
 // ── Application startup ───────────────────────────────────────────────────────
 syncInstallButtonState();
