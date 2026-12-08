@@ -13,6 +13,8 @@ A summarized overview of all changes, per version of this project.
 
 ---
 
+## v1.4.1-pre
+
 ## v1.4.0 [released: 2026-12-08]
 - FrontEnd: Moved the Save button in Settings to the right edge of the action bar.
 - DevEx: Made the review server serve web files with fixed MIME types, so Windows registries that map `.js` to `text/plain` no longer break module scripts.
