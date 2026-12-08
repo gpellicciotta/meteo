@@ -11,6 +11,11 @@ ended_at: —
 review: agent
 preview: none
 protocol: standard
+usage:
+  worker: {turns: 1, duration_s: 384.3, input: 70, output: 14569, cache_read: 2713451, cache_write: 96765}
+review_status: pending
+review_round: 1
+review_requested_at: "2026-12-08T14:53:54Z"
 ---
 # T0054: Align theme-color meta, manifest, and icons with the refreshed bright accent fills and the dark card tokens
 
@@ -35,4 +40,7 @@ Align theme-color meta, manifest, and icons with the refreshed bright accent fil
 
 - [2026-12-08] **[Doc]**
   Updated both changelogs and the visual style guide with the new chrome colors and the manifest decision.
+
+- [2026-12-08] **[Review]**
+  Round 1 requested (mode: agent).
 
