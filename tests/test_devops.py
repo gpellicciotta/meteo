@@ -202,6 +202,25 @@ class TestDevopsAdapter(unittest.TestCase):
             self.assertTrue(self.mod.push_release("main", "1.1.0", logger))
         git.assert_called_once_with("push", "origin", "main", "v1.1.0", "plan")
 
+    def test_review_server_types_web_files_without_the_os_registry(self) -> None:
+        """A Windows registry mapping .js to text/plain must not break module scripts."""
+        expected = {
+            "a.js": "text/javascript",
+            "a.mjs": "text/javascript",
+            "a.css": "text/css",
+            "a.svg": "image/svg+xml",
+            "a.webmanifest": "application/manifest+json",
+            "a.woff2": "font/woff2",
+            "a.json": "application/json",
+        }
+        handler = object.__new__(self.mod.QuietHandler)
+        with patch("mimetypes.guess_file_type", return_value=("text/plain", None)), patch(
+            "mimetypes.guess_type", return_value=("text/plain", None)
+        ):
+            for name, mime in expected.items():
+                with self.subTest(name=name):
+                    self.assertEqual(handler.guess_type(name), mime)
+
     def test_cli_registers_retained_actions(self) -> None:
         """Validates the CLI registers serve, sw, and deploy beside the standard actions."""
         cli = self.mod.build_cli(self.project)

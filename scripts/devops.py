@@ -171,6 +171,17 @@ class QuietHandler(SimpleHTTPRequestHandler):
     """Static file handler routing its access log through the shared logger."""
 
     logger: Optional[CliLogger] = None
+    # Fixed types, because the Windows registry can map .js to text/plain, which browsers refuse for modules.
+    extensions_map = {
+        **SimpleHTTPRequestHandler.extensions_map,
+        ".js": "text/javascript",
+        ".mjs": "text/javascript",
+        ".css": "text/css",
+        ".svg": "image/svg+xml",
+        ".webmanifest": "application/manifest+json",
+        ".woff2": "font/woff2",
+        ".json": "application/json",
+    }
 
     def log_message(self, format: str, *args) -> None:
         """Route access log lines to the shared logger at DEBUG level."""
