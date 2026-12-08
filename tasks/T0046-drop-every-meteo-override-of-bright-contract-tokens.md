@@ -1,6 +1,7 @@
 ---
 id: T0046
 owner: "@claude"
+session: claude-20261208-c3e83f
 needs: []
 branch: task/T0046-drop-every-meteo-override-of-bright-contract-tokens
 worktree: .plan/work/T0046-drop-every-meteo-override-of-bright-contract-tokens
@@ -22,15 +23,43 @@ Update the accent tests and the switch proof to the new intended values.
 Completion check: python scripts/devops.py check
 
 ## Task Execution Steps
-- [ ] **[Read]**      List each override in tokens.css and whether the vendored look defines the token.
-- [ ] **[Implement]** Author tests asserting no contract token is overridden, and AA contrast for every accent.
-- [ ] **[Verify]**    Run the new tests and confirm they fail on the current overrides.
-- [ ] **[Implement]** Delete the overrides, adjust app rules that read old values, and update the style guide.
-- [ ] **[Visual]**    Capture before and after screenshots of all accents in light and dark.
-- [ ] **[Verify]**    Run `python scripts/devops.py check` and the browser suites.
-- [ ] **[Doc]**       Update CHANGELOG.md with the palette changes.
+- [x] **[Read]**      List each override in tokens.css and whether the vendored look defines the token.
+- [x] **[Implement]** Author tests asserting no contract token is overridden, and AA contrast for every accent.
+- [x] **[Verify]**    Run the new tests and confirm they fail on the current overrides.
+- [x] **[Implement]** Delete the overrides, adjust app rules that read old values, and update the style guide.
+- [x] **[Visual]**    Capture before and after screenshots of all accents in light and dark.
+- [x] **[Verify]**    Run `python scripts/devops.py check` and the browser suites.
+- [x] **[Doc]**       Update CHANGELOG.md with the palette changes.
 - [ ] **[Review]**    Obtain review approval of the finished work before completion.
 
 ## Execution Log
 - [2026-12-08] **[Doc]**
   Companion task file scaffolded at task creation.
+
+- [2026-12-08] **[Read]**
+  Listed 11 overridden contract tokens: bg, text, text-muted, radius-round, primary, hover, active, on-primary, link, link-hover, focus; the bright look defines all.
+
+- [2026-12-08] **[Implement]**
+  Added palette tests: no contract override, AA for labels, links, rings, app text, and exact exceptions.
+
+- [2026-12-08] **[Verify]**
+  New tests fail on current overrides: 8 of 40 accent tests fail.
+
+- [2026-12-08] **[Implement]**
+  Dropped all contract overrides from tokens.css, realigned app accent tokens, rewrote style guide, and updated browser tests.
+
+- [2026-12-08] **[Visual]**
+  Captured before and after screenshots of all accents in light and dark; see validation-proof.md.
+
+- [2026-12-08] **[Verify]**
+  devops check, vitest, lint, and browser suites pass; proof recorded.
+
+- [2026-12-08] **[Doc]**
+  Added EN and NL changelog bullets for the palette change.
+
+- [2026-12-08] **[Verify]**
+  Recorded task outcomes; follow-up T0054 covers theme-color, manifest, icons, and dark card tokens.
+  - Files touched: 5.
+  - Lines touched: 363.
+  - Reopenings: 0.
+
