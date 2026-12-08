@@ -13,9 +13,13 @@ preview: none
 protocol: standard
 usage:
   worker: {turns: 1, duration_s: 1144.2, input: 104, output: 25834, cache_read: 5513630, cache_write: 113760}
-review_status: pending
+  review: {turns: 1, duration_s: 331.2, input: 259404, output: 20128, cache_read: 5619843}
+review_status: rejected
 review_round: 1
 review_requested_at: "2026-12-08T11:41:37Z"
+reviewed_by: "@gemini"
+review_session: antigravity-20261208-ce3305
+work_duration: 1488.8
 ---
 # T0047: Replace meteo's local buttons and close buttons with the shared button and icon-button components
 
@@ -60,4 +64,11 @@ Completion check: python scripts/devops.py check
 
 - [2026-12-08] **[Review]**
   Round 1 requested (mode: agent).
+
+- [2026-12-08] **[Review]**
+  Round 1 rejected by @gemini: The component switch itself is clean and meets the task goals: all ten HTML buttons and the dynamic place-choice buttons.
+  - Findings: [review-findings-1.md](T0047-replace-meteo-s-local-buttons-and-close-buttons/review-findings-1.md).
+
+- [2026-12-08] **[Verify]**
+  Review round 1 rework: dark-blue focus test, stale comment, close-button edge fixed; read log's nine buttons is a typo for ten.
 

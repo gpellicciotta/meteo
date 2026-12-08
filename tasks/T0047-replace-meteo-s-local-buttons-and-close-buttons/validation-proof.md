@@ -70,3 +70,15 @@ The meta bar icons lose their filled accent circles, as the style guide now reco
 | Config, 390 px light | [before](screenshots/before-config-390-light.png) | [after](screenshots/after-config-390-light.png) |
 | Config, 390 px dark | [before](screenshots/before-config-390-dark.png) | [after](screenshots/after-config-390-dark.png) |
 
+
+## Review round 1 rework
+
+Blocking: `tests/dark-blue-browser.mjs` expected the hover fill on keyboard focus; the shared `button` keeps its resting fill and draws the focus glow. The test now expects the resting fill for `default` and `focus`.
+Non-blocking: fixed the stale comment in `css/style.css`; `screens.js` now also sets the `hidden` attribute, so the shell's edge inset gives both close buttons the same right edge (386 px, margin-end -12px at 390 px). The Read log entry's count of nine buttons is a typo for ten.
+
+```n$ python scripts/devops.py check   -> Ran 48 tests OK; Test Files 14 passed; Tests 330 passed
+$ node tests/dark-blue-browser.mjs   exit 0
+$ node tests/shell-browser.mjs      exit 0
+$ node tests/forecast-browser.mjs   exit 0
+$ node tests/update-browser.mjs     exit 0
+```
