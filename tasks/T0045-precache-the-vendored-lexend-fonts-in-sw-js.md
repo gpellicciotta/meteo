@@ -13,9 +13,13 @@ preview: none
 protocol: standard
 usage:
   worker: {turns: 1, duration_s: 213.6, input: 38, output: 6156, cache_read: 1140993, cache_write: 38891}
-review_status: pending
+  review: {turns: 1, duration_s: 267.5, input: 137881, output: 15450, cache_read: 1836795}
+review_status: rejected
 review_round: 1
 review_requested_at: "2026-12-08T09:54:44Z"
+reviewed_by: "@gemini"
+review_session: antigravity-20261208-8c184b
+work_duration: 491.2
 ---
 # T0045: Precache the vendored Lexend fonts in sw.js and make the precache test follow font url() references
 
@@ -56,4 +60,11 @@ See the technical specification for files and tests.
 
 - [2026-12-08] **[Review]**
   Round 1 requested (mode: agent).
+
+- [2026-12-08] **[Review]**
+  Round 1 rejected by @gemini: Rejected with 2 blocking defects.
+  - Findings: [review-findings-1.md](T0045-precache-the-vendored-lexend-fonts-in-sw-js/review-findings-1.md).
+
+- [2026-12-08] **[Verify]**
+  Addressed review round 1: added an offline reload font check to update-browser.mjs, trimmed changelog bullets, regenerated sw.js last; all suites pass.
 
