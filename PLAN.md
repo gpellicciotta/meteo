@@ -8,7 +8,7 @@ An overview of all tasks and their planning.
 - [x] T0048 Replace the settings and search form controls with the shared field, checkbox, and switch components.
 - [x] T0045 Precache the vendored Lexend fonts in sw.js and make the precache test follow font url() references.
 - [x] T0041 Replace meteo's CSS data-tooltip and title tooltips with the package attachTooltip, so descriptions are announced.
-- [~] T0052 [owner: @claude] Replace meteo's i18n.js with the shared i18n module, keeping the data-i18n markup and both catalogs.
+- [x] T0052 Replace meteo's i18n.js with the shared i18n module, keeping the data-i18n markup and both catalogs.
 - [ ] T0049 Replace meteo's theme.js and inline theme boot with the shared theme-boot and theme-switch modules.
 - [ ] T0047 Replace meteo's local buttons and close buttons with the shared button and icon-button components.
 - [ ] T0046 Drop every meteo override of bright contract tokens, adopting the refreshed bright palette and its AA labels.
