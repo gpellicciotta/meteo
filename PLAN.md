@@ -2,7 +2,7 @@
 An overview of all tasks and their planning.
 
 ## Next Milestone
-- [~] T0054 [owner: @claude] Align theme-color meta, manifest, and icons with the refreshed bright accent fills and the dark card tokens.
+- [x] T0054 Align theme-color meta, manifest, and icons with the refreshed bright accent fills and the dark card tokens.
 - [ ] T0042 Make focusing the main forecast announce its prediction summary with a screen reader, verified with Narrator.
 - [x] T0044 Vendor support.webapp v0.6.0 and compare the screenshots.
 - [x] T0050 Replace the install code in pwa.js with the shared install-prompt module.
