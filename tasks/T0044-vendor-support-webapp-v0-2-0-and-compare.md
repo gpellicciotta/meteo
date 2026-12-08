@@ -11,6 +11,11 @@ ended_at: —
 review: agent
 preview: none
 protocol: standard
+usage:
+  worker: {turns: 1, duration_s: 1319.5, input: 112, output: 28946, cache_read: 6747602, cache_write: 166064}
+review_status: pending
+review_round: 1
+review_requested_at: "2026-12-08T08:51:30Z"
 ---
 # T0044: Vendor support.webapp v0.6.0 and compare the screenshots.
 
@@ -65,4 +70,7 @@ Completion check: python scripts/devops.py check
   - Files touched: 6.
   - Lines touched: 132.
   - Reopenings: 0.
+
+- [2026-12-08] **[Review]**
+  Round 1 requested (mode: agent).
 
