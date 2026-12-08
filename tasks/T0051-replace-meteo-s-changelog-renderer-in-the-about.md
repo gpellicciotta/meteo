@@ -5,21 +5,22 @@ session: claude-20261208-0cb066
 needs: []
 branch: task/T0051-replace-meteo-s-changelog-renderer-in-the-about
 worktree: .plan/work/T0051-replace-meteo-s-changelog-renderer-in-the-about
-status: active
+status: completed
 started_at: "2026-12-08T15:09:20Z"
-ended_at: —
+ended_at: "2026-12-08T15:27:58Z"
 review: agent
 preview: none
 protocol: standard
 usage:
-  worker: {turns: 2, duration_s: 591.7, input: 90, output: 26525, cache_read: 4600066, cache_write: 169925}
+  worker: {turns: 3, duration_s: 907.2, input: 106, output: 28273, cache_read: 5610756, cache_write: 178457}
   review: {turns: 1, duration_s: 223.4, input: 155217, output: 11502, cache_read: 2834285}
-work_duration: 794.0
+work_duration: 1117.0
 review_status: approved
 review_round: 1
 review_requested_at: "2026-12-08T15:18:24Z"
 reviewed_by: "@gemini"
 review_session: antigravity-20261208-a3ceda
+completion-commit: 018ae64052030cef9713b7f558dac7559eebba87
 ---
 # T0051: Replace meteo's changelog renderer in the About view with the shared release-notes component
 
@@ -91,4 +92,7 @@ Completion check: python scripts/devops.py check
 - [2026-12-08] **[Review]**
   Round 1 approved by @gemini: Approved.
   - Findings: [review-findings-1.md](T0051-replace-meteo-s-changelog-renderer-in-the-about/review-findings-1.md).
+
+- [2026-12-08] **[Complete]**
+  Task completed successfully.
 
