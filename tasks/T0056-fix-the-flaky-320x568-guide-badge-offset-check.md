@@ -1,6 +1,7 @@
 ---
 id: T0056
 owner: "@claude"
+session: claude-20261208-2b83eb
 needs: []
 branch: task/T0056-fix-the-flaky-320x568-guide-badge-offset-check
 worktree: .plan/work/T0056-fix-the-flaky-320x568-guide-badge-offset-check
