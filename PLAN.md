@@ -2,6 +2,7 @@
 An overview of all tasks and their planning.
 
 ## Next Milestone
+- [~] T0054 [owner: @claude] Align theme-color meta, manifest, and icons with the refreshed bright accent fills and the dark card tokens.
 - [ ] T0042 Make focusing the main forecast announce its prediction summary with a screen reader, verified with Narrator.
 - [x] T0044 Vendor support.webapp v0.6.0 and compare the screenshots.
 - [x] T0050 Replace the install code in pwa.js with the shared install-prompt module.
@@ -13,8 +14,8 @@ An overview of all tasks and their planning.
 - [x] T0047 Replace meteo's local buttons and close buttons with the shared button and icon-button components.
 - [x] T0046 Drop every meteo override of bright contract tokens, adopting the refreshed bright palette and its AA labels.
 - [x] T0043 Replace the meteo icons, favicons, and manifest icons with the shared support.webapp hexagon icon set.
-- [~] T0051 [owner: @claude] Replace meteo's changelog renderer in the About view with the shared release-notes component.
+- [ ] T0051 [owner: @claude] Replace meteo's changelog renderer in the About view with the shared release-notes component.
 - [ ] T0053 [needs: T0051] Rebuild the About view on the shared help-page component, with its guide as FAQ topics and release notes.
 
 ## Backlog
-- [ ] T0054 Align theme-color meta, manifest, and icons with the refreshed bright accent fills and the dark card tokens.
+*(Currently no tasks)*

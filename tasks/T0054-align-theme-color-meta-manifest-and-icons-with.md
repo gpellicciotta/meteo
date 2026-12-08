@@ -1,11 +1,11 @@
 ---
 id: T0054
-owner: ~
+owner: "@claude"
 needs: []
-branch: —
-worktree: —
-status: ready
-started_at: —
+branch: task/T0054-align-theme-color-meta-manifest-and-icons-with
+worktree: .plan/work/T0054-align-theme-color-meta-manifest-and-icons-with
+status: active
+started_at: "2026-12-08T14:47:17Z"
 ended_at: —
 review: agent
 preview: none
