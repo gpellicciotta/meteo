@@ -4,7 +4,7 @@ An overview of all tasks and their planning.
 ## Next Milestone
 - [ ] T0056 Fix the flaky 320x568 guide badge offset check in forecast-browser.mjs, which fails about half the runs on main.
 - [x] T0057 Move focus to the forecast region after the user picks a new place, so Narrator reads the new prediction at once.
-- [ ] T0055 [protocol: adhoc] Verify with Narrator in Edge that Tab reaches the main forecast and announces its summary, and record the result.
+- [x] T0055 [owner: @giova] [protocol: adhoc] Verify with Narrator in Edge that Tab reaches the main forecast and announces its summary, and record the result.
 - [x] T0054 Align theme-color meta, manifest, and icons with the refreshed bright accent fills and the dark card tokens.
 - [x] T0042 Make focusing the main forecast announce its prediction summary with a screen reader, verified with Narrator.
 - [x] T0044 Vendor support.webapp v0.6.0 and compare the screenshots.
