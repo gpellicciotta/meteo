@@ -1,6 +1,7 @@
 ---
 id: T0045
 owner: "@claude"
+session: claude-20261208-ce7604
 needs: []
 branch: task/T0045-precache-the-vendored-lexend-fonts-in-sw-js
 worktree: .plan/work/T0045-precache-the-vendored-lexend-fonts-in-sw-js
@@ -21,12 +22,12 @@ Make the precache test follow `url()` references of precached stylesheets, so mi
 See the technical specification for files and tests.
 
 ## Task Execution Steps
-- [ ] **[Read]**      Read the vendored bright fonts.css and the precache test in tests/design.test.js.
-- [ ] **[Implement]** Extend the precache test to collect url() references of every precached stylesheet.
-- [ ] **[Verify]**    Run the test and record its failure on the missing Lexend files in validation-proof.md.
-- [ ] **[Implement]** Add the Lexend files to PRECACHE_ASSETS and bump the service worker cache version.
-- [ ] **[Verify]**    Run the full test suite and an offline reload check until they pass.
-- [ ] **[Doc]**       Update CHANGELOG.md.
+- [x] **[Read]**      Read the vendored bright fonts.css and the precache test in tests/design.test.js.
+- [x] **[Implement]** Extend the precache test to collect url() references of every precached stylesheet.
+- [x] **[Verify]**    Run the test and record its failure on the missing Lexend files in validation-proof.md.
+- [x] **[Implement]** Add the Lexend files to PRECACHE_ASSETS and bump the service worker cache version.
+- [x] **[Verify]**    Run the full test suite and an offline reload check until they pass.
+- [x] **[Doc]**       Update CHANGELOG.md.
 - [ ] **[Review]**    Obtain review approval of the finished work before completion.
 
 ## Execution Log
@@ -35,3 +36,16 @@ See the technical specification for files and tests.
 
 - [2026-11-23] **[Doc]**
   Created from support.webapp T0042, which bundles Lexend for the bright look at the user's request.
+
+- [2026-12-08] **[Verify]**
+  Found the Lexend precache and font url() test already on main from commit 6e1c376; only regenerated the stale sw.js cache name, added changelog bullets, and verified. Proof in validation-proof.md.
+
+- [2026-12-08] **[Read]**
+  Read the vendored bright fonts.css, sw.js, generate-sw.py, and the design test; all already reference both Lexend files.
+
+- [2026-12-08] **[Implement]**
+  Regenerated sw.js with generate-sw.py to refresh the stale cache name; the Lexend entries and test needed no change.
+
+- [2026-12-08] **[Doc]**
+  Added matching bullets to CHANGELOG.md and CHANGELOG.nl.md under v1.3.1-pre.
+
