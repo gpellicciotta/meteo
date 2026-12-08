@@ -23,7 +23,7 @@ const scripts = readdirSync(join(ROOT, "js")).map((f) => read(`js/${f}`)).join("
 const html = read("index.html");
 
 const FIELD_IDS = [
-  "location-input", "config-language", "config-theme", "config-theme-color",
+  "location-input", "config-language", "config-theme-color",
   "config-unit-temperature", "config-unit-precipitation", "config-unit-wind",
 ];
 const CHECKBOX_IDS = ["config-show-wind", "config-show-conditions"];
@@ -52,7 +52,6 @@ describe("field controls", () => {
     expect(doc.getElementById("location-input").getAttribute("type")).toBe("search");
     const values = (id) => [...doc.getElementById(id).querySelectorAll("option")].map((o) => o.value);
     expect(values("config-language")).toEqual(["nl", "en"]);
-    expect(values("config-theme")).toEqual(["system", "light", "dark"]);
     expect(values("config-theme-color")).toEqual(["blue", "yellow", "red"]);
     expect(values("config-unit-temperature")).toEqual(["c", "f"]);
     expect(values("config-unit-precipitation")).toEqual(["mm", "in"]);

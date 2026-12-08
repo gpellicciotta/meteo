@@ -3,7 +3,7 @@ import { afterEach, beforeEach, describe, expect, it, vi } from "vitest";
 import { readFileSync, readdirSync } from "node:fs";
 import { dirname, join, resolve } from "node:path";
 import { fileURLToPath } from "node:url";
-import { applyTheme, initTheme } from "../js/theme.js";
+import { applyAccent } from "../js/theme-setup.js";
 
 const ROOT = resolve(dirname(fileURLToPath(import.meta.url)), "..");
 const ACCENTS = ["blue", "yellow", "red"];
@@ -58,7 +58,9 @@ const LABELS = {
   ":root[data-theme=\"dark\"][data-accent=\"red\"]": "Dark red",
 };
 const contract = new Set(JSON.parse(read("vendor/design/contract.json")).tokens.map((token) => token.name));
-const overrides = rules(read("css/tokens.css")).map((rule) => ({
+// The System dark copy sits in one media query at the end; the rules before it are the cases the guide lists.
+const [plainCss, systemCss = ""] = read("css/tokens.css").split("@media (prefers-color-scheme: dark) {");
+const overrides = rules(plainCss).map((rule) => ({
   ...rule,
   tokens: Object.fromEntries(Object.entries(rule.tokens).filter(([name]) => contract.has(name))),
 })).filter((rule) => Object.keys(rule.tokens).length);
@@ -138,35 +140,21 @@ afterEach(() => {
 });
 
 describe("accent attribute", () => {
-  it.each(ACCENTS)("applyTheme sets data-accent to %s and no data-theme-color", (accent) => {
-    applyTheme("light", accent);
+  it.each(ACCENTS)("applyAccent sets data-accent to %s and no data-theme-color", (accent) => {
+    applyAccent(accent);
     expect(document.documentElement.getAttribute("data-accent")).toBe(accent);
     expect(document.documentElement.hasAttribute("data-theme-color")).toBe(false);
   });
 
-  it("applyTheme lowercases the accent and defaults to blue", () => {
-    applyTheme("light", "Yellow");
+  it("applyAccent lowercases the accent and defaults to blue", () => {
+    applyAccent("Yellow");
     expect(document.documentElement.getAttribute("data-accent")).toBe("yellow");
-    applyTheme("light", null);
+    applyAccent(null);
     expect(document.documentElement.getAttribute("data-accent")).toBe("blue");
   });
 
-  it("keeps the accent from data-accent when the OS theme changes", () => {
-    let onChange = null;
-    vi.spyOn(window, "matchMedia").mockImplementation(() => ({
-      matches: false,
-      addEventListener: (_, handler) => {
-        onChange = handler;
-      },
-    }));
-    initTheme();
-    applyTheme("system", "red");
-    onChange();
-    expect(document.documentElement.getAttribute("data-accent")).toBe("red");
-  });
-
   it("sets data-accent in the startup script from the URL and from the stored preference", () => {
-    const script = read("index.html").match(/<script>([\s\S]*?)<\/script>/)[1];
+    const script = read("js/boot-params.js");
     window.history.replaceState(null, "", "/?theme-color=geel");
     new Function(script)();
     expect(document.documentElement.getAttribute("data-accent")).toBe("yellow");
@@ -186,6 +174,33 @@ describe("accent attribute", () => {
     expect(overrides.map((rule) => rule.selector).filter((selector) => !(selector in LABELS))).toEqual([]);
     expect(overrides.filter((rule) => /data-accent/.test(rule.selector) && !rule.selector.split(", ").every((s) => s.startsWith(":root"))))
       .toEqual([]);
+  });
+});
+
+describe("System theme", () => {
+  /**
+   * Parse every plain rule of a stylesheet into selector and all declarations, keeping the values as written.
+   *
+   * @param {string} css - Stylesheet text without nested blocks.
+   * @returns {{selector: string, declarations: string}[]} Rules in source order.
+   */
+  function allRules(css) {
+    return [...css.replace(/\/\*[\s\S]*?\*\//g, "").matchAll(/([^{}]+)\{([^{}]*)\}/g)].map((m) => ({
+      selector: m[1].trim().replace(/\s+/g, " "),
+      declarations: m[2].trim().replace(/\s+/g, " "),
+    }));
+  }
+
+  it("repeats every dark rule under the OS preference, selecting the root without data-theme", () => {
+    const dark = allRules(plainCss).filter((rule) => rule.selector.includes('[data-theme="dark"]'));
+    const system = allRules(systemCss.slice(0, systemCss.lastIndexOf("}")));
+    expect(dark.length).toBeGreaterThan(0);
+    expect(system).toEqual(dark.map((rule) => ({ ...rule, selector: rule.selector.replaceAll(':root[data-theme="dark"]', ":root:not([data-theme])") })));
+  });
+
+  it("ends the stylesheet with the System copy so it follows the light accent rules", () => {
+    expect(read("css/tokens.css").trimEnd().endsWith("}")).toBe(true);
+    expect(read("css/tokens.css").lastIndexOf("@media (prefers-color-scheme: dark) {")).toBeGreaterThan(read("css/tokens.css").lastIndexOf(':root[data-theme="dark"][data-accent="red"]'));
   });
 });
 

@@ -20,11 +20,19 @@ Meteo reuses a shared design system and keeps only a few local colors and overri
 
 ## Accents
 - Users pick a blue, yellow, or red accent in Settings or with `?theme-color=`.
-- The app sets the accent as `data-accent` on the root element, next to `data-theme`.
+- The app sets the accent as `data-accent` on the root element, next to `data-theme`; [boot-params.js](../../js/boot-params.js) sets it before first paint.
 - `data-accent` is the look's variant attribute, as [ADR-0002](https://github.com/gpellicciotta/support.webapp/blob/main/docs/adrs/ADR-0002-looks.md) defines.
 - The look's variant rules use a bare `[data-accent="{{value}}"]` selector.
 - Meteo's overrides use `:root[data-accent="{{value}}"]`, which outranks them whatever the load order.
 - Blue is the default, also when the root carries no `data-accent`.
+
+## Theme
+- Settings offers System, Light, and Dark through the shared [theme-switch](../../vendor/design/js/theme-switch.js), which applies and stores a change at once.
+- The choice lives under `meteo.theme`; [theme-migrate.js](../../js/theme-migrate.js) moves the old `theme` of `meteo_preferences` there once.
+- [theme-boot.js](../../vendor/design/js/theme-boot.js) sets `data-theme` before first paint; [boot-params.js](../../js/boot-params.js) then applies `?theme=` for the visit and the accent.
+- System removes `data-theme`, so the OS decides: [tokens.css](../../css/tokens.css) repeats its dark rules in a `prefers-color-scheme: dark` media query on `:root:not([data-theme])`.
+- A test keeps the media-query copy identical to the `data-theme="dark"` rules, so edit both together.
+- [theme-color.js](../../js/theme-color.js) keeps `meta[name="theme-color"]` at `#0f172a` in dark, else the accent fill: `#1a56db`, `#ca8a04`, or `#dc2626`.
 
 ## Palette overrides
 Every contract token that [tokens.css](../../css/tokens.css) overrides, with the look's own value.
@@ -102,7 +110,7 @@ The yellow hover and pressed fills keep white labels at AA: 4.92 in light and 5.
 Meteo's own controls draw their hover and resting looks until the shared components replace them.
 Their keyboard focus uses the shared `--focus-glow`, a 2 px `--color-focus` contour with a soft halo:
 - Close buttons and place choices set `box-shadow: var(--focus-glow)` while focused.
-- The search input, the settings selects, and the settings checkboxes use the shared `field` and `checkbox` components, which draw their own focus glow.
+- The search input, the settings selects, the settings checkboxes, and the theme switch use the shared `field`, `checkbox`, and `segmented` components, which draw their own focus glow.
 - Buttons and meta items list the glow before their elevation shadow, as the shared floating button does.
 - The transparent outline stays, so forced colors still draw the ring.
 - A unit test fails when a focus rule sets a `box-shadow` without the glow.

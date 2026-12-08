@@ -50,7 +50,7 @@ Open-Meteo's free tier is for non-commercial use only, which matches this ad-fre
 ## URL Parameters
 - `?location=Gent`: searches a place at startup and shows its forecast.
 - `?lang=en|nl`: sets the interface language (default: browser language, else English).
-- `?theme=light|dark|system`: sets the color theme (default `system`).
+- `?theme=light|dark|system`: sets the color theme for this visit only (default: the theme chosen in Settings, else `system`).
 - `?theme-color=blue|yellow|red`: sets the accent color (default `blue`).
 - `?view=about` (alias: `?about`): opens the About view directly.
 - `?config=1` (alias: `?modal=config`): opens the Settings view directly.

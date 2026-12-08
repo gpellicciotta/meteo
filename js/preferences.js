@@ -1,6 +1,3 @@
-import { getThemeQueryOverride, getThemeColorQueryOverride } from "./params.js";
-import { applyTheme } from "./theme.js";
-
 export const PREFS_STORAGE_KEY = "meteo_preferences";
 
 /**
@@ -36,22 +33,5 @@ export function setStoredPreferences(patch) {
   }
   catch (err) {
     console.warn("Failed to save preferences to localStorage:", err);
-  }
-}
-
-/**
- * Apply the persisted theme preferences.
- *
- * Query string parameters take precedence, so a stored value is only applied when
- * the matching URL override is absent.
- *
- * @returns {void}
- */
-export function applyStoredPreferences() {
-  const stored = getStoredPreferences();
-  const themeOverride = getThemeQueryOverride();
-  const themeColorOverride = getThemeColorQueryOverride();
-  if ((themeOverride === null && stored.theme) || (themeColorOverride === null && stored.themeColor)) {
-    applyTheme(themeOverride || stored.theme, themeColorOverride || stored.themeColor);
   }
 }

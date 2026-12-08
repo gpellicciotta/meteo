@@ -88,7 +88,8 @@ describe("browser storage", () => {
     const constantKeys = [...sources.matchAll(/_STORAGE_KEY\s*=\s*["']([^"']+)["']/g)].map((m) => m[1]);
     const keys = [...literalKeys, ...constantKeys];
     expect(keys.length).toBeGreaterThan(1);
-    expect(keys.filter((k) => !k.startsWith("meteo_"))).toEqual([]);
+    // The shared theme switch fixes its key as <appName>.theme, which is just as app-specific.
+    expect(keys.filter((k) => !k.startsWith("meteo_") && k !== "meteo.theme")).toEqual([]);
   });
 });
 

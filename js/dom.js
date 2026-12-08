@@ -18,7 +18,6 @@ export const el = {
   btnConfigClose: document.getElementById("btn-config-close"),
   btnConfigSave: document.getElementById("btn-config-save"),
   configLanguage: document.getElementById("config-language"),
-  configTheme: document.getElementById("config-theme"),
   configThemeColor: document.getElementById("config-theme-color"),
   configShowWind: document.getElementById("config-show-wind"),
   configShowConditions: document.getElementById("config-show-conditions"),

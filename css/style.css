@@ -71,13 +71,6 @@ h2 {
   margin: 0 0 16px 0;
 }
 
-label {
-  display: block;
-  font-weight: 600;
-  margin-bottom: 6px;
-  color: var(--color-text);
-}
-
 input[type="text"] {
   width: 100%;
   padding: 10px 14px;

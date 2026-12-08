@@ -1,8 +1,7 @@
 import { el } from "./dom.js";
-import { initTheme } from "./theme.js";
-import { applyStoredPreferences } from "./preferences.js";
+import { initTheme } from "./theme-setup.js";
 import { currentScreen, showScreen } from "./screens.js";
-import { initConfigView, openConfigView, closeConfigView, saveConfig, previewTheme, touchUnits } from "./config-view.js";
+import { initConfigView, openConfigView, closeConfigView, saveConfig, previewAccent, touchUnits } from "./config-view.js";
 import { loadChangelog } from "./changelog.js";
 import { registerServiceWorker, updateOnlineStatus, syncInstallButtonState } from "./pwa.js";
 import { t } from "../vendor/design/js/i18n.js";
@@ -30,14 +29,14 @@ else {
   hydrateAppIcons();
 }
 
+initTheme();
 initConfigView();
 el.btnAbout.addEventListener("click", () => showScreen("about"));
 el.btnAboutBack.addEventListener("click", () => showScreen("start"));
 el.btnConfig.addEventListener("click", openConfigView);
 el.btnConfigClose.addEventListener("click", closeConfigView);
 el.btnConfigSave.addEventListener("click", saveConfig);
-el.configTheme.addEventListener("change", previewTheme);
-el.configThemeColor.addEventListener("change", previewTheme);
+el.configThemeColor.addEventListener("change", previewAccent);
 for (const select of [el.configUnitTemperature, el.configUnitPrecipitation, el.configUnitWind]) {
   select.addEventListener("change", touchUnits);
 }
@@ -140,8 +139,6 @@ document.addEventListener("languagechange", () => {
 syncInstallButtonState();
 setLang(detectLang())
   .then(() => {
-    initTheme();
-    applyStoredPreferences();
     updateOnlineStatus();
     syncInstallButtonState();
     checkAutoStart();

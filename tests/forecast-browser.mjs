@@ -1356,11 +1356,11 @@ function measureStartLayout(page) {
     let view = await chart();
     check(view.summary.includes("(up to 2.6 mm per hour)") && view.summary.endsWith("°C.") && view.temps[0] === "10°",
       "without stored units a searched place shows metric units");
-    check(await saveConfig({ "#config-theme": "dark" }) === "c/mm/kmh", "Settings shows the metric units by default");
-    check(await storedUnits() === null, "a theme-only save stores no units");
+    check(await saveConfig({ "#config-theme-color": "red" }) === "c/mm/kmh", "Settings shows the metric units by default");
+    check(await storedUnits() === null, "an accent-only save stores no units");
 
     check(await saveConfig({ "#config-unit-temperature": "f", "#config-unit-precipitation": "in", "#config-unit-wind": "mph",
-      "#config-theme": "light" }) === "c/mm/kmh", "Settings still shows metric before choosing units");
+      "#config-theme-color": "blue" }) === "c/mm/kmh", "Settings still shows metric before choosing units");
     await page.evaluate(() => {
       const prefs = JSON.parse(localStorage.getItem("meteo_preferences"));
       localStorage.setItem("meteo_preferences", JSON.stringify({ ...prefs, showWind: true }));

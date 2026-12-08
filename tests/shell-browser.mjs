@@ -43,16 +43,50 @@ try {
   await page.click("#btn-about-back");
 
   await page.click("#btn-config");
-  await page.selectOption("#config-theme", "dark");
-  check((await page.getAttribute("html", "data-theme")) === "dark", "choosing the dark theme previews it at once");
+  check(await page.isChecked('#config-theme-switch input[value="system"]'), "Settings starts on the System theme");
+  check(await page.getAttribute("html", "data-theme") === null, "the System theme leaves data-theme to the stylesheet");
+  await page.check('#config-theme-switch input[value="dark"]', { force: true });
+  check((await page.getAttribute("html", "data-theme")) === "dark", "choosing the dark theme applies it at once");
+  check(await page.evaluate(() => localStorage.getItem("meteo.theme") === "dark"), "the theme is stored under meteo.theme at once");
+  // No app label rule may leak into the shared segmented options: they need no margin and a regular weight until checked.
+  const options = await page.$$eval("#config-theme-switch .segmented__option", (nodes) => nodes.map((node) => {
+    const style = getComputedStyle(node);
+    const track = node.parentElement.getBoundingClientRect();
+    const box = node.getBoundingClientRect();
+    return { value: node.querySelector("input").value, margin: style.marginBottom, weight: style.fontWeight, top: box.top - track.top, bottom: track.bottom - box.bottom };
+  }));
+  check(options.every((o) => o.margin === "0px"), `the theme options have no bottom margin (${options.map((o) => o.margin).join(", ")})`);
+  check(options.filter((o) => o.value !== "dark").every((o) => o.weight === "400") && options.find((o) => o.value === "dark").weight === "600",
+    `only the checked theme option is semibold (${options.map((o) => `${o.value} ${o.weight}`).join(", ")})`);
+  check(options.every((o) => Math.abs(o.top - 4) < 1) && options.some((o) => Math.abs(o.bottom - 4) < 1),
+    `the theme options sit evenly inside their track (top ${options.map((o) => o.top)}, bottom ${options.map((o) => o.bottom)})`);
+  check((await page.getAttribute('meta[name="theme-color"]', "content")) === "#0f172a", "the dark theme sets the dark theme-color");
   await page.keyboard.press("Escape");
-  check((await page.getAttribute("html", "data-theme")) === "light", "closing Settings without saving reverts the preview");
+  check((await page.getAttribute("html", "data-theme")) === "dark", "closing Settings keeps the chosen theme");
   check(await page.isVisible("#screen-start"), "Escape returns to the start view");
+  await page.reload({ waitUntil: "networkidle" });
+  check((await page.getAttribute("html", "data-theme")) === "dark", "the stored theme applies again after a reload");
+  await page.click("#btn-config");
+  check(await page.isChecked('#config-theme-switch input[value="dark"]'), "Settings shows the stored theme");
+  await page.check('#config-theme-switch input[value="system"]', { force: true });
+  check(await page.getAttribute("html", "data-theme") === null, "choosing System removes data-theme again");
+  check((await page.getAttribute('meta[name="theme-color"]', "content")) === "#1a56db", "the System theme with a light OS sets the blue theme-color");
+  await page.keyboard.press("Escape");
   await page.click("#btn-config");
   await page.selectOption("#config-theme-color", "yellow");
   check((await page.getAttribute("html", "data-accent")) === "yellow", "choosing the yellow accent previews it as data-accent");
   await page.keyboard.press("Escape");
   check((await page.getAttribute("html", "data-accent")) === "blue", "closing Settings without saving reverts the accent preview");
+  await page.click("#btn-config");
+  await page.selectOption("#config-theme-color", "red");
+  check((await page.getAttribute('meta[name="theme-color"]', "content")) === "#dc2626", "previewing the red accent sets the red theme-color");
+  await page.click("#btn-config-save");
+  await page.reload({ waitUntil: "networkidle" });
+  check((await page.getAttribute("html", "data-accent")) === "red", "the saved accent applies again after a reload");
+  check(await page.evaluate(() => !("theme" in JSON.parse(localStorage.getItem("meteo_preferences")))), "saving stores no theme in the preferences blob");
+  await page.click("#btn-config");
+  await page.selectOption("#config-theme-color", "blue");
+  await page.click("#btn-config-save");
 
   // A listener added after the app's own one sees whether the app prevented the browser's help.
   await page.evaluate(() => document.addEventListener("keydown", (e) => {
@@ -69,10 +103,10 @@ try {
   await captureViews(page, "about-f1");
   await page.keyboard.press("Escape");
   await page.click("#btn-config");
-  await page.selectOption("#config-theme", "dark");
+  await page.selectOption("#config-theme-color", "yellow");
   await page.keyboard.press("F1");
   check(await page.isVisible("#screen-about") && await page.isHidden("#screen-config"), "F1 in Settings opens the About view");
-  check((await page.getAttribute("html", "data-theme")) === "light", "F1 in Settings reverts the unsaved theme preview");
+  check((await page.getAttribute("html", "data-accent")) === "blue", "F1 in Settings reverts the unsaved accent preview");
   await page.keyboard.press("Escape");
   check(await page.isVisible("#screen-start"), "Escape returns to the start view after F1");
 
@@ -224,7 +258,7 @@ for (const width of [390, 1440]) {
       }
       await sizedPage.keyboard.press("Escape");
 
-      const durations = await sizedPage.$$eval(".btn-start-arrow, .start-meta-item, #location-input, #config-theme",
+      const durations = await sizedPage.$$eval(".btn-start-arrow, .start-meta-item, #location-input, #config-theme-switch .segmented__option",
         (nodes) => nodes.map((node) => getComputedStyle(node).transitionDuration));
       check(durations.length > 4 && durations.every((value) => value.split(",").every((part) => parseFloat(part) === 0)),
         `reduced motion turns every control transition off at ${size} (${[...new Set(durations)].join(" | ")})`);
@@ -278,6 +312,49 @@ const TEXT = {
   }
   finally {
     await palette.close();
+  }
+}
+
+// The System theme follows the OS: no data-theme, so the media-query copy of the dark tokens applies.
+{
+  const { browser: system, page: systemPage, problems: systemProblems } = await launchBrowser({
+    viewport: { width: 390, height: 844 }, colorScheme: "dark",
+  });
+  try {
+    await systemPage.goto(`${server.url}?lang=en&theme-color=yellow`, { waitUntil: "networkidle" });
+    check(await systemPage.getAttribute("html", "data-theme") === null, "System with a dark OS leaves data-theme unset");
+    for (const [token, hex] of Object.entries({ bg: "#0f172a", "text": "#f1f5f9", primary: "#d97706" })) {
+      check(await resolveColor(systemPage, `var(--color-${token})`) === rgb(hex), `System with a dark OS uses the dark yellow --color-${token}`);
+    }
+    check((await systemPage.getAttribute('meta[name="theme-color"]', "content")) === "#0f172a", "System with a dark OS sets the dark theme-color");
+    await systemPage.emulateMedia({ colorScheme: "light", reducedMotion: "reduce" });
+    check(await resolveColor(systemPage, "var(--color-bg)") !== rgb("#0f172a"), "System follows the OS back to light without a reload");
+    // The media query change event reaches the page asynchronously.
+    await systemPage.waitForFunction(() => document.querySelector('meta[name="theme-color"]').content === "#ca8a04", null, { timeout: 3000 })
+      .then(() => check(true, "System follows the OS back to the yellow theme-color"),
+        async () => check(false, `System follows the OS back to the yellow theme-color (${await systemPage.getAttribute('meta[name="theme-color"]', "content")})`));
+
+    await systemPage.evaluate(() => {
+      localStorage.clear();
+      localStorage.setItem("meteo_preferences", JSON.stringify({ theme: "dark", themeColor: "red", showWind: true }));
+    });
+    await systemPage.goto(`${server.url}?lang=en`, { waitUntil: "networkidle" });
+    check(await systemPage.getAttribute("html", "data-theme") === "dark", "a theme stored in the old preferences keeps applying");
+    check(await systemPage.getAttribute("html", "data-accent") === "red", "the accent stored in the preferences keeps applying");
+    check(await systemPage.evaluate(() => localStorage.getItem("meteo.theme") === "dark"
+      && JSON.stringify(JSON.parse(localStorage.getItem("meteo_preferences"))) === JSON.stringify({ themeColor: "red", showWind: true })),
+    "the old stored theme moved to meteo.theme and the other preferences stayed");
+    await systemPage.goto(`${server.url}?lang=en&theme=light`, { waitUntil: "networkidle" });
+    check(await systemPage.getAttribute("html", "data-theme") === "light" && await systemPage.evaluate(() => localStorage.getItem("meteo.theme") === "dark"),
+      "?theme= overrides the stored theme for the visit without storing it");
+    check(systemProblems.length === 0, `no System-theme console, page or network errors${systemProblems.length ? `:\n${systemProblems.join("\n")}` : ""}`);
+  }
+  catch (err) {
+    failed = true;
+    console.error(err.message);
+  }
+  finally {
+    await system.close();
   }
 }
 

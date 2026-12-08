@@ -2,12 +2,11 @@ import { attachField } from "../vendor/design/js/field.js";
 import { el } from "./dom.js";
 import { getStoredPreferences, setStoredPreferences } from "./preferences.js";
 import { showScreen } from "./screens.js";
-import { applyTheme } from "./theme.js";
+import { applyAccent } from "./theme-setup.js";
 import { getLang, setLang, SUPPORTED_LANGS } from "./language.js";
 import { displaySettings } from "./forecast.js";
 import { activeUnits, storedUnits } from "./units.js";
 
-let initialThemeSetting = "system";
 let initialThemeColor = "blue";
 // True once a unit select changed during this visit of the settings view.
 let unitsTouched = false;
@@ -31,14 +30,13 @@ export function touchUnits() {
 }
 
 /**
- * Preview theme and accent color changes immediately.
+ * Preview an accent color change immediately; Save keeps it and closing without saving reverts it.
+ * The theme needs no preview: the shared theme switch applies and stores it as soon as it changes.
  *
  * @returns {void}
  */
-export function previewTheme() {
-  const themeSetting = el.configTheme.value || "system";
-  const themeColor = el.configThemeColor.value || "blue";
-  applyTheme(themeSetting, themeColor);
+export function previewAccent() {
+  applyAccent(el.configThemeColor.value);
 }
 
 /**
@@ -47,10 +45,8 @@ export function previewTheme() {
  * @returns {void}
  */
 export function openConfigView() {
-  initialThemeSetting = document.documentElement.getAttribute("data-theme-setting") || "system";
   initialThemeColor = document.documentElement.getAttribute("data-accent") || "blue";
   el.configLanguage.value = getLang();
-  el.configTheme.value = initialThemeSetting;
   el.configThemeColor.value = initialThemeColor;
   const prefs = getStoredPreferences();
   const settings = displaySettings(prefs);
@@ -65,13 +61,12 @@ export function openConfigView() {
 }
 
 /**
- * Leave the settings view without saving, reverting any uncommitted theme preview.
+ * Leave the settings view without saving, reverting any uncommitted accent preview.
  *
  * @returns {void}
  */
 export function closeConfigView() {
-  applyTheme(initialThemeSetting, initialThemeColor);
-  el.configTheme.value = initialThemeSetting;
+  applyAccent(initialThemeColor);
   el.configThemeColor.value = initialThemeColor;
   showScreen("start");
 }
@@ -81,7 +76,7 @@ export function closeConfigView() {
  *
  * A changed language is loaded afterwards; the "languagechange" event re-renders the strings.
  * A "settingschange" event lets the forecast view apply the display settings.
- * Units are only stored once set before or chosen now, so a theme-only save keeps their prefill open.
+ * Units are only stored once set before or chosen now, so an accent-only save keeps their prefill open.
  *
  * @returns {void}
  */
@@ -89,14 +84,11 @@ export function saveConfig() {
   const newLang = el.configLanguage.value;
   const languageChanged = SUPPORTED_LANGS.includes(newLang) && newLang !== getLang();
 
-  const themeSetting = el.configTheme.value || "system";
   const themeColor = el.configThemeColor.value || "blue";
-  applyTheme(themeSetting, themeColor);
-  initialThemeSetting = themeSetting;
+  applyAccent(themeColor);
   initialThemeColor = themeColor;
 
   const patch = {
-    theme: themeSetting,
     themeColor,
     showWind: el.configShowWind.checked,
     showConditions: el.configShowConditions.checked,
