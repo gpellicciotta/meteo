@@ -12,12 +12,11 @@ review: agent
 preview: none
 protocol: standard
 usage:
-  worker: {turns: 1, duration_s: 1005.7, input: 118, output: 53430, cache_read: 8411108, cache_write: 160368}
+  worker: {turns: 2, duration_s: 1339.0, input: 152, output: 61093, cache_read: 11629181, cache_write: 178447}
   review: {turns: 1, duration_s: 368.8, input: 192315, output: 21349, cache_read: 3373625}
-review_status: rejected
-review_round: 1
-review_requested_at: "2026-12-08T11:03:24Z"
-reviewed_by: "@gemini"
+review_status: pending
+review_round: 2
+review_requested_at: "2026-12-08T11:15:34Z"
 review_session: antigravity-20261208-586eff
 work_duration: 1389.7
 ---
@@ -85,4 +84,7 @@ Completion check: python scripts/devops.py check
   Removed the bare label rule leaking margin and weight into segmented options; added a browser assertion, regenerated sw.js, and reran all checks.
   - Review round 1 blocking defect fixed.
   - Style guide now names the segmented theme switch.
+
+- [2026-12-08] **[Review]**
+  Round 2 requested (mode: agent).
 
