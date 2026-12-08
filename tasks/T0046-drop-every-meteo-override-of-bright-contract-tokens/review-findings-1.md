@@ -4,10 +4,13 @@ round: 1
 verdict: rejected
 blocking: 2
 reviewer: "@gemini"
-reviewed_at: 2026-12-08T12:09:43Z
+reviewed_at: 2026-12-08T12:14:19Z
 reviewed_commit: "afe7964"
 base_commit: "caf237f"
 branch: task/T0046-drop-every-meteo-override-of-bright-contract-tokens
+session: antigravity-20261208-eeec6b
+session_agent: antigravity
+session_created_at: 2026-12-08T12:09:43Z
 ---
 # Review Findings: Task T0046 (Round 1)
 

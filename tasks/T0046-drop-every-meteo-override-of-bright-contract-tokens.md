@@ -13,9 +13,13 @@ preview: none
 protocol: standard
 usage:
   worker: {turns: 1, duration_s: 834.1, input: 78, output: 30641, cache_read: 4485016, cache_write: 124488}
-review_status: pending
+  review: {turns: 1, duration_s: 273.0, input: 189973, output: 18081, cache_read: 3025671}
+review_status: rejected
 review_round: 1
 review_requested_at: "2026-12-08T12:09:42Z"
+reviewed_by: "@gemini"
+review_session: antigravity-20261208-eeec6b
+work_duration: 1119.7
 ---
 # T0046: Drop every meteo override of bright contract tokens, adopting the refreshed bright palette and its AA labels
 
@@ -70,4 +74,17 @@ Completion check: python scripts/devops.py check
 
 - [2026-12-08] **[Review]**
   Round 1 requested (mode: agent).
+
+- [2026-12-08] **[Review]**
+  Round 1 rejected by @gemini: Core palette changes are solid: `css/tokens.css` overrides zero contract or vendored tokens, `docs/specs/visual-style-guide.md` empties the override table and lists only.
+  - Findings: [review-findings-1.md](T0046-drop-every-meteo-override-of-bright-contract-tokens/review-findings-1.md).
+
+- [2026-12-08] **[Implement]**
+  Review round 1 rework: updated dark-blue browser test, regenerated sw.js, aligned blue primary-dark, removed override wording.
+
+- [2026-12-08] **[Verify]**
+  Recorded task outcomes after rework.
+  - Files touched: 9.
+  - Lines touched: 381.
+  - Reopenings: 0.
 

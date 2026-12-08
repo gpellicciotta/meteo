@@ -58,3 +58,28 @@ ok - no palette console, page or network errors
 ok - no System-theme console, page or network errors
 ok - no failed forecast console, page or network errors
 ```
+
+### Review round 1 rework
+Fixes: `tests/dark-blue-browser.mjs` expects the bright blues, `sw.js` regenerated with `python scripts/devops.py sw`, light blue `--color-primary-dark` is `#004c6f`, leftover "override" wording removed, and two formatting glitches fixed.
+Command: `node tests/dark-blue-browser.mjs`, exit code 0.
+
+```text
+ok - dark hover fill is rgb(123, 201, 252)
+ok - dark focus fill is rgb(0, 173, 246)
+ok - dark focus label is rgb(1, 26, 38)
+ok - no console, page or network errors:
+```
+
+Command: `python scripts/devops.py check`, exit code 0.
+
+```text
+All 6 markdown files passed linting.
+integrity: PASS
+conformance: PASS
+Ran 48 tests in 47.170s
+OK
+ Test Files  14 passed (14)
+      Tests  354 passed (354)
+```
+
+Command: `npm run test:browser`, exit code 0 with 484 `ok` lines and no `not ok` line.
