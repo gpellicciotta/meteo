@@ -13,7 +13,10 @@ A summarized overview of all changes, per version of this project.
 
 ---
 
-## v1.3.1-pre
+## v1.4.0-pre
+- FrontEnd: Moved the Save button in Settings to the right edge of the action bar.
+- DevEx: Made the review server serve web files with fixed MIME types, so Windows registries that map `.js` to `text/plain` no longer break module scripts.
+- DevEx: Replaced the fixed 100 ms wait in the guide badge browser check with a wait for a settled layout, ending its random failures at 320 px.
 - FrontEnd: Moved focus to the forecast region once the forecast of a place the user picked renders, from the list, a single search result, or the current location button, so a screen reader announces the new prediction at once; start-up, background refreshes, language and unit changes, and a saved forecast shown offline leave focus alone.
 - FrontEnd: Made the forecast a focusable region that Tab reaches, so a screen reader announces "Weather forecast for", the place, and the whole prediction summary as its name, which follows the language and units.
 - FrontEnd: Rebuilt the About view on the shared help page: search, topic chips, and FAQ items now hold the forecast guide, the icon meanings, the data sources, the support links, and the release notes, while the numbered sample card, its hover tips, and every translation stay; the About cards and their styles are gone.
