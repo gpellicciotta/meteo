@@ -1,6 +1,7 @@
 ---
 id: T0044
 owner: "@claude"
+session: claude-20261208-3e0b8d
 needs: []
 branch: task/T0044-vendor-support-webapp-v0-2-0-and-compare
 worktree: .plan/work/T0044-vendor-support-webapp-v0-2-0-and-compare
@@ -22,13 +23,13 @@ Compare before and after screenshots as [ADR-0007](https://github.com/gpelliccio
 Completion check: python scripts/devops.py check
 
 ## Task Execution Steps
-- [ ] **[Read]**      Read the changelog since v0.1.0 and list the components and shell parts the app uses.
-- [ ] **[Visual]**    Capture before screenshots of the main screens in light and dark, wide and narrow.
-- [ ] **[Implement]** Run `vendor` for v0.6.0 into the app's existing vendor folder and pinned look.
-- [ ] **[Implement]** Adapt app markup, styles, and the switch proof to the changes the screenshots reveal.
-- [ ] **[Verify]**    Run `python scripts/devops.py check` and the vendored integrity check.
-- [ ] **[Visual]**    Capture after screenshots and compare them with the before set.
-- [ ] **[Doc]**       Update CHANGELOG.md with the vendored version and any visible changes.
+- [x] **[Read]**      Read the changelog since v0.1.0 and list the components and shell parts the app uses.
+- [x] **[Visual]**    Capture before screenshots of the main screens in light and dark, wide and narrow.
+- [x] **[Implement]** Run `vendor` for v0.6.0 into the app's existing vendor folder and pinned look.
+- [x] **[Implement]** Adapt app markup, styles, and the switch proof to the changes the screenshots reveal.
+- [x] **[Verify]**    Run `python scripts/devops.py check` and the vendored integrity check.
+- [x] **[Visual]**    Capture after screenshots and compare them with the before set.
+- [x] **[Doc]**       Update CHANGELOG.md with the vendored version and any visible changes.
 - [ ] **[Review]**    Obtain review approval of the finished work before completion.
 
 ## Execution Log
@@ -40,3 +41,28 @@ Completion check: python scripts/devops.py check
 
 - [2026-12-08] **[Decided]**
   The user chose maximum design system use without overrides. This task keeps the overrides; T0046 removes them.
+
+- [2026-12-08] **[Read]**
+  Read changelog v0.2.0 to v0.6.0; app uses banner, toast, live region, shell top bar, focus ring, and bright look.
+
+- [2026-12-08] **[Visual]**
+  Captured 32 before screenshots and styles.json with switch-proof.mjs into the companion before folder.
+
+- [2026-12-08] **[Implement]**
+  Vendored v0.6.0 with npx vendor; regenerated sw.js precache; updated version pin test and style guide palette table.
+
+- [2026-12-08] **[Visual]**
+  Compared before and after in companion folders: Lexend, raspberry banner, wrapped offline text, teal dark bars. See validation-proof.md.
+
+- [2026-12-08] **[Doc]**
+  Added FrontEnd entries to both changelogs. Kept token overrides; teal dark bars on navy page resolve when they are dropped.
+
+- [2026-12-08] **[Visual]**
+  Screenshots: [before start](T0044-vendor-support-webapp-v0-2-0-and-compare/before/start-390-light.png), [after start](T0044-vendor-support-webapp-v0-2-0-and-compare/after/start-390-light.png), [before about](T0044-vendor-support-webapp-v0-2-0-and-compare/before/about-390-dark.png), [after about](T0044-vendor-support-webapp-v0-2-0-and-compare/after/about-390-dark.png).
+
+- [2026-12-08] **[Verify]**
+  Recorded task outcomes; vendor files and sw.js are mechanical, excluded from the count.
+  - Files touched: 6.
+  - Lines touched: 132.
+  - Reopenings: 0.
+
