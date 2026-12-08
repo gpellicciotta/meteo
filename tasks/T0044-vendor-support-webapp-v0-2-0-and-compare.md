@@ -1,11 +1,11 @@
 ---
 id: T0044
-owner: ~
+owner: "@claude"
 needs: []
-branch: —
-worktree: —
-status: ready
-started_at: —
+branch: task/T0044-vendor-support-webapp-v0-2-0-and-compare
+worktree: .plan/work/T0044-vendor-support-webapp-v0-2-0-and-compare
+status: active
+started_at: "2026-12-08T08:29:19Z"
 ended_at: —
 review: agent
 preview: none
@@ -29,6 +29,7 @@ Completion check: python scripts/devops.py check
 - [ ] **[Verify]**    Run `python scripts/devops.py check` and the vendored integrity check.
 - [ ] **[Visual]**    Capture after screenshots and compare them with the before set.
 - [ ] **[Doc]**       Update CHANGELOG.md with the vendored version and any visible changes.
+- [ ] **[Review]**    Obtain review approval of the finished work before completion.
 
 ## Execution Log
 - [2026-11-17] **[Doc]**
