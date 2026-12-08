@@ -3,7 +3,7 @@ An overview of all tasks and their planning.
 
 ## Next Milestone
 - [x] T0054 Align theme-color meta, manifest, and icons with the refreshed bright accent fills and the dark card tokens.
-- [ ] T0042 Make focusing the main forecast announce its prediction summary with a screen reader, verified with Narrator.
+- [~] T0042 [owner: @claude] Make focusing the main forecast announce its prediction summary with a screen reader, verified with Narrator.
 - [x] T0044 Vendor support.webapp v0.6.0 and compare the screenshots.
 - [x] T0050 Replace the install code in pwa.js with the shared install-prompt module.
 - [x] T0048 Replace the settings and search form controls with the shared field, checkbox, and switch components.
@@ -18,4 +18,4 @@ An overview of all tasks and their planning.
 - [x] T0053 Rebuild the About view on the shared help-page component, with its guide as FAQ topics and release notes.
 
 ## Backlog
-*(Currently no tasks)*
+- [ ] T0055 [protocol: adhoc] [needs: T0042] Verify with Narrator in Edge that Tab reaches the main forecast and announces its summary, and record the result.

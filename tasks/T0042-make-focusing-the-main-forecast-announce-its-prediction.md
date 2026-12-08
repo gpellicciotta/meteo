@@ -1,11 +1,11 @@
 ---
 id: T0042
-owner: ~
+owner: "@claude"
 needs: []
-branch: —
-worktree: —
-status: ready
-started_at: —
+branch: task/T0042-make-focusing-the-main-forecast-announce-its-prediction
+worktree: .plan/work/T0042-make-focusing-the-main-forecast-announce-its-prediction
+status: active
+started_at: "2026-12-08T16:53:11Z"
 ended_at: —
 review: agent
 preview: none
@@ -14,19 +14,27 @@ protocol: standard
 # T0042: Make focusing the main forecast announce its prediction summary with a screen reader, verified with Narrator
 
 ## Goals
-Make tabbing to the main forecast window announce the prediction summary, which Narrator currently does not.
-Decide the pattern first: a focusable region with an accessible name, or a labelled group with the summary as its description.
-Give it a name and a spoken summary, such as place, temperature, and conditions.
-Keep it in sync when the forecast, language, or units change.
-Verify by hand with Narrator and Edge, recording what is announced.
-Narrator announces the section heading before the control; that is expected.
+Make the forecast section a focusable region that Tab reaches, announcing a spoken summary.
+Decided: option 1, a focusable region with an accessible name, not a labelled group.
+Give the section `tabindex="0"`, `role="region"`, and a name from the place, temperature, and conditions; use the prediction summary as its description.
+Update the name and description when the forecast, language, or units change.
+Show the shared focus ring on it.
+The user verifies with Narrator in Edge afterwards; T0055 records what is announced.
+Completion check: python scripts/devops.py check
 
 ## Task Execution Steps
-- [ ] **[Implement]** Implement required changes for T0042.
-- [ ] **[Verify]**    Verify implementation with automated test suites.
-- [ ] **[Doc]**       Update documentation and CHANGELOG.md.
+- [ ] **[Read]**      Read the forecast markup, forecast-view.js, and where the summary and units refresh.
+- [ ] **[Implement]** Author tests for focusability, role, name, description, and updates on language and unit changes.
+- [ ] **[Verify]**    Run the new tests and confirm they fail before the change.
+- [ ] **[Implement]** Make the forecast a labelled focusable region and keep its name and description in sync.
+- [ ] **[Verify]**    Run `python scripts/devops.py check` and the forecast browser suite.
+- [ ] **[Doc]**       Update CHANGELOG.md and the visual style guide.
 - [ ] **[Review]**    Obtain review approval of the finished work before completion.
 
 ## Execution Log
 - [2026-11-17] **[Doc]**
   Companion task file scaffolded at task creation.
+
+- [2026-12-08] **[Decided]**
+  The user chose option 1: a focusable region with an accessible name. Manual Narrator verification moved to T0055.
+
