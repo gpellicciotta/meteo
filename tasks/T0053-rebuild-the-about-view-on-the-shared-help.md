@@ -11,6 +11,11 @@ ended_at: —
 review: agent
 preview: none
 protocol: standard
+usage:
+  worker: {turns: 1, duration_s: 1245.9, input: 176, output: 92065, cache_read: 17823538, cache_write: 264810}
+review_status: pending
+review_round: 1
+review_requested_at: "2026-12-08T15:49:11Z"
 ---
 # T0053: Rebuild the About view on the shared help-page component, with its guide as FAQ topics and release notes
 
@@ -72,4 +77,7 @@ Completion check: python scripts/devops.py check
 - [2026-12-08] **[Doc]**
   Added changelog entries in both languages and an About view section in the style guide.
   - Removed seven unused accent tokens and their contrast checks.
+
+- [2026-12-08] **[Review]**
+  Round 1 requested (mode: agent).
 
