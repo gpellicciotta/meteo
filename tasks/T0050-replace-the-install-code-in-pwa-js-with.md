@@ -11,6 +11,11 @@ ended_at: —
 review: agent
 preview: none
 protocol: standard
+usage:
+  worker: {turns: 1, duration_s: 412.9, input: 60, output: 12123, cache_read: 2389434, cache_write: 67683}
+review_status: pending
+review_round: 1
+review_requested_at: "2026-12-08T09:34:44Z"
 ---
 # T0050: Replace the install code in pwa.js with the shared install-prompt module
 
@@ -56,4 +61,7 @@ Completion check: python scripts/devops.py check
 
 - [2026-12-08] **[Doc]**
   Added English and Dutch CHANGELOG entries under v1.3.1-pre.
+
+- [2026-12-08] **[Review]**
+  Round 1 requested (mode: agent).
 
