@@ -17,4 +17,4 @@ An overview of all tasks and their planning.
 - [ ] T0053 [needs: T0051] Rebuild the About view on the shared help-page component, with its guide as FAQ topics and release notes.
 
 ## Backlog
-*(Currently no tasks)*
+- [ ] T0054 Align theme-color meta, manifest, and icons with the refreshed bright accent fills and the dark card tokens.
