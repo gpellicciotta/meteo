@@ -12,12 +12,11 @@ review: agent
 preview: none
 protocol: standard
 usage:
-  worker: {turns: 1, duration_s: 834.1, input: 78, output: 30641, cache_read: 4485016, cache_write: 124488}
+  worker: {turns: 2, duration_s: 1079.2, input: 100, output: 36371, cache_read: 6289147, cache_write: 141082}
   review: {turns: 1, duration_s: 273.0, input: 189973, output: 18081, cache_read: 3025671}
-review_status: rejected
-review_round: 1
-review_requested_at: "2026-12-08T12:09:42Z"
-reviewed_by: "@gemini"
+review_status: pending
+review_round: 2
+review_requested_at: "2026-12-08T12:18:47Z"
 review_session: antigravity-20261208-eeec6b
 work_duration: 1119.7
 ---
@@ -87,4 +86,7 @@ Completion check: python scripts/devops.py check
   - Files touched: 9.
   - Lines touched: 381.
   - Reopenings: 0.
+
+- [2026-12-08] **[Review]**
+  Round 2 requested (mode: agent).
 
