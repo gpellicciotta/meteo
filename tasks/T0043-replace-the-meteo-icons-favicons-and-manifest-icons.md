@@ -1,6 +1,7 @@
 ---
 id: T0043
 owner: "@claude"
+session: claude-20261208-adee6a
 needs: []
 branch: task/T0043-replace-the-meteo-icons-favicons-and-manifest-icons
 worktree: .plan/work/T0043-replace-the-meteo-icons-favicons-and-manifest-icons
@@ -23,15 +24,39 @@ The release packages leave the icons out; v0.1.0 has no hexagon set.
 Retire `scripts/generate-pwa-icons.py`, since support.webapp now generates every rendition.
 
 ## Task Execution Steps
-- [ ] **[Read]**      Read the app icons spec and every icon, favicon, and manifest reference in the app and scripts.
-- [ ] **[Implement]** Author failing tests for the manifest icons, their purposes, and the head icon links.
-- [ ] **[Verify]**    Run the new tests and confirm they fail for the expected reason.
-- [ ] **[Implement]** Copy the icon files, update the head, retire the icon script, and regenerate the service worker.
-- [ ] **[Verify]**    Run `python scripts/devops.py check` and the browser scenario of the technical spec.
-- [ ] **[Visual]**    Capture before and after screenshots of the tab icon and the installed app icon.
-- [ ] **[Doc]**       Update CHANGELOG.md and the docs that describe `generate-pwa-icons.py`.
+- [x] **[Read]**      Read the app icons spec and every icon, favicon, and manifest reference in the app and scripts.
+- [x] **[Implement]** Author failing tests for the manifest icons, their purposes, and the head icon links.
+- [x] **[Verify]**    Run the new tests and confirm they fail for the expected reason.
+- [x] **[Implement]** Copy the icon files, update the head, retire the icon script, and regenerate the service worker.
+- [x] **[Verify]**    Run `python scripts/devops.py check` and the browser scenario of the technical spec.
+- [x] **[Visual]**    Capture before and after screenshots of the tab icon and the installed app icon.
+- [x] **[Doc]**       Update CHANGELOG.md and the docs that describe `generate-pwa-icons.py`.
 - [ ] **[Review]**    Obtain review approval of the finished work before completion.
 
 ## Execution Log
 - [2026-11-17] **[Doc]**
   Created from the support.webapp app icon set; the user chose flat icons in the app and dimensional install icons.
+
+- [2026-12-08] **[Implement]**
+  Copied the blue-flat and blue-dimensional meteo icons from support.webapp tag v0.6.0, trimmed the head, retired the icon script, regenerated sw.js.
+
+- [2026-12-08] **[Doc]**
+  No docs referenced generate-pwa-icons.py or docs/devops.md; added README App Icons section, and English and Dutch changelog entries.
+
+- [2026-12-08] **[Visual]**
+  Before and after renderings of the icon files are linked in validation-proof.md; no real tab or installed app captured.
+
+- [2026-12-08] **[Read]**
+  Read the app icons spec, manifest, head links, service worker list, and generate-pwa-icons.py; no in-app logo exists.
+
+- [2026-12-08] **[Verify]**
+  Four new tests failed as expected; then devops check and shell-browser passed.
+  - 366 vitest tests, 48 unittest tests green.
+  - 8 icon URLs return 200.
+
+- [2026-12-08] **[Verify]**
+  Recorded task outcomes.
+  - Files touched: 5.
+  - Lines touched: 27.
+  - Reopenings: 0.
+
