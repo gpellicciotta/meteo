@@ -5,7 +5,7 @@ An overview of all tasks and their planning.
 - [ ] T0042 Make focusing the main forecast announce its prediction summary with a screen reader, verified with Narrator.
 - [x] T0044 Vendor support.webapp v0.6.0 and compare the screenshots.
 - [x] T0050 Replace the install code in pwa.js with the shared install-prompt module.
-- [~] T0048 [owner: @claude] Replace the settings and search form controls with the shared field, checkbox, and switch components.
+- [x] T0048 Replace the settings and search form controls with the shared field, checkbox, and switch components.
 - [ ] T0045 Precache the vendored Lexend fonts in sw.js and make the precache test follow font url() references.
 - [ ] T0041 Replace meteo's CSS data-tooltip and title tooltips with the package attachTooltip, so descriptions are announced.
 - [ ] T0052 Replace meteo's i18n.js with the shared i18n module, keeping the data-i18n markup and both catalogs.
