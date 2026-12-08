@@ -40,6 +40,23 @@ try {
   check(first.controlled && first.caches.length === 1, "the first install precaches every asset and controls the page");
   check(first.toasts.length === 0, "the first install shows no Update toast");
 
+  await page.context().setOffline(true);
+  try {
+    await page.reload({ waitUntil: "load" });
+    const offline = await page.evaluate(async () => {
+      await document.fonts.ready;
+      return {
+        usable: document.fonts.check('1em "Lexend Variable"'),
+        loaded: [...document.fonts].filter((face) => face.family.includes("Lexend") && face.status === "loaded").length,
+        heading: Boolean(document.querySelector("h1, h2, button")),
+      };
+    });
+    check(offline.heading && offline.usable && offline.loaded > 0, `an offline reload renders the page with the cached Lexend font (${offline.loaded} font file(s) loaded)`);
+  }
+  finally {
+    await page.context().setOffline(false);
+  }
+
   const sw = join(copy, "sw.js");
   writeFileSync(sw, readFileSync(sw, "utf-8").replace(/const CACHE_NAME = "([^"]+)";/, 'const CACHE_NAME = "$1-next";'));
   await page.evaluate(async () => (await navigator.serviceWorker.getRegistration()).update());

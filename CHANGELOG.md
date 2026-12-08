@@ -14,6 +14,7 @@ A summarized overview of all changes, per version of this project.
 ---
 
 ## v1.3.1-pre
+- FrontEnd: Precached the vendored Lexend font files in the service worker, so the font works offline.
 - FrontEnd: Moved the vendored design system to v0.6.0, adding the Lexend font, the focus glow, and refreshed component and banner spacing.
 - FrontEnd: Replaced the install button code with the shared install-prompt module, which hides the button in the installed app and after a dismissed prompt.
 - FrontEnd: Replaced the search input and the settings selects and checkboxes with the shared field and checkbox components, keeping their labels, ids, and saved values.
