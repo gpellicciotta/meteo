@@ -55,59 +55,48 @@ describe("the forecast region markup", () => {
     expect(document.getElementById("forecast").hasAttribute("aria-labelledby")).toBe(false);
   });
 
-  it("has name strings in both languages", () => {
+  it("has a name string with the place in both languages", () => {
     for (const lang of ["en", "nl"]) {
       const dict = strings(lang);
       expect(dict["forecast.region_name"], lang).toContain("{place}");
-      expect(dict["forecast.region_name_condition"], lang).toContain("{condition}");
+      expect(dict["forecast.region_name"], lang).not.toContain("{summary}");
+      expect(dict["forecast.region_name_condition"], lang).toBeUndefined();
     }
   });
 });
 
 describe("renderRegion", () => {
+  const SUMMARY = ["Rain expected from 09:00 (up to 1.1 mm per hour).", "Temperature between 25 and 32 °C."].join("\n");
+
   /**
-   * Render the region of the forecast element for a first hour.
+   * Render the region of the forecast element.
    *
-   * @param {object} hour - First visible hour.
-   * @param {object} [settings] - Display settings and units.
-   * @param {string} [description] - Summary text, with its sentences on separate lines.
+   * @param {string} [summary] - Summary text, with its sentences on separate lines.
    * @returns {HTMLElement} The forecast section.
    */
-  function render(hour, settings = SETTINGS, description = "Dry.\nTemperature between 10 and 15 °C.") {
+  function render(summary = SUMMARY) {
     const section = document.getElementById("forecast");
-    view.renderRegion(section, "Gent, Flanders, Belgium", hour, settings, description);
+    view.renderRegion(section, "Singapore", summary);
     return section;
   }
 
-  it("names the place and the temperature", () => {
-    expect(render(RAINY_HOUR).getAttribute("aria-label")).toBe("Gent, Flanders, Belgium, 10 °C");
+  it("names the region with the forecast intro, the place, and the whole summary", () => {
+    expect(render().getAttribute("aria-label")).toBe(
+      "Weather forecast for Singapore. Rain expected from 09:00 (up to 1.1 mm per hour). Temperature between 25 and 32 °C.");
   });
 
-  it("adds the conditions when they are shown", () => {
-    const section = render(RAINY_HOUR, { ...SETTINGS, showConditions: true });
-    expect(section.getAttribute("aria-label")).toBe("Gent, Flanders, Belgium, 10 °C, rain");
-  });
-
-  it("leaves the conditions out when the hour has none", () => {
-    const section = render({ temperature: 9.6, condition: null }, { ...SETTINGS, showConditions: true });
-    expect(section.getAttribute("aria-label")).toBe("Gent, Flanders, Belgium, 10 °C");
-  });
-
-  it("follows the units", () => {
-    expect(render(RAINY_HOUR, { ...SETTINGS, units: IMPERIAL }).getAttribute("aria-label")).toBe("Gent, Flanders, Belgium, 49 °F");
+  it("puts everything in the name, because Narrator does not read descriptions", () => {
+    expect(render().hasAttribute("aria-description")).toBe(false);
+    expect(render().hasAttribute("aria-describedby")).toBe(false);
   });
 
   it("follows the language", () => {
     i18n.setCatalog(strings("nl"));
-    const section = render(RAINY_HOUR, { ...SETTINGS, showConditions: true });
-    expect(section.getAttribute("aria-label")).toBe("Gent, Flanders, Belgium, 10 °C, regen");
+    expect(render(["Droog.", "Temperatuur tussen 10 en 15 °C."].join("\n")).getAttribute("aria-label"))
+      .toBe("Weerbericht voor Singapore. Droog. Temperatuur tussen 10 en 15 °C.");
   });
 
-  it("names only the place when the temperature is unknown", () => {
-    expect(render({ temperature: null, condition: null }).getAttribute("aria-label")).toBe("Gent, Flanders, Belgium");
-  });
-
-  it("describes the region with the summary on one line", () => {
-    expect(render(RAINY_HOUR).getAttribute("aria-description")).toBe("Dry. Temperature between 10 and 15 °C.");
+  it("names only the intro and the place when there is no summary", () => {
+    expect(render("").getAttribute("aria-label")).toBe("Weather forecast for Singapore");
   });
 });

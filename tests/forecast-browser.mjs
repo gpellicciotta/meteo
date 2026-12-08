@@ -271,9 +271,9 @@ let failed = false;
     let announced = await region();
     check(announced.role === "region" && announced.tabindex === "0" && announced.labelledby === null,
       "the forecast is a focusable region named by script");
-    check(announced.name === "Gent, Flanders, Belgium, 10 °C", `the region name holds the place and the temperature (${announced.name})`);
-    check(announced.description === announced.summary && announced.description.includes("13:00"),
-      `the region description is the prediction summary (${announced.description})`);
+    check(announced.name === `Weather forecast for ${announced.heading}. ${announced.summary}` && announced.name.includes("13:00"),
+      `the region name holds the intro, the place, and the whole prediction summary (${announced.name})`);
+    check(announced.description === null, "the region has no description, which Narrator does not read");
     const label = await page.textContent("#forecast-chart > li:nth-child(5) .sr-only");
     check(label === "14:00: 1.2 mm rain, 70% chance, 12 °C, wind 20 km/h from the southwest", `bars carry a screen reader description (${label})`);
     const updated = await page.textContent("#forecast-updated");
@@ -292,10 +292,8 @@ let failed = false;
     await page.waitForFunction(() => document.getElementById("forecast-place").textContent.includes("Vlaanderen"));
     check(true, "the place name follows the language switch");
     announced = await region();
-    check(announced.name === `${announced.heading}, 10 °C` && announced.name.includes("Vlaanderen"),
-      `the region name follows the language switch (${announced.name})`);
-    check(announced.description === announced.summary && announced.description.includes("Regen verwacht"),
-      `the region description follows the language switch (${announced.description})`);
+    check(announced.name === `Weerbericht voor ${announced.heading}. ${announced.summary}` && announced.name.includes("Vlaanderen")
+      && announced.name.includes("Regen verwacht"), `the region name follows the language switch (${announced.name})`);
     await captureViews(page, "forecast-nl");
 
     await openSearch(page);
@@ -1414,16 +1412,16 @@ function measureStartLayout(page) {
       summary: document.getElementById("forecast-summary").textContent.replaceAll("\n", " "),
     }));
     let announced = await regionOf();
-    check(announced.name === `${announced.heading}, 49 °F`, `the region name follows the units (${announced.name})`);
-    check(announced.description === announced.summary && announced.description.includes("°F."),
-      `the region description follows the units (${announced.description})`);
+    check(announced.name === `Weather forecast for ${announced.heading}. ${announced.summary}` && announced.name.includes("°F."),
+      `the region name follows the units (${announced.name})`);
+    const unitsName = announced.name;
     await page.evaluate(() => {
       const prefs = JSON.parse(localStorage.getItem("meteo_preferences"));
       localStorage.setItem("meteo_preferences", JSON.stringify({ ...prefs, showConditions: true }));
       document.dispatchEvent(new Event("settingschange"));
     });
     announced = await regionOf();
-    check(announced.name === `${announced.heading}, 49 °F, rain`, `the region name adds the conditions when shown (${announced.name})`);
+    check(announced.name === unitsName, `the region name stays the summary when conditions are shown (${announced.name})`);
     await page.evaluate(() => {
       const prefs = JSON.parse(localStorage.getItem("meteo_preferences"));
       localStorage.setItem("meteo_preferences", JSON.stringify({ ...prefs, showConditions: false }));

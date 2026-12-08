@@ -406,29 +406,21 @@ export function renderSummary(target, hours, startsNow, settings) {
 }
 
 /**
- * Name and describe the focusable forecast region for screen readers.
+ * Name the focusable forecast region for screen readers.
  *
- * The name holds the place, the first hour's temperature, and its condition when conditions are shown.
- * The description is the prediction summary on one line, without the condition icon's name.
+ * The name holds the intro, the place, and the prediction summary on one line, because Narrator reads the name
+ * and the role of a focused region, and skips its description.
  *
  * @param {HTMLElement} target - Forecast region.
  * @param {string} place - Place heading.
- * @param {{temperature: number|null, condition: {name: string}|null}} hour - First visible hour.
- * @param {{showConditions: boolean, units: object}} settings - Display settings and units.
  * @param {string} summary - Summary sentences, one per line.
  * @returns {void}
  */
-export function renderRegion(target, place, hour, settings, summary) {
-  const { units } = settings;
-  let name = place;
-  if (hour.temperature !== null) {
-    const vars = { place, temp: formatUnitValue("temperature", hour.temperature, units), temp_unit: unitLabel("temperature", units) };
-    name = settings.showConditions && hour.condition
-      ? t("forecast.region_name_condition", { ...vars, condition: t(`forecast.condition_${hour.condition.name}`).toLocaleLowerCase(getLang()) })
-      : t("forecast.region_name", vars);
-  }
-  target.setAttribute("aria-label", name);
-  target.setAttribute("aria-description", summary.replaceAll("\n", " "));
+export function renderRegion(target, place, summary) {
+  const sentences = summary.split(/\r?\n/).map((line) => line.trim()).filter(Boolean);
+  const intro = sentences.length ? `${t("forecast.region_name", { place })}.` : t("forecast.region_name", { place });
+  target.setAttribute("aria-label", [intro, ...sentences].join(" "));
+  target.removeAttribute("aria-description");
 }
 
 /**
@@ -465,7 +457,7 @@ function renderForecast(event = "rendered") {
     time: view.updatedAt.toLocaleTimeString(getLang(), { hour: "2-digit", minute: "2-digit", hourCycle: "h23" }),
   });
   const summary = renderSummary(el.forecastSummary, hours, startsNow, settings);
-  renderRegion(el.forecast, placeLabel(), hours[0], settings, summary);
+  renderRegion(el.forecast, placeLabel(), summary);
   renderChart(el.forecastChart, hours, startsNow, settings);
   el.forecast.classList.remove("hidden");
   updateSearchRow(event);
