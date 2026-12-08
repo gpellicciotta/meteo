@@ -11,6 +11,11 @@ ended_at: —
 review: agent
 preview: none
 protocol: standard
+usage:
+  worker: {turns: 1, duration_s: 773.1, input: 106, output: 34995, cache_read: 6576965, cache_write: 140427}
+review_status: pending
+review_round: 1
+review_requested_at: "2026-12-08T10:19:29Z"
 ---
 # T0041: Replace meteo's CSS data-tooltip and title tooltips with the package attachTooltip, so descriptions are announced
 
@@ -55,4 +60,7 @@ Needs T0044: the vendored copy then includes `tooltip.js` and `attachLabelToolti
   - Files touched: 9.
   - Lines touched: 251.
   - Reopenings: 0.
+
+- [2026-12-08] **[Review]**
+  Round 1 requested (mode: agent).
 
