@@ -274,18 +274,18 @@ for (const width of [390, 1440]) {
   }
 }
 
-// The palette overrides of T0031 on the shared contract tokens; docs/specs/visual-style-guide.md lists them.
+// The bright look's palette, which meteo adopts without override; docs/specs/visual-style-guide.md explains the choice.
 const PALETTE = {
-  "light blue": { primary: "#1a56db", "primary-hover": "#163f9e", "primary-active": "#163f9e", "on-primary": "#ffffff", link: "#1a56db", "link-hover": "#1a56db", focus: "#1a56db" },
-  "dark blue": { primary: "#60a5fa", "primary-hover": "#93c5fd", "primary-active": "#bfdbfe", "on-primary": "#0f172a", link: "#93c5fd", "link-hover": "#93c5fd", focus: "#60a5fa" },
-  "light yellow": { primary: "#b88000", "primary-hover": "#a16207", "primary-active": "#a16207", "on-primary": "#ffffff", link: "#a16207", "link-hover": "#854d0e", focus: "#b88000" },
-  "dark yellow": { primary: "#d97706", "primary-hover": "#b45309", "primary-active": "#b45309", "on-primary": "#ffffff", link: "#d97706", "link-hover": "#fde68a", focus: "#d97706" },
-  "light red": { primary: "#dc2626", "primary-hover": "#b91c1c", "primary-active": "#b91c1c", "on-primary": "#ffffff", link: "#b91c1c", "link-hover": "#991b1b", focus: "#dc2626" },
-  "dark red": { primary: "#dc2626", "primary-hover": "#b91c1c", "primary-active": "#b91c1c", "on-primary": "#ffffff", link: "#fca5a5", "link-hover": "#fca5a5", focus: "#dc2626" },
+  "light blue": { primary: "#006796", "primary-hover": "#004c6f", "primary-active": "#004c6f", "on-primary": "#ffffff", link: "#004c6f", "link-hover": "#004c6f", focus: "#006796" },
+  "dark blue": { primary: "#00adf6", "primary-hover": "#7bc9fc", "primary-active": "#b2dffd", "on-primary": "#011a26", link: "#7bc9fc", "link-hover": "#7bc9fc", focus: "#00adf6" },
+  "light yellow": { primary: "#b88000", "primary-hover": "#b88000", "primary-active": "#b88000", "on-primary": "#111827", link: "#004c6f", "link-hover": "#004c6f", focus: "#006796" },
+  "dark yellow": { primary: "#d97706", "primary-hover": "#d97706", "primary-active": "#d97706", "on-primary": "#111827", link: "#7bc9fc", "link-hover": "#7bc9fc", focus: "#00adf6" },
+  "light red": { primary: "#db2157", "primary-hover": "#b71747", "primary-active": "#b71747", "on-primary": "#ffffff", link: "#004c6f", "link-hover": "#004c6f", focus: "#006796" },
+  "dark red": { primary: "#f77086", "primary-hover": "#fba4af", "primary-active": "#fdcace", "on-primary": "#011a26", link: "#7bc9fc", "link-hover": "#7bc9fc", focus: "#00adf6" },
 };
 const TEXT = {
-  light: { text: "#1f2933", "text-muted": "#6b7280" },
-  dark: { text: "#f1f5f9", "text-muted": "#94a3b8" },
+  light: { bg: "#f4f7f9", text: "#011a26", "text-muted": "#53646c" },
+  dark: { bg: "#011a26", text: "#f4f7f9", "text-muted": "#8ba6b3" },
 };
 {
   const { browser: palette, page: palettePage, problems: paletteProblems } = await launchBrowser({ viewport: { width: 390, height: 844 } });
@@ -302,7 +302,7 @@ const TEXT = {
           wrong.push(`--color-${token} ${actual} instead of ${hex}`);
         }
       }
-      check(wrong.length === 0, `the ${name} contract tokens follow the assessed overrides${wrong.length ? `: ${wrong.join("; ")}` : ""}`);
+      check(wrong.length === 0, `the ${name} contract tokens follow the bright look${wrong.length ? `: ${wrong.join("; ")}` : ""}`);
     }
     check(paletteProblems.length === 0, `no palette console, page or network errors${paletteProblems.length ? `:\n${paletteProblems.join("\n")}` : ""}`);
   }
@@ -323,12 +323,12 @@ const TEXT = {
   try {
     await systemPage.goto(`${server.url}?lang=en&theme-color=yellow`, { waitUntil: "networkidle" });
     check(await systemPage.getAttribute("html", "data-theme") === null, "System with a dark OS leaves data-theme unset");
-    for (const [token, hex] of Object.entries({ bg: "#0f172a", "text": "#f1f5f9", primary: "#d97706" })) {
+    for (const [token, hex] of Object.entries({ bg: "#011a26", "text": "#f4f7f9", primary: "#d97706" })) {
       check(await resolveColor(systemPage, `var(--color-${token})`) === rgb(hex), `System with a dark OS uses the dark yellow --color-${token}`);
     }
     check((await systemPage.getAttribute('meta[name="theme-color"]', "content")) === "#0f172a", "System with a dark OS sets the dark theme-color");
     await systemPage.emulateMedia({ colorScheme: "light", reducedMotion: "reduce" });
-    check(await resolveColor(systemPage, "var(--color-bg)") !== rgb("#0f172a"), "System follows the OS back to light without a reload");
+    check(await resolveColor(systemPage, "var(--color-bg)") !== rgb("#011a26"), "System follows the OS back to light without a reload");
     // The media query change event reaches the page asynchronously.
     await systemPage.waitForFunction(() => document.querySelector('meta[name="theme-color"]').content === "#ca8a04", null, { timeout: 3000 })
       .then(() => check(true, "System follows the OS back to the yellow theme-color"),

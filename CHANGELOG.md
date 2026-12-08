@@ -23,6 +23,7 @@ A summarized overview of all changes, per version of this project.
 - FrontEnd: Replaced `js/theme.js` and the inline startup script with the shared theme-boot and theme-switch modules; Settings now offers System, Light, and Dark as a segmented control that applies and stores the choice at once, and the System theme follows the OS through CSS. The stored theme moved from `meteo_preferences` to `meteo.theme` and is migrated once, `?theme=` and `?theme-color=` still override for a visit, and `data-accent` and the accent setting are unchanged.
 - FrontEnd: Removed the unscoped `label` rule from [css/style.css](css/style.css), which leaked a margin and bold weight into the shared segmented, field, and checkbox labels.
 - FrontEnd: Replaced the local buttons, close buttons, and meta bar buttons with the shared button and icon-button components, so the meta bar icons lose their filled accent circles, and removed their styles and unused tokens.
+- FrontEnd: Dropped every override of a bright contract token from [css/tokens.css](css/tokens.css), adopting the refreshed bright palette: cerulean blue, raspberry red, and amber yellow fills, a teal-black dark ground, and the look's AA labels, so yellow takes dark labels instead of white; the visual style guide lists no palette override and only two remaining AA exceptions.
 
 ## v1.3.0 [released: 2026-11-15]
 - FrontEnd: Adopted accessible light-blue fills and dark labels for dark blue, removing its contrast exceptions.

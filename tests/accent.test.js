@@ -46,7 +46,7 @@ function tableRows(text, heading) {
   return rows.filter((cells) => !cells.every((cell) => /^:?-+:?$/.test(cell))).slice(1);
 }
 
-// Each meteo rule that overrides contract tokens, by the case label the style guide uses.
+// Each meteo token rule, by the case label the style guide uses.
 const LABELS = {
   ":root": "Default",
   ":root, :root[data-accent=\"blue\"]": "Light blue",
@@ -60,7 +60,9 @@ const LABELS = {
 const contract = new Set(JSON.parse(read("vendor/design/contract.json")).tokens.map((token) => token.name));
 // The System dark copy sits in one media query at the end; the rules before it are the cases the guide lists.
 const [plainCss, systemCss = ""] = read("css/tokens.css").split("@media (prefers-color-scheme: dark) {");
-const overrides = rules(plainCss).map((rule) => ({
+const appRules = rules(plainCss).filter((rule) => Object.keys(rule.tokens).length);
+// Every contract token that meteo sets, in the plain rules or in the System copy.
+const overrides = [...rules(plainCss), ...rules(systemCss)].map((rule) => ({
   ...rule,
   tokens: Object.fromEntries(Object.entries(rule.tokens).filter(([name]) => contract.has(name))),
 })).filter((rule) => Object.keys(rule.tokens).length);
@@ -98,7 +100,7 @@ function bright(label, name) {
 }
 
 /**
- * Resolve the value a token takes for one case: meteo's override, else the look's value.
+ * Resolve the value a token takes for one case: meteo's own rule, else the look's value.
  *
  * @param {string} label - Case label such as "Light yellow".
  * @param {string} name - Token name.
@@ -107,7 +109,7 @@ function bright(label, name) {
 function effective(label, name) {
   const { dark } = caseOf(label);
   const applies = ["Default", ...(dark ? ["Dark"] : []), label];
-  const values = overrides.filter((rule) => applies.includes(LABELS[rule.selector])).map((rule) => rule.tokens[name]).filter(Boolean);
+  const values = appRules.filter((rule) => applies.includes(LABELS[rule.selector])).map((rule) => rule.tokens[name]).filter(Boolean);
   return values.at(-1) ?? bright(label, name);
 }
 
@@ -170,9 +172,9 @@ describe("accent attribute", () => {
     expect(files.filter((file) => read(file).includes("data-theme-color"))).toEqual([]);
   });
 
-  it("overrides the look's accent rules with :root selectors, which outrank them whatever the load order", () => {
-    expect(overrides.map((rule) => rule.selector).filter((selector) => !(selector in LABELS))).toEqual([]);
-    expect(overrides.filter((rule) => /data-accent/.test(rule.selector) && !rule.selector.split(", ").every((s) => s.startsWith(":root"))))
+  it("sets the app's accent tokens with :root selectors, which outrank the look's rules whatever the load order", () => {
+    expect(appRules.map((rule) => rule.selector).filter((selector) => !(selector in LABELS))).toEqual([]);
+    expect(appRules.filter((rule) => /data-accent/.test(rule.selector) && !rule.selector.split(", ").every((s) => s.startsWith(":root"))))
       .toEqual([]);
   });
 });
@@ -204,46 +206,97 @@ describe("System theme", () => {
   });
 });
 
+const CASES = ["Light blue", "Light yellow", "Light red", "Dark blue", "Dark yellow", "Dark red"];
+const GROUNDS = ["--color-bg", "--color-surface", "--color-surface-sunken"];
+const FILLS = ["--color-primary", "--color-primary-hover", "--color-primary-active"];
+
+/**
+ * Find the lowest contrast of a foreground token over several background tokens, for one case.
+ *
+ * @param {string} label - Case label.
+ * @param {string} fg - Foreground token name.
+ * @param {string[]} backgrounds - Background token names.
+ * @returns {{bg: string, ratio: number}} Worst background and its ratio, truncated to two decimals.
+ */
+function worst(label, fg, backgrounds) {
+  const ratios = backgrounds.map((bg) => ({ bg, ratio: Math.floor(contrast(effective(label, fg), effective(label, bg)) * 100) / 100 }));
+  return ratios.reduce((low, next) => (next.ratio < low.ratio ? next : low));
+}
+
+describe("palette", () => {
+  it("overrides no contract token, in the plain rules or in the System copy", () => {
+    expect(overrides).toEqual([]);
+  });
+
+  it("keeps only tokens the contract lacks", () => {
+    const names = appRules.flatMap((rule) => Object.keys(rule.tokens));
+    expect(names.length).toBeGreaterThan(0);
+    expect(names.filter((name) => contract.has(name))).toEqual([]);
+  });
+
+  it.each(CASES)("%s: labels pass AA on the fill and on its hover and pressed fills", (label) => {
+    for (const fill of FILLS) {
+      expect(contrast(effective(label, "--color-on-primary"), effective(label, fill)), `${label} on ${fill}`).toBeGreaterThanOrEqual(4.5);
+    }
+  });
+
+  it.each(CASES)("%s: links pass AA on every shared ground", (label) => {
+    for (const link of ["--color-link", "--color-link-hover"]) {
+      for (const ground of GROUNDS) {
+        expect(contrast(effective(label, link), effective(label, ground)), `${label} ${link} on ${ground}`).toBeGreaterThanOrEqual(4.5);
+      }
+    }
+  });
+
+  it.each(CASES)("%s: the accent fill and the focus ring pass 3:1 on every shared ground", (label) => {
+    for (const token of ["--color-primary", "--color-focus"]) {
+      for (const ground of GROUNDS) {
+        expect(contrast(effective(label, token), effective(label, ground)), `${label} ${token} on ${ground}`).toBeGreaterThanOrEqual(3);
+      }
+    }
+  });
+
+  it.each(CASES)("%s: the app's accent text and rain colors pass on their grounds", (label) => {
+    const check = (fg, bg, minimum) => expect(contrast(effective(label, fg), effective(label, bg)), `${label} ${fg} on ${bg}`).toBeGreaterThanOrEqual(minimum);
+    check("--color-primary-text", "--color-primary-tint", 4.5);
+    check("--color-primary-dark", "--color-primary-tint", 4.5);
+    check("--color-rain-text", "--color-bg", 4.5);
+    check("--color-rain-text", "--color-card", 4.5);
+    check("--color-rain", "--color-card", 3);
+  });
+});
+
 describe("style guide", () => {
   it("dark-blue labels pass AA in every primary state", () => {
-    for (const token of ["--color-primary", "--color-primary-hover", "--color-primary-active"]) {
+    for (const token of FILLS) {
       expect(contrast(effective("Dark blue", "--color-on-primary"), effective("Dark blue", token))).toBeGreaterThanOrEqual(4.5);
     }
   });
 
   it("dark-blue primary text and icons pass on every shared ground", () => {
-    for (const ground of ["--color-bg", "--color-surface", "--color-surface-sunken"]) {
+    for (const ground of GROUNDS) {
       expect(contrast(effective("Dark blue", "--color-primary"), effective("Dark blue", ground))).toBeGreaterThanOrEqual(4.5);
     }
     expect(tableRows(read(GUIDE), "AA exceptions").filter(([label]) => label === "Dark blue")).toEqual([]);
   });
+
   it("is linked from docs/index.md", () => {
     expect(read("docs/index.md")).toContain("(specs/visual-style-guide.md)");
   });
 
-  it("lists every contract token override with meteo's and the look's value", () => {
-    const rows = tableRows(read(GUIDE), "Palette overrides");
-    const listed = rows.map(([label, token, meteo, look]) => `${label} ${token} ${meteo} ${look}`);
-    const expected = overrides.flatMap((rule) => Object.entries(rule.tokens).map(([name, value]) => {
-      const label = LABELS[rule.selector];
-      return `${label} \`${name}\` \`${value}\` \`${bright(label, name)}\``;
-    }));
+  it("lists no palette override, with no table in that section", () => {
+    const section = read(GUIDE).replace(/\r\n/g, "\n").split(/^## /m).find((part) => part.startsWith("Palette overrides\n")) ?? "";
+    expect(section).toContain("None");
+    expect(tableRows(read(GUIDE), "Palette overrides")).toEqual([]);
+  });
+
+  it("lists exactly the contrast pairs below AA, with their measured ratios", () => {
+    const expected = CASES.flatMap((label) => [
+      ["--color-on-primary", FILLS],
+      ["--color-primary", GROUNDS],
+    ].map(([fg, backgrounds]) => ({ label, fg, ...worst(label, fg, backgrounds) })).filter((row) => row.ratio < 4.5)
+      .map((row) => `${row.label} \`${row.fg}\` \`${row.bg}\` ${row.ratio.toFixed(2)} 4.5`));
+    const listed = tableRows(read(GUIDE), "AA exceptions").map(([label, fg, bg, ratio, minimum]) => `${label} ${fg} ${bg} ${ratio} ${minimum}`);
     expect(listed.sort()).toEqual(expected.sort());
-  });
-
-  it("lists each AA exception with its measured ratio below the minimum", () => {
-    const rows = tableRows(read(GUIDE), "AA exceptions");
-    expect(rows.length).toBeGreaterThan(0);
-    for (const [label, fg, bg, ratio, minimum] of rows) {
-      const measured = contrast(effective(label, fg.replaceAll("`", "")), effective(label, bg.replaceAll("`", "")));
-      expect(`${label} ${fg} on ${bg}: ${ratio}`).toBe(`${label} ${fg} on ${bg}: ${(Math.floor(measured * 100) / 100).toFixed(2)}`);
-      expect(measured, `${label} ${fg} on ${bg}`).toBeLessThan(Number(minimum));
-    }
-  });
-
-  it.each(["Light yellow", "Dark yellow"])("lists the white labels on the %s fill as an AA exception", (label) => {
-    expect(effective(label, "--color-on-primary")).toBe("#ffffff");
-    const rows = tableRows(read(GUIDE), "AA exceptions").filter(([l, fg, bg]) => l === label && fg === "`--color-on-primary`" && bg === "`--color-primary`");
-    expect(rows).toHaveLength(1);
   });
 });

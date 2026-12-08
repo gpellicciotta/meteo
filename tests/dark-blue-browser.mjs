@@ -56,10 +56,10 @@ try {
     // The shared button darkens its fill on hover only; keyboard focus keeps the resting fill and draws the focus glow.
     const resting = state !== "hover";
     const expectedFill = theme === "dark"
-      ? (resting ? "rgb(96, 165, 250)" : "rgb(147, 197, 253)")
-      : (resting ? "rgb(26, 86, 219)" : "rgb(22, 63, 158)");
+      ? (resting ? "rgb(0, 173, 246)" : "rgb(123, 201, 252)")
+      : (resting ? "rgb(0, 103, 150)" : "rgb(0, 76, 111)");
     check(fill === expectedFill, `${theme} ${state} fill is ${fill}`);
-    check(text === (theme === "dark" ? "rgb(15, 23, 42)" : "rgb(255, 255, 255)"), `${theme} ${state} label is ${text}`);
+    check(text === (theme === "dark" ? "rgb(1, 26, 38)" : "rgb(255, 255, 255)"), `${theme} ${state} label is ${text}`);
   }
   check(problems.length === 0, `no console, page or network errors: ${problems.join("; ")}`);
 }

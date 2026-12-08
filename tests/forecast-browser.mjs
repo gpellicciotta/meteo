@@ -998,7 +998,7 @@ function measureStartLayout(page) {
     }
 
     for (const [theme, accent, bar, text] of [
-      ["light", "blue", "#3b82f6", "#1d4ed8"], ["light", "yellow", "#ca8a04", "#854d0e"], ["light", "red", "#ef4444", "#b91c1c"],
+      ["light", "blue", "#3b82f6", "#1d4ed8"], ["light", "yellow", "#b88000", "#854d0e"], ["light", "red", "#ef4444", "#b91c1c"],
       ["dark", "blue", "#60a5fa", "#93c5fd"], ["dark", "yellow", "#fbbf24", "#fde68a"], ["dark", "red", "#f87171", "#fca5a5"],
     ]) {
       await page.goto(`${server.url}?lang=en&location=Brussel&theme=${theme}&theme-color=${accent}`, { waitUntil: "networkidle" });
@@ -1010,14 +1010,14 @@ function measureStartLayout(page) {
         buttonText: ["btn-search"].map((id) => getComputedStyle(document.getElementById(id)).color),
         buttonFill: getComputedStyle(document.getElementById("btn-search")).backgroundColor,
       }), column);
-      // Dark blue takes dark labels on its light fill, as the style guide's palette table lists.
-      const label = theme === "dark" && accent === "blue" ? "#0f172a" : "#ffffff";
+      // The look's AA labels: dark on yellow, on dark blue, and on dark red; white on the light blue and red fills.
+      const label = accent === "yellow" ? "#111827" : (theme === "dark" ? "#011a26" : "#ffffff");
       check(colors.buttonText.every((color) => color === rgb(label)),
         `${theme} ${accent} buttons use ${label} text (${colors.buttonText.join(", ")})`);
       if (accent === "yellow") {
-        // Light yellow takes the bright look's AA-adjusted fill (support.webapp ADR-0002), kept by the T0031 overrides.
+        // Yellow takes the bright look's AA-adjusted fill (support.webapp ADR-0002).
         const fill = theme === "light" ? "#b88000" : "#d97706";
-        check(colors.buttonFill === rgb(fill), `${theme} yellow buttons keep the ${fill} fill (${colors.buttonFill})`);
+        check(colors.buttonFill === rgb(fill), `${theme} yellow buttons take the ${fill} fill (${colors.buttonFill})`);
       }
       check(colors.bar === rgb(bar), `${theme} ${accent} rain bars use ${bar} (${colors.bar})`);
       check(colors.amount === rgb(text) && colors.summary === rgb(text),
