@@ -32,7 +32,13 @@ ok - System follows the OS back to the yellow theme-color
 
 ## Decisions
 - **[Decided]** Light accent meta uses the bright `--color-primary` fills: `#006796`, `#b88000`, `#db2157`.
-- **[Decided]** Dark meta is `#132c37`, the computed `.app__top-bar` background (`--color-surface`), which the browser chrome meets. The meteo dark `--color-card` override `#1e293b` does not touch the chrome.
+- **[Decided]** Dark meta is `#132c37`, the computed `.app__top-bar` background (`--color-surface`), which the browser chrome meets. The dark card tokens are app-local tokens outside the contract; see round 1 rework below.
 - **[Decided]** Manifest `theme_color` is `#006796`, `background_color` is `#f4f7f9` (`--slate-75`, the light page background).
 - **[Decided]** Icons need no change: the previous commit adopted the shared hexagon set, whose flat icon keeps its own fixed brand blue.
-- Not run: `forecast-browser.mjs` and `update-browser.mjs`, which assert no chrome colors.
+- Round 1 ran only `shell-browser.mjs`; the rework below ran the full `npm run test:browser`.
+
+## Review round 1 rework
+- **[Decided]** Dark card tokens in `css/tokens.css` (Dark theme and System copy) now match bright primitives: card `#132c37`, card-subtle `#05222e`, card-border and border-subtle `#294350`.
+- New tests in `tests/chrome-colors.test.js` failed against the old tokens (2 failed: dark theme, System copy) and pass now.
+- `python scripts/devops.py sw` regenerated sw.js. `python scripts/devops.py check`: exit 0, 48 Python tests OK, vitest 16 files, 377 tests passed.
+- `npm run test:browser` exit 0; `node tests/dark-blue-browser.mjs` exit 0; no `not ok` lines.
