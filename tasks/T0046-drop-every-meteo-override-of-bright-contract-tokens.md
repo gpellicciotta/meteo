@@ -11,6 +11,11 @@ ended_at: —
 review: agent
 preview: none
 protocol: standard
+usage:
+  worker: {turns: 1, duration_s: 834.1, input: 78, output: 30641, cache_read: 4485016, cache_write: 124488}
+review_status: pending
+review_round: 1
+review_requested_at: "2026-12-08T12:09:42Z"
 ---
 # T0046: Drop every meteo override of bright contract tokens, adopting the refreshed bright palette and its AA labels
 
@@ -62,4 +67,7 @@ Completion check: python scripts/devops.py check
   - Files touched: 5.
   - Lines touched: 363.
   - Reopenings: 0.
+
+- [2026-12-08] **[Review]**
+  Round 1 requested (mode: agent).
 
