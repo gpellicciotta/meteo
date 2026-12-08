@@ -36,7 +36,7 @@ const PAGES = {
   },
   config: {
     query: "&config=1",
-    selectors: ["#config-title", "#btn-config-close", ".config-section", ".config-section-title", ".config-select", ".config-checkbox", "#btn-config-save"],
+    selectors: ["#config-title", "#btn-config-close", ".config-section", ".config-section-title", ".field__control", ".checkbox__control", "#btn-config-save"],
   },
   offline: {
     query: "",

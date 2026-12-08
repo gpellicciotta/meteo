@@ -224,7 +224,7 @@ for (const width of [390, 1440]) {
       }
       await sizedPage.keyboard.press("Escape");
 
-      const durations = await sizedPage.$$eval(".btn-start-arrow, .start-meta-item, .location-input, .config-select",
+      const durations = await sizedPage.$$eval(".btn-start-arrow, .start-meta-item, #location-input, #config-theme",
         (nodes) => nodes.map((node) => getComputedStyle(node).transitionDuration));
       check(durations.length > 4 && durations.every((value) => value.split(",").every((part) => parseFloat(part) === 0)),
         `reduced motion turns every control transition off at ${size} (${[...new Set(durations)].join(" | ")})`);

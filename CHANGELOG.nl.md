@@ -14,6 +14,7 @@ Een beknopt overzicht van alle wijzigingen, per versie van dit project.
 
 ## v1.3.1-pre
 - FrontEnd: Het meegeleverde ontwerpsysteem staat nu op v0.6.0, met het lettertype Lexend, de focusgloed en vernieuwde componenten- en bannerafstanden.
+- FrontEnd: Het zoekveld en de keuzelijsten en selectievakjes van de instellingen gebruiken nu de gedeelde veld- en selectievakjecomponenten, met dezelfde labels, id's en bewaarde waarden.
 - FrontEnd: De installatieknop gebruikt nu de gedeelde installatiemodule, die de knop verbergt in de geïnstalleerde app en na een geweigerde melding.
 
 ## v1.3.0 [released: 2026-11-15]

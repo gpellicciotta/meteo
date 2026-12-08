@@ -101,7 +101,8 @@ The yellow hover and pressed fills keep white labels at AA: 4.92 in light and 5.
 ## Component gaps
 Meteo's own controls draw their hover and resting looks until the shared components replace them.
 Their keyboard focus uses the shared `--focus-glow`, a 2 px `--color-focus` contour with a soft halo:
-- Inputs, selects, close buttons, and place choices set `box-shadow: var(--focus-glow)` while focused.
+- Close buttons and place choices set `box-shadow: var(--focus-glow)` while focused.
+- The search input, the settings selects, and the settings checkboxes use the shared `field` and `checkbox` components, which draw their own focus glow.
 - Buttons and meta items list the glow before their elevation shadow, as the shared floating button does.
 - The transparent outline stays, so forced colors still draw the ring.
 - A unit test fails when a focus rule sets a `box-shadow` without the glow.
@@ -113,5 +114,7 @@ Their keyboard focus uses the shared `--focus-glow`, a 2 px `--color-focus` cont
   Hover uses `#93c5fd`; pressed shared controls use `#bfdbfe`.
 - **[Decided]** Support.webapp v0.3.0 refreshed bright's blue, red, and slate primitives, so the bright column differs from meteo's overrides.
   Meteo keeps the overrides for now; dropping them adopts the refreshed palette.
+- **[Decided]** The two forecast toggles use the shared `checkbox`, not the `switch`, because the Save button commits them.
+- **[Decided]** The search input keeps the small `--font-size-sm` text, so its placeholder fits between the two buttons at 390 px.
 - Headings keep `--color-primary` until the component switch moves them to an AA text role.
 - The `?theme-color=` parameter and the stored `themeColor` preference keep their names, so links and settings survive.

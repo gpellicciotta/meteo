@@ -2,7 +2,7 @@ import { el } from "./dom.js";
 import { initTheme } from "./theme.js";
 import { applyStoredPreferences } from "./preferences.js";
 import { currentScreen, showScreen } from "./screens.js";
-import { openConfigView, closeConfigView, saveConfig, previewTheme, touchUnits } from "./config-view.js";
+import { initConfigView, openConfigView, closeConfigView, saveConfig, previewTheme, touchUnits } from "./config-view.js";
 import { loadChangelog } from "./changelog.js";
 import { registerServiceWorker, updateOnlineStatus, syncInstallButtonState } from "./pwa.js";
 import { setLang, detectLang, getLang, applyAll, t, SUPPORTED_LANGS } from "./i18n.js";
@@ -26,6 +26,7 @@ else {
   hydrateAppIcons();
 }
 
+initConfigView();
 el.btnAbout.addEventListener("click", () => showScreen("about"));
 el.btnAboutBack.addEventListener("click", () => showScreen("start"));
 el.btnConfig.addEventListener("click", openConfigView);

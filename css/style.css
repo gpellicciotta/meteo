@@ -393,22 +393,13 @@ body.suppress-tooltips [data-tooltip]::before {
   margin: 0 auto;
 }
 
-.location-input {
+.start-search-field {
   grid-area: input;
-  width: 100%;
-  padding: 10px 14px;
-  border: 1.5px solid var(--color-control-border);
-  border-radius: var(--radius);
-  font-size: var(--font-size-sm);
-  background: var(--color-card);
-  color: var(--color-text);
-  height: 42px;
-  transition: border-color var(--duration-fast) var(--ease-standard), box-shadow var(--duration-fast) var(--ease-standard);
 }
 
-.location-input:focus {
-  border-color: var(--color-primary);
-  box-shadow: var(--focus-glow);
+/* The smaller text keeps the whole placeholder visible between the two buttons at phone width. */
+.start-search-field .field__control {
+  font-size: var(--font-size-sm);
 }
 
 .btn-start-arrow {
@@ -1332,61 +1323,6 @@ body.suppress-tooltips [data-tooltip]::before {
 
 .config-field:last-child {
   margin-bottom: 4px;
-}
-
-.config-label {
-  display: block;
-  font-size: var(--font-size-sm);
-  font-weight: 600;
-  color: var(--color-text);
-  margin-bottom: 6px;
-}
-
-.config-select {
-  width: 100%;
-  padding: 9px 12px;
-  font-size: var(--font-size-sm);
-  border: 1.5px solid var(--color-control-border);
-  border-radius: var(--radius);
-  background: var(--color-card);
-  color: var(--color-text);
-  transition: border-color var(--duration-fast) var(--ease-standard), box-shadow var(--duration-fast) var(--ease-standard);
-  cursor: pointer;
-}
-
-.config-select:focus {
-  border-color: var(--color-primary);
-  box-shadow: var(--focus-glow);
-}
-
-.config-check {
-  display: flex;
-  align-items: center;
-  gap: 10px;
-  cursor: pointer;
-}
-
-.config-check .config-label {
-  margin-bottom: 0;
-}
-
-.config-checkbox {
-  width: 18px;
-  height: 18px;
-  margin: 0;
-  accent-color: var(--color-primary);
-  cursor: pointer;
-}
-
-.config-hint {
-  margin: 4px 0 0 28px;
-  font-size: var(--font-size-xs);
-  color: var(--color-muted);
-  line-height: 1.4;
-}
-
-.config-hint-flush {
-  margin-left: 0;
 }
 
 .config-actions {

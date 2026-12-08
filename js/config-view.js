@@ -1,3 +1,4 @@
+import { attachField } from "../vendor/design/js/field.js";
 import { el } from "./dom.js";
 import { getStoredPreferences, setStoredPreferences } from "./preferences.js";
 import { showScreen } from "./screens.js";
@@ -10,6 +11,15 @@ let initialThemeSetting = "system";
 let initialThemeColor = "blue";
 // True once a unit select changed during this visit of the settings view.
 let unitsTouched = false;
+
+/**
+ * Attach the shared field behavior to the settings fields that carry a hint, so the hint describes its control.
+ *
+ * @returns {void}
+ */
+export function initConfigView() {
+  attachField(el.configUnitWind.closest(".field"));
+}
 
 /**
  * Remember that the user chose a unit, so saving stores the units even when they stay metric.

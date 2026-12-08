@@ -79,9 +79,11 @@
                   data-i18n-tooltip="forecast.btn_current_location">
             <span class="btn-current-location-icon" data-icon="locate" data-icon-width="16" data-icon-height="16" aria-hidden="true"></span>
           </button>
-          <input type="search" id="location-input" class="location-input" autocomplete="off" enterkeyhint="search"
-                 placeholder="City, town or postal code" aria-label="Place name or postal code"
-                 data-i18n-placeholder="forecast.search_placeholder" data-i18n-aria="forecast.search_aria">
+          <div class="field start-search-field">
+            <label for="location-input" class="field__label field__label--hidden" data-i18n="forecast.search_aria">Place name or postal code</label>
+            <input type="search" id="location-input" class="field__control" autocomplete="off" enterkeyhint="search"
+                   placeholder="City, town or postal code" data-i18n-placeholder="forecast.search_placeholder">
+          </div>
           <button type="submit" id="btn-search" class="btn-primary btn-start-arrow" data-i18n="forecast.btn_search">Show</button>
         </div>
       </form>
@@ -399,26 +401,26 @@
         <h4 class="config-section-title" data-i18n="config.section_general">General</h4>
         <p class="config-section-intro" data-i18n="config.introduction_general">These settings apply everywhere in the app</p>
 
-        <div class="config-field">
-          <label for="config-language" class="config-label" data-i18n="config.label_language">Language</label>
-          <select id="config-language" class="config-select">
+        <div class="field config-field">
+          <label for="config-language" class="field__label" data-i18n="config.label_language">Language</label>
+          <select id="config-language" class="field__control">
             <option value="nl">Nederlands</option>
             <option value="en">English</option>
           </select>
         </div>
 
-        <div class="config-field">
-          <label for="config-theme" class="config-label" data-i18n="config.label_theme">Theme</label>
-          <select id="config-theme" class="config-select">
+        <div class="field config-field">
+          <label for="config-theme" class="field__label" data-i18n="config.label_theme">Theme</label>
+          <select id="config-theme" class="field__control">
             <option value="system" data-i18n="config.theme_system">System setting</option>
             <option value="light" data-i18n="config.theme_light">Light</option>
             <option value="dark" data-i18n="config.theme_dark">Dark</option>
           </select>
         </div>
 
-        <div class="config-field">
-          <label for="config-theme-color" class="config-label" data-i18n="config.label_theme_color">Color</label>
-          <select id="config-theme-color" class="config-select">
+        <div class="field config-field">
+          <label for="config-theme-color" class="field__label" data-i18n="config.label_theme_color">Color</label>
+          <select id="config-theme-color" class="field__control">
             <option value="blue" data-i18n="config.color_blue">Blue</option>
             <option value="yellow" data-i18n="config.color_yellow">Yellow</option>
             <option value="red" data-i18n="config.color_red">Red</option>
@@ -430,45 +432,45 @@
         <h4 class="config-section-title" data-i18n="config.section_forecast">Forecast</h4>
         <p class="config-section-intro" data-i18n="config.introduction_forecast">Choose what the forecast card shows</p>
 
-        <div class="config-field">
-          <label class="config-check">
-            <input type="checkbox" id="config-show-wind" class="config-checkbox">
-            <span class="config-label" data-i18n="config.label_show_wind">Show wind</span>
+        <div class="field config-field">
+          <label class="checkbox">
+            <input type="checkbox" id="config-show-wind" class="checkbox__control">
+            <span class="checkbox__label" data-i18n="config.label_show_wind">Show wind</span>
           </label>
         </div>
 
-        <div class="config-field">
-          <label class="config-check">
-            <input type="checkbox" id="config-show-conditions" class="config-checkbox">
-            <span class="config-label" data-i18n="config.label_show_conditions">Show sky conditions (sunny, cloudy, …)</span>
+        <div class="field config-field">
+          <label class="checkbox">
+            <input type="checkbox" id="config-show-conditions" class="checkbox__control" aria-describedby="config-show-conditions-hint">
+            <span class="checkbox__label" data-i18n="config.label_show_conditions">Show sky conditions (sunny, cloudy, …)</span>
           </label>
-          <p class="config-hint" data-i18n="config.hint_hourly">Hourly rows need a tall enough screen.</p>
+          <p id="config-show-conditions-hint" class="field__hint" data-i18n="config.hint_hourly">Hourly rows need a tall enough screen.</p>
         </div>
 
-        <div class="config-field">
-          <label for="config-unit-temperature" class="config-label" data-i18n="config.label_unit_temperature">Temperature</label>
-          <select id="config-unit-temperature" class="config-select">
+        <div class="field config-field">
+          <label for="config-unit-temperature" class="field__label" data-i18n="config.label_unit_temperature">Temperature</label>
+          <select id="config-unit-temperature" class="field__control">
             <option value="c" data-i18n="config.unit_c">°C (Celsius)</option>
             <option value="f" data-i18n="config.unit_f">°F (Fahrenheit)</option>
           </select>
         </div>
 
-        <div class="config-field">
-          <label for="config-unit-precipitation" class="config-label" data-i18n="config.label_unit_precipitation">Rain</label>
-          <select id="config-unit-precipitation" class="config-select">
+        <div class="field config-field">
+          <label for="config-unit-precipitation" class="field__label" data-i18n="config.label_unit_precipitation">Rain</label>
+          <select id="config-unit-precipitation" class="field__control">
             <option value="mm" data-i18n="config.unit_mm">mm (millimeters)</option>
             <option value="in" data-i18n="config.unit_in">in (inches)</option>
           </select>
         </div>
 
-        <div class="config-field">
-          <label for="config-unit-wind" class="config-label" data-i18n="config.label_unit_wind">Wind</label>
-          <select id="config-unit-wind" class="config-select">
+        <div class="field config-field">
+          <label for="config-unit-wind" class="field__label" data-i18n="config.label_unit_wind">Wind</label>
+          <select id="config-unit-wind" class="field__control">
             <option value="kmh" data-i18n="config.unit_kmh">km/h (kilometers per hour)</option>
             <option value="mph" data-i18n="config.unit_mph">mph (miles per hour)</option>
             <option value="ms" data-i18n="config.unit_ms">m/s (meters per second)</option>
           </select>
-          <p class="config-hint config-hint-flush" data-i18n="config.hint_units">Never set? Using your current location picks the usual units of its country.</p>
+          <p id="config-unit-wind-hint" class="field__hint" data-i18n="config.hint_units">Never set? Using your current location picks the usual units of its country.</p>
         </div>
       </div>
     </div>
