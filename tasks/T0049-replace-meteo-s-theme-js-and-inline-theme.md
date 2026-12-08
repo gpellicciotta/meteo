@@ -1,6 +1,7 @@
 ---
 id: T0049
 owner: "@claude"
+session: claude-20261208-f0d223
 needs: []
 branch: task/T0049-replace-meteo-s-theme-js-and-inline-theme
 worktree: .plan/work/T0049-replace-meteo-s-theme-js-and-inline-theme
@@ -21,15 +22,46 @@ Keep the `theme-color` meta values in sync with the look.
 Completion check: python scripts/devops.py check
 
 ## Task Execution Steps
-- [ ] **[Read]**      Read theme-boot.js, theme-switch.js, theme.js, params.js, and the inline boot script.
-- [ ] **[Decide]**    Decide how the URL parameters and the accent setting map onto the shared modules.
-- [ ] **[Implement]** Author tests for boot, stored-setting migration, URL parameters, and the theme-color meta.
-- [ ] **[Verify]**    Run the new tests and confirm they fail before the switch.
-- [ ] **[Implement]** Switch to the shared modules, delete theme.js, and regenerate the service worker.
-- [ ] **[Verify]**    Run `python scripts/devops.py check` and the browser suites.
-- [ ] **[Doc]**       Update CHANGELOG.md and the visual style guide.
+- [x] **[Read]**      Read theme-boot.js, theme-switch.js, theme.js, params.js, and the inline boot script.
+- [x] **[Decide]**    Decide how the URL parameters and the accent setting map onto the shared modules.
+- [x] **[Implement]** Author tests for boot, stored-setting migration, URL parameters, and the theme-color meta.
+- [x] **[Verify]**    Run the new tests and confirm they fail before the switch.
+- [x] **[Implement]** Switch to the shared modules, delete theme.js, and regenerate the service worker.
+- [x] **[Verify]**    Run `python scripts/devops.py check` and the browser suites.
+- [x] **[Doc]**       Update CHANGELOG.md and the visual style guide.
 - [ ] **[Review]**    Obtain review approval of the finished work before completion.
 
 ## Execution Log
 - [2026-12-08] **[Doc]**
   Companion task file scaffolded at task creation.
+
+- [2026-12-08] **[Decide]**
+  Read shared theme modules and meteo theme code; chose a split design with two classic boot scripts and a settings radio switch.
+  - theme-boot cannot read meteo_preferences JSON, so a migration script runs first.
+  - System theme needs dark tokens under a prefers-color-scheme media query.
+  - Theme changes apply and save at once; accent keeps preview and save.
+
+- [2026-12-08] **[Implement]**
+  Switched to shared theme-boot and theme-switch, deleted theme.js, regenerated sw.js; check, vitest, and browser suites pass.
+  - Added theme-migrate, boot-params, theme-color, theme-setup modules and System dark CSS.
+
+- [2026-12-08] **[Verify]**
+  Ran devops check, lint, and browser suites; all exit 0; output recorded in validation-proof.md.
+
+- [2026-12-08] **[Doc]**
+  Updated both changelogs, README, and the visual style guide with a Theme section.
+
+- [2026-12-08] **[Read]**
+  Read theme-boot.js, theme-switch.js, theme.js, params.js, and the inline boot script.
+
+- [2026-12-08] **[Implement]**
+  Authored tests/theme.test.js and updated accent, shell, and form tests for boot, migration, URL overrides, and theme-color.
+
+- [2026-12-08] **[Verify]**
+  Ran tests/theme.test.js before the switch; it failed because the shared-module wiring did not exist.
+
+- [2026-12-08] **[Decided]**
+  Settings theme applies and stores at once through the shared switch, while the accent keeps preview and save.
+  - The package key meteo.theme replaces meteo_preferences.theme.
+  - The key test now allows meteo.theme.
+
