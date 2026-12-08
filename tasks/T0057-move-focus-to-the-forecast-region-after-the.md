@@ -1,6 +1,7 @@
 ---
 id: T0057
 owner: "@claude"
+session: claude-20261208-0b8e93
 needs: []
 branch: task/T0057-move-focus-to-the-forecast-region-after-the
 worktree: .plan/work/T0057-move-focus-to-the-forecast-region-after-the
@@ -22,14 +23,30 @@ The user verifies with Narrator in Edge; T0055 records it.
 Completion check: python scripts/devops.py check
 
 ## Task Execution Steps
-- [ ] **[Read]**      Read forecast-view.js, app.js, and every path that shows a forecast for a new place.
-- [ ] **[Implement]** Author tests: focus moves for each user-initiated path and stays put for refresh, start-up, and settings.
-- [ ] **[Verify]**    Run the new tests and confirm they fail before the change.
-- [ ] **[Implement]** Focus the forecast region after a user-picked place renders its forecast.
-- [ ] **[Verify]**    Run `python scripts/devops.py check` and the forecast browser suite.
-- [ ] **[Doc]**       Update CHANGELOG.md and the visual style guide.
+- [x] **[Read]**      Read forecast-view.js, app.js, and every path that shows a forecast for a new place.
+- [x] **[Implement]** Author tests: focus moves for each user-initiated path and stays put for refresh, start-up, and settings.
+- [x] **[Verify]**    Run the new tests and confirm they fail before the change.
+- [x] **[Implement]** Focus the forecast region after a user-picked place renders its forecast.
+- [x] **[Verify]**    Run `python scripts/devops.py check` and the forecast browser suite.
+- [x] **[Doc]**       Update CHANGELOG.md and the visual style guide.
 - [ ] **[Review]**    Obtain review approval of the finished work before completion.
 
 ## Execution Log
 - [2026-12-08] **[Doc]**
   Companion task file scaffolded at task creation.
+
+- [2026-12-08] **[Implement]**
+  Added js/forecast-view.js focus option for place choice, submitted search, and current location, plus tests/forecast-focus.test.js and browser checks.
+
+- [2026-12-08] **[Verify]**
+  Devops check passes; forecast browser suite stops at a badge-offset check that also fails on main. See validation-proof.md.
+
+- [2026-12-08] **[Read]**
+  Read forecast-view.js and every path that loads a forecast: list pick, submitted search, current location, start-up, refresh, language and settings.
+
+- [2026-12-08] **[Doc]**
+  Updated CHANGELOG.md, CHANGELOG.nl.md, and the visual style guide with the focus behavior.
+
+- [2026-12-08] **[Decide]**
+  Chose an explicit focus option on loadForecast, since start-up and refresh share the same load path.
+
