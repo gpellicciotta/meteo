@@ -2,8 +2,7 @@ import { el } from "./dom.js";
 import { t } from "./i18n.js";
 import { createToast } from "../vendor/design/js/toast.js";
 import { watchWorkerUpdates } from "../vendor/design/js/sw-update.js";
-
-export let deferredInstallPrompt = null;
+import { attachInstallPrompt } from "../vendor/design/js/install-prompt.js";
 
 /**
  * Synchronize the install button visibility with container modifier classes.
@@ -17,36 +16,21 @@ export function syncInstallButtonState() {
   }
 }
 
-window.addEventListener("beforeinstallprompt", (e) => {
-  e.preventDefault();
-  deferredInstallPrompt = e;
-  if (el.btnInstall) {
-    el.btnInstall.classList.remove("hidden");
-    syncInstallButtonState();
-  }
+// The shared module tracks installability; the button shows only while an install prompt is available.
+const installPrompt = attachInstallPrompt({
+  onChange({ installable }) {
+    if (el.btnInstall) {
+      el.btnInstall.classList.toggle("hidden", !installable);
+      syncInstallButtonState();
+    }
+  },
 });
 
 if (el.btnInstall) {
-  el.btnInstall.addEventListener("click", async () => {
-    if (!deferredInstallPrompt) return;
-    deferredInstallPrompt.prompt();
-    const { outcome } = await deferredInstallPrompt.userChoice;
-    if (outcome === "accepted") {
-      deferredInstallPrompt = null;
-      el.btnInstall.classList.add("hidden");
-      syncInstallButtonState();
-    }
+  el.btnInstall.addEventListener("click", () => {
+    installPrompt.prompt();
   });
 }
-
-window.addEventListener("appinstalled", () => {
-  deferredInstallPrompt = null;
-  if (el.btnInstall) {
-    el.btnInstall.classList.add("hidden");
-    syncInstallButtonState();
-  }
-  console.info("PWA installed successfully.");
-});
 
 /**
  * Show or hide the offline indicator based on the current connectivity.

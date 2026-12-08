@@ -102,7 +102,7 @@ describe("vendored design system", () => {
     const stylesheets = closure("css/style.css", imports);
     const modules = closure("js/app.js", moduleImports);
     expect(stylesheets).toContain("vendor/design/css/components/banner.css");
-    expect(modules).toEqual(expect.arrayContaining(["vendor/design/js/toast.js", "vendor/design/js/live-region.js", "vendor/design/js/sw-update.js"]));
+    expect(modules).toEqual(expect.arrayContaining(["vendor/design/js/toast.js", "vendor/design/js/live-region.js", "vendor/design/js/sw-update.js", "vendor/design/js/install-prompt.js"]));
     expect([...stylesheets, ...modules, SPRITE].filter((file) => !precached().includes(file))).toEqual([]);
   });
 });
