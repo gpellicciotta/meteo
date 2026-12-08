@@ -11,6 +11,11 @@ ended_at: —
 review: agent
 preview: none
 protocol: standard
+usage:
+  worker: {turns: 1, duration_s: 558.3, input: 56, output: 19306, cache_read: 2359058, cache_write: 108172}
+review_status: pending
+review_round: 1
+review_requested_at: "2026-12-08T19:05:45Z"
 ---
 # T0057: Move focus to the forecast region after the user picks a new place, so Narrator reads the new prediction at once
 
@@ -49,4 +54,7 @@ Completion check: python scripts/devops.py check
 
 - [2026-12-08] **[Decide]**
   Chose an explicit focus option on loadForecast, since start-up and refresh share the same load path.
+
+- [2026-12-08] **[Review]**
+  Round 1 requested (mode: agent).
 
