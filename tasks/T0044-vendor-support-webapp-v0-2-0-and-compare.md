@@ -13,9 +13,13 @@ preview: none
 protocol: standard
 usage:
   worker: {turns: 1, duration_s: 1319.5, input: 112, output: 28946, cache_read: 6747602, cache_write: 166064}
-review_status: pending
+  review: {turns: 1, duration_s: 329.6, input: 205316, output: 21771, cache_read: 3530075}
+review_status: rejected
 review_round: 1
 review_requested_at: "2026-12-08T08:51:30Z"
+reviewed_by: "@gemini"
+review_session: antigravity-20261208-eb434f
+work_duration: 1664.3
 ---
 # T0044: Vendor support.webapp v0.6.0 and compare the screenshots.
 
@@ -73,4 +77,23 @@ Completion check: python scripts/devops.py check
 
 - [2026-12-08] **[Review]**
   Round 1 requested (mode: agent).
+
+- [2026-12-08] **[Review]**
+  Round 1 rejected by @gemini: Vendoring `support.webapp` v0.6.0, updating `design.json`, updating `docs/specs/visual-style-guide.md`, updating changelogs, and capturing/comparing before-and-after screenshots were done cleanly, and all existing checks.
+  - Findings: [review-findings-1.md](T0044-vendor-support-webapp-v0-2-0-and-compare/review-findings-1.md).
+
+- [2026-12-08] **[Implement]**
+  Rework: app focus rules keep --focus-glow; sw precaches Lexend woff2 (overlaps T0045); style guide and proof refreshed.
+
+- [2026-12-08] **[Verify]**
+  Recorded rework outcomes.
+  - Files touched: 11.
+  - Lines touched: 250.
+  - Reopenings: 0.
+
+- [2026-12-08] **[Verify]**
+  Corrected outcomes, measured against the base commit without vendor files, sw.js, and changelogs.
+  - Files touched: 9.
+  - Lines touched: 239.
+  - Reopenings: 0.
 

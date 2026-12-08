@@ -76,3 +76,53 @@ Command: `node tests/switch-proof.mjs --compare before/styles.json after/styles.
 - Dark surfaces: the top bar, action bar, and banners take the look's teal `--color-surface`, while meteo's `--color-bg` override keeps the page navy, so they differ.
   Dropping the overrides resolves this.
 - No selector went missing, and the console, page, and network checks stayed clean in every capture.
+
+### Rework after review round 1
+
+Findings: app buttons and controls lost the focus glow because their own `box-shadow` rules overrode it, and the Lexend `.woff2` files were not precached.
+Tests came first.
+
+Command: `npx vitest run tests/design.test.js` before the fix, exit code 1.
+
+```text
+ ❯ tests/design.test.js (17 tests | 2 failed) 210ms
+ FAIL  tests/design.test.js > vendored design system > precaches the font files the stylesheets declare, so the self-hosted font works offline
+ FAIL  tests/design.test.js > app stylesheets > keep the shared focus glow on every focus rule that sets a box-shadow
+ Test Files  1 failed (1)
+      Tests  2 failed | 15 passed (17)
+```
+
+Command: `node tests/shell-browser.mjs` before the fix, exit code 1.
+
+```text
+Check failed: keyboard focus keeps the focus glow on #btn-search at 390px light (rgba(26, 86, 219, 0.35) 0px 3px 8px 0px)
+Check failed: keyboard focus keeps the focus glow on #btn-search at 390px dark (rgba(37, 99, 235, 0.45) 0px 3px 8px 0px)
+Check failed: keyboard focus keeps the focus glow on #btn-search at 1440px light (rgba(26, 86, 219, 0.35) 0px 3px 8px 0px)
+Check failed: keyboard focus keeps the focus glow on #btn-search at 1440px dark (rgba(37, 99, 235, 0.45) 0px 3px 8px 0px)
+```
+
+Fix: `css/style.css` lists `var(--focus-glow)` on every focus rule, and `scripts/generate-sw.py` precaches stylesheet font files, giving 96 assets.
+
+Command: `python scripts/devops.py check`, exit code 0.
+
+```text
+All 6 markdown files passed linting.
+integrity: PASS
+conformance: PASS
+Ran 48 tests in 111.959s
+OK
+ Test Files  9 passed (9)
+      Tests  218 passed (218)
+```
+
+Commands: `node vendor/design/bin/check.mjs`, `npm run test:browser`, and `node tests/dark-blue-browser.mjs`, exit code 0 for all three.
+
+```text
+integrity: PASS
+conformance: PASS
+ok - keyboard focus keeps the focus glow on #btn-search at 390px light (rgb(26, 86, 219) 0px 0px 0px 2px, color(srgb 0.101961 0.337255 0.858824 / 0.2) 0px 0px 4px 2px, rgb...
+```
+
+Switch proof: the proof now also reads `.app__top-bar` and `.app__action-bar`, so both sets were recaptured from the base commit and the current tree.
+`style-diff.txt` shows no `box-shadow` change at rest.
+The bars differ as intended: v0.2.0 top bar padding (8 px to 16 px at 390 px, 280 px at 1440 px) and the look's teal dark surface (`rgb(30, 41, 59)` to `rgb(19, 44, 55)`).
