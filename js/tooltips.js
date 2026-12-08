@@ -1,5 +1,5 @@
 import { createTooltip, attachLabelTooltips } from "../vendor/design/js/tooltip.js";
-import { t } from "./i18n.js";
+import { t } from "../vendor/design/js/i18n.js";
 
 /** Buttons whose tooltip adds a description to their name. */
 const DESCRIBED = "[data-i18n-tooltip], [data-runtime-tooltip]";

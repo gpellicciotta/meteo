@@ -1,5 +1,6 @@
 import { el } from "./dom.js";
-import { t, getLang } from "./i18n.js";
+import { t } from "../vendor/design/js/i18n.js";
+import { getLang } from "./language.js";
 import { getStoredPreferences, setStoredPreferences } from "./preferences.js";
 import {
   MIN_SAVED_HOURS, RAIN_THRESHOLD_MM, STRONG_GUST_THRESHOLD_KMH, barScaleMax, compassPoint, displaySettings, formatPlace,

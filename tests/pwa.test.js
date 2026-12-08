@@ -8,7 +8,7 @@ const ROOT = resolve(dirname(fileURLToPath(import.meta.url)), "..");
 
 // Texts show their key, so the tests see which string the app asked for.
 const language = vi.hoisted(() => ({ prefix: "t" }));
-vi.mock("../js/i18n.js", () => ({ t: (key) => `${language.prefix}:${key}` }));
+vi.mock("../vendor/design/js/i18n.js", () => ({ t: (key) => `${language.prefix}:${key}` }));
 
 /**
  * A fake service worker with a state and a message log.

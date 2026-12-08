@@ -1,5 +1,6 @@
 import { el } from "./dom.js";
-import { t, getLang } from "./i18n.js";
+import { t } from "../vendor/design/js/i18n.js";
+import { getLang } from "./language.js";
 
 let changelogHtmlCache = null;
 let changelogHtmlCacheLang = null;

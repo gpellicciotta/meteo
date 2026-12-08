@@ -1,5 +1,5 @@
 import { el } from "./dom.js";
-import { t } from "./i18n.js";
+import { t } from "../vendor/design/js/i18n.js";
 import { createToast } from "../vendor/design/js/toast.js";
 import { watchWorkerUpdates } from "../vendor/design/js/sw-update.js";
 import { attachInstallPrompt } from "../vendor/design/js/install-prompt.js";

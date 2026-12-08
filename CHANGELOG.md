@@ -14,6 +14,7 @@ A summarized overview of all changes, per version of this project.
 ---
 
 ## v1.3.1-pre
+- FrontEnd: Replaced `js/i18n.js` with the shared i18n module, keeping the `data-i18n` markup, both string catalogs, the `meteo_lang` stored key, and the language-change event; language detection and catalog loading moved to [js/language.js](js/language.js).
 - FrontEnd: Replaced the CSS and native title tooltips of the icon buttons with the shared tooltip, so screen readers announce the settings, install, and language tooltips as descriptions and the other buttons show their name.
 - FrontEnd: Precached the vendored Lexend font files in the service worker, so the font works offline.
 - FrontEnd: Moved the vendored design system to v0.6.0, adding the Lexend font, the focus glow, and refreshed component and banner spacing.

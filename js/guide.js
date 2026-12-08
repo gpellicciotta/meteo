@@ -1,5 +1,6 @@
 import { el } from "./dom.js";
-import { getLang, t } from "./i18n.js";
+import { t } from "../vendor/design/js/i18n.js";
+import { getLang } from "./language.js";
 import { renderChart, renderSummary, unitLabel } from "./forecast-view.js";
 import { MIN_SCALE_MM, RAIN_THRESHOLD_MM, STRONG_GUST_THRESHOLD_KMH } from "./forecast.js";
 import { guideHours } from "./guide-sample.js";

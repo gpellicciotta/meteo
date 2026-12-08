@@ -13,6 +13,7 @@ Een beknopt overzicht van alle wijzigingen, per versie van dit project.
 ---
 
 ## v1.3.1-pre
+- FrontEnd: `js/i18n.js` is vervangen door de gedeelde i18n-module, met behoud van de `data-i18n`-markup, beide tekstcatalogi, de bewaarde sleutel `meteo_lang` en de taalwijzigingsgebeurtenis; taaldetectie en het laden van catalogi staan nu in [js/language.js](js/language.js).
 - FrontEnd: De CSS- en title-tooltips van de pictogramknoppen zijn vervangen door de gedeelde tooltip, zodat schermlezers de tooltips van instellingen, installeren en taal als beschrijving voorlezen en de andere knoppen hun naam tonen.
 - FrontEnd: De meegeleverde Lexend-lettertypebestanden staan nu in de cache van de service worker, zodat het lettertype offline werkt.
 - FrontEnd: Het meegeleverde ontwerpsysteem staat nu op v0.6.0, met het lettertype Lexend, de focusgloed en vernieuwde componenten- en bannerafstanden.

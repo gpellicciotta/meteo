@@ -7,7 +7,7 @@ import { fileURLToPath } from "node:url";
 const ROOT = resolve(dirname(fileURLToPath(import.meta.url)), "..");
 
 // Texts show their key, so the tests see which string the app asked for.
-vi.mock("../js/i18n.js", () => ({ t: (key) => `t:${key}` }));
+vi.mock("../vendor/design/js/i18n.js", () => ({ t: (key) => `t:${key}` }));
 
 /**
  * Read a repository file as UTF-8 text.
@@ -46,9 +46,9 @@ describe("tooltip sources", () => {
   it("leave no CSS data-tooltip or title tooltip in the markup, styles or scripts", () => {
     expect(read("index.html")).not.toMatch(/data-tooltip|\stitle="/);
     expect(read("css/style.css")).not.toMatch(/data-tooltip|suppress-tooltips/);
-    for (const file of ["js/i18n.js", "js/app.js"]) {
-      expect(read(file), file).not.toMatch(/data-tooltip|"title"|suppress-tooltips/);
-    }
+    expect(read("js/app.js")).not.toMatch(/data-tooltip|"title"|suppress-tooltips/);
+    // The shared i18n writes title and data-tooltip; language.js may only remove them again.
+    expect(read("js/language.js")).not.toMatch(/setAttribute\(\s*"(?:title|data-tooltip)"|suppress-tooltips/);
   });
 
   it("keep no unused tooltip strings", () => {

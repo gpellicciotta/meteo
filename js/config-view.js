@@ -3,7 +3,7 @@ import { el } from "./dom.js";
 import { getStoredPreferences, setStoredPreferences } from "./preferences.js";
 import { showScreen } from "./screens.js";
 import { applyTheme } from "./theme.js";
-import { getLang, setLang, SUPPORTED_LANGS } from "./i18n.js";
+import { getLang, setLang, SUPPORTED_LANGS } from "./language.js";
 import { displaySettings } from "./forecast.js";
 import { activeUnits, storedUnits } from "./units.js";
 
