@@ -1,10 +1,11 @@
 ---
 id: T0051
 owner: "@claude"
+session: claude-20261208-0cb066
 needs: []
 branch: task/T0051-replace-meteo-s-changelog-renderer-in-the-about
 worktree: .plan/work/T0051-replace-meteo-s-changelog-renderer-in-the-about
-status: active
+status: suspended
 started_at: "2026-12-08T12:30:45Z"
 ended_at: —
 review: agent
@@ -20,7 +21,7 @@ Adopt its filters, paging, and collapsibles only where they fit the narrow colum
 Completion check: python scripts/devops.py check
 
 ## Task Execution Steps
-- [ ] **[Read]**      Read release-notes.js and its spec, and the changelog parser in changelog.js.
+- [x] **[Read]**      Read release-notes.js and its spec, and the changelog parser in changelog.js.
 - [ ] **[Decide]**    Decide which release-notes options the About view enables; ask the user.
 - [ ] **[Implement]** Author tests that the About view renders both languages through the shared component.
 - [ ] **[Verify]**    Run the new tests and confirm they fail before the switch.
@@ -33,3 +34,14 @@ Completion check: python scripts/devops.py check
 ## Execution Log
 - [2026-12-08] **[Doc]**
   Companion task file scaffolded at task creation.
+
+- [2026-12-08] **[Read]**
+  Read release-notes.js and changelog.js; component takes parsed release objects, so meteo needs its own markdown-to-releases parser.
+  - Changelog areas: FrontEnd, DevEx, Tooling.
+  - Component flattens links to plain labels.
+
+- [2026-12-08] **[Decide]**
+  **[Feedback Needed]** Approve proposed options: collapsible, openFirst, no filter, no paging, showStatus, area badges via categoryLabels, links flattened.
+  - Alternative: groupByArea headings instead of badges.
+  - Alternative: pageSize 3 for older releases.
+
