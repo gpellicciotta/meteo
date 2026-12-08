@@ -11,6 +11,11 @@ ended_at: —
 review: agent
 preview: none
 protocol: standard
+usage:
+  worker: {turns: 1, duration_s: 3116.1, input: 86, output: 22516, cache_read: 3301983, cache_write: 66581}
+review_status: pending
+review_round: 1
+review_requested_at: "2026-12-08T20:35:26Z"
 ---
 # T0056: Fix the flaky 320x568 guide badge offset check in forecast-browser.mjs, which fails about half the runs on main
 
@@ -65,4 +70,7 @@ Completion check: ten consecutive runs of `node tests/forecast-browser.mjs` pass
 
 - [2026-12-08] **[Decided]**
   Fixed the test wait instead of the app, since users never see a stale frame.
+
+- [2026-12-08] **[Review]**
+  Round 1 requested (mode: agent).
 
