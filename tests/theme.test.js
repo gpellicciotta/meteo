@@ -58,7 +58,7 @@ beforeEach(() => {
   localStorage.clear();
   root.removeAttribute("data-theme");
   root.removeAttribute("data-accent");
-  document.head.innerHTML = '<meta name="color-scheme" content="light dark"><meta name="theme-color" content="#1a56db">';
+  document.head.innerHTML = '<meta name="color-scheme" content="light dark"><meta name="theme-color" content="#006796">';
   window.history.replaceState(null, "", "/");
 });
 
@@ -215,11 +215,11 @@ describe("pre-paint boot", () => {
 describe("theme-color meta", () => {
   it("maps the resolved theme and the accent to the browser chrome color", async () => {
     const { themeColorFor } = await import("../js/theme-color.js");
-    expect(themeColorFor("light", "blue")).toBe("#1a56db");
-    expect(themeColorFor("light", "yellow")).toBe("#ca8a04");
-    expect(themeColorFor("light", "red")).toBe("#dc2626");
-    expect(themeColorFor("dark", "yellow")).toBe("#0f172a");
-    expect(themeColorFor("light", "unknown")).toBe("#1a56db");
+    expect(themeColorFor("light", "blue")).toBe("#006796");
+    expect(themeColorFor("light", "yellow")).toBe("#b88000");
+    expect(themeColorFor("light", "red")).toBe("#db2157");
+    expect(themeColorFor("dark", "yellow")).toBe("#132c37");
+    expect(themeColorFor("light", "unknown")).toBe("#006796");
   });
 
   it("follows data-theme and data-accent, including later changes", async () => {
@@ -227,11 +227,11 @@ describe("theme-color meta", () => {
     const meta = () => document.querySelector('meta[name="theme-color"]').getAttribute("content");
     root.setAttribute("data-theme", "dark");
     const stop = initThemeColor(document);
-    expect(meta()).toBe("#0f172a");
+    expect(meta()).toBe("#132c37");
     root.setAttribute("data-theme", "light");
     root.setAttribute("data-accent", "red");
     await Promise.resolve();
-    expect(meta()).toBe("#dc2626");
+    expect(meta()).toBe("#db2157");
     stop();
   });
 
@@ -250,10 +250,10 @@ describe("theme-color meta", () => {
       removeEventListener: () => {},
     }));
     const stop = initThemeColor(document);
-    expect(meta()).toBe("#0f172a");
+    expect(meta()).toBe("#132c37");
     dark = false;
     listener();
-    expect(meta()).toBe("#1a56db");
+    expect(meta()).toBe("#006796");
     stop();
   });
 });

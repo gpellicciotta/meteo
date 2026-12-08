@@ -1,6 +1,6 @@
-/** Colors of the browser chrome: the dark ground, and the accent fill of the light look. */
-const DARK_COLOR = "#0f172a";
-const ACCENT_COLORS = { blue: "#1a56db", yellow: "#ca8a04", red: "#dc2626" };
+/** Colors of the browser chrome: the dark top-bar surface, and the accent fill of the light look (bright primitives). */
+const DARK_COLOR = "#132c37";
+const ACCENT_COLORS = { blue: "#006796", yellow: "#b88000", red: "#db2157" };
 const DARK_QUERY = "(prefers-color-scheme: dark)";
 
 /**

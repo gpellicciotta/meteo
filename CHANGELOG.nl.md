@@ -13,6 +13,8 @@ Een beknopt overzicht van alle wijzigingen, per versie van dit project.
 ---
 
 ## v1.3.1-pre
+- FrontEnd: De donkere kaarttokens zijn van het oude Tailwind-slate naar de donkere bright-vlakken verplaatst: kaarten zijn `#132c37`, subtiele kaarten `#05222e` en kaart- en subtiele randen `#294350`, zowel in het donkere thema als in de systeemkopie.
+- FrontEnd: De `theme-color`-meta, de manifest-`theme_color` en de manifest-`background_color` sluiten nu aan op de bright look: de accentkleuren zijn `#006796`, `#b88000` en `#db2157`, donker gebruikt het `#132c37` van de bovenbalk en de opstartachtergrond is `#f4f7f9`.
 - FrontEnd: Het app-pictogram is vervangen door de gedeelde zeshoekige pictogramset uit support.webapp v0.6.0: het platte blauwe pictogram voor het tabblad, `favicon.ico` en `assets/favicon.svg`, en het dimensionale blauwe pictogram voor het apple-touch-pictogram en de manifestpictogrammen `any` en `maskable`, met behoud van alle bestandspaden en zonder de overbodige PNG-pictogramlink in de head.
 - Tooling: `scripts/generate-pwa-icons.py` is vervallen, omdat support.webapp elke pictogramvariant genereert, en [sw.js](sw.js) is opnieuw gegenereerd zodat geïnstalleerde clients de nieuwe pictogrammen ophalen.
 - FrontEnd: `js/i18n.js` is vervangen door de gedeelde i18n-module, met behoud van de `data-i18n`-markup, beide tekstcatalogi, de bewaarde sleutel `meteo_lang` en de taalwijzigingsgebeurtenis; taaldetectie en het laden van catalogi staan nu in [js/language.js](js/language.js).

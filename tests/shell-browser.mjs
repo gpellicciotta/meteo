@@ -64,7 +64,8 @@ try {
     `only the checked theme option is semibold (${options.map((o) => `${o.value} ${o.weight}`).join(", ")})`);
   check(options.every((o) => Math.abs(o.top - 4) < 1) && options.some((o) => Math.abs(o.bottom - 4) < 1),
     `the theme options sit evenly inside their track (top ${options.map((o) => o.top)}, bottom ${options.map((o) => o.bottom)})`);
-  check((await page.getAttribute('meta[name="theme-color"]', "content")) === "#0f172a", "the dark theme sets the dark theme-color");
+  check((await page.getAttribute('meta[name="theme-color"]', "content")) === "#132c37", "the dark theme sets the dark theme-color");
+  check(await page.evaluate(() => getComputedStyle(document.querySelector(".app__top-bar")).backgroundColor) === "rgb(19, 44, 55)", "the dark theme-color matches the dark top bar");
   await page.keyboard.press("Escape");
   check((await page.getAttribute("html", "data-theme")) === "dark", "closing Settings keeps the chosen theme");
   check(await page.isVisible("#screen-start"), "Escape returns to the start view");
@@ -74,7 +75,7 @@ try {
   check(await page.isChecked('#config-theme-switch input[value="dark"]'), "Settings shows the stored theme");
   await page.check('#config-theme-switch input[value="system"]', { force: true });
   check(await page.getAttribute("html", "data-theme") === null, "choosing System removes data-theme again");
-  check((await page.getAttribute('meta[name="theme-color"]', "content")) === "#1a56db", "the System theme with a light OS sets the blue theme-color");
+  check((await page.getAttribute('meta[name="theme-color"]', "content")) === "#006796", "the System theme with a light OS sets the blue theme-color");
   await page.keyboard.press("Escape");
   await page.click("#btn-config");
   await page.selectOption("#config-theme-color", "yellow");
@@ -83,7 +84,7 @@ try {
   check((await page.getAttribute("html", "data-accent")) === "blue", "closing Settings without saving reverts the accent preview");
   await page.click("#btn-config");
   await page.selectOption("#config-theme-color", "red");
-  check((await page.getAttribute('meta[name="theme-color"]', "content")) === "#dc2626", "previewing the red accent sets the red theme-color");
+  check((await page.getAttribute('meta[name="theme-color"]', "content")) === "#db2157", "previewing the red accent sets the red theme-color");
   await page.click("#btn-config-save");
   await page.reload({ waitUntil: "networkidle" });
   check((await page.getAttribute("html", "data-accent")) === "red", "the saved accent applies again after a reload");
@@ -180,7 +181,7 @@ for (const width of [390, 1280]) {
  *
  * @param {object} page - Playwright page.
  * @param {string} expression - CSS color value, such as "var(--color-focus)".
- * @returns {Promise<string>} Computed color, such as "rgb(26, 86, 219)".
+ * @returns {Promise<string>} Computed color, such as "rgb(0, 103, 150)".
  */
 function resolveColor(page, expression) {
   return page.evaluate((value) => {
@@ -196,8 +197,8 @@ function resolveColor(page, expression) {
 /**
  * Convert a #rrggbb color to the rgb() form of computed styles.
  *
- * @param {string} hex - Color such as "#1a56db".
- * @returns {string} Color such as "rgb(26, 86, 219)".
+ * @param {string} hex - Color such as "#006796".
+ * @returns {string} Color such as "rgb(0, 103, 150)".
  */
 function rgb(hex) {
   const [r, g, b] = [1, 3, 5].map((i) => parseInt(hex.slice(i, i + 2), 16));
@@ -330,11 +331,11 @@ const TEXT = {
     for (const [token, hex] of Object.entries({ bg: "#011a26", "text": "#f4f7f9", primary: "#d97706" })) {
       check(await resolveColor(systemPage, `var(--color-${token})`) === rgb(hex), `System with a dark OS uses the dark yellow --color-${token}`);
     }
-    check((await systemPage.getAttribute('meta[name="theme-color"]', "content")) === "#0f172a", "System with a dark OS sets the dark theme-color");
+    check((await systemPage.getAttribute('meta[name="theme-color"]', "content")) === "#132c37", "System with a dark OS sets the dark theme-color");
     await systemPage.emulateMedia({ colorScheme: "light", reducedMotion: "reduce" });
     check(await resolveColor(systemPage, "var(--color-bg)") !== rgb("#011a26"), "System follows the OS back to light without a reload");
     // The media query change event reaches the page asynchronously.
-    await systemPage.waitForFunction(() => document.querySelector('meta[name="theme-color"]').content === "#ca8a04", null, { timeout: 3000 })
+    await systemPage.waitForFunction(() => document.querySelector('meta[name="theme-color"]').content === "#b88000", null, { timeout: 3000 })
       .then(() => check(true, "System follows the OS back to the yellow theme-color"),
         async () => check(false, `System follows the OS back to the yellow theme-color (${await systemPage.getAttribute('meta[name="theme-color"]', "content")})`));
 

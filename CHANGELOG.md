@@ -14,6 +14,8 @@ A summarized overview of all changes, per version of this project.
 ---
 
 ## v1.3.1-pre
+- FrontEnd: Moved the dark card tokens from the old Tailwind slate to the bright dark surfaces: cards are `#132c37`, subtle cards `#05222e`, and card and subtle borders `#294350`, in both the Dark theme and the System copy.
+- FrontEnd: Aligned the `theme-color` meta, the manifest `theme_color`, and the manifest `background_color` with the bright look: the accent fills are now `#006796`, `#b88000`, and `#db2157`, dark uses the `#132c37` top-bar surface, and the splash background is `#f4f7f9`.
 - FrontEnd: Replaced the app icon with the shared hexagon icon set from support.webapp v0.6.0: the flat blue icon for the tab, `favicon.ico`, and `assets/favicon.svg`, and the dimensional blue icon for the apple touch icon and the manifest `any` and `maskable` icons, keeping every file path and removing the redundant PNG icon link from the head.
 - Tooling: Retired `scripts/generate-pwa-icons.py`, since support.webapp renders every icon rendition, and regenerated [sw.js](sw.js) so installed clients fetch the new icons.
 - FrontEnd: Replaced `js/i18n.js` with the shared i18n module, keeping the `data-i18n` markup, both string catalogs, the `meteo_lang` stored key, and the language-change event; language detection and catalog loading moved to [js/language.js](js/language.js).

@@ -32,7 +32,9 @@ Meteo reuses a shared design system and keeps only a few local app colors.
 - [theme-boot.js](../../vendor/design/js/theme-boot.js) sets `data-theme` before first paint; [boot-params.js](../../js/boot-params.js) then applies `?theme=` for the visit and the accent.
 - System removes `data-theme`, so the OS decides: [tokens.css](../../css/tokens.css) repeats its dark rules in a `prefers-color-scheme: dark` media query on `:root:not([data-theme])`.
 - A test keeps the media-query copy identical to the `data-theme="dark"` rules, so edit both together.
-- [theme-color.js](../../js/theme-color.js) keeps `meta[name="theme-color"]` at `#0f172a` in dark, else the accent fill: `#1a56db`, `#ca8a04`, or `#dc2626`.
+- **[Decided]** The dark card tokens follow the bright dark surfaces: `--color-card` is `#132c37`, `--color-card-subtle` is `#05222e`, and `--color-card-border` and `--color-border-subtle` are `#294350`.
+- [theme-color.js](../../js/theme-color.js) keeps `meta[name="theme-color"]` at `#132c37` in dark, the bright look's dark top-bar surface, else the accent fill: `#006796`, `#b88000`, or `#db2157`.
+- **[Decided]** The manifest `theme_color` is the default blue fill `#006796` and its `background_color` is the light page background `#f4f7f9`, since a manifest cannot follow the theme or the accent. [chrome-colors.test.js](../../tests/chrome-colors.test.js) derives all of these from the bright look files.
 
 ## Palette overrides
 None. Meteo overrides no contract token, so the bright look alone sets the palette in both themes and every accent.
