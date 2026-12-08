@@ -11,6 +11,11 @@ ended_at: —
 review: agent
 preview: none
 protocol: standard
+usage:
+  worker: {turns: 1, duration_s: 2371.8, input: 84, output: 24474, cache_read: 4430955, cache_write: 133746}
+review_status: pending
+review_round: 1
+review_requested_at: "2026-12-08T17:32:53Z"
 ---
 # T0042: Make focusing the main forecast announce its prediction summary with a screen reader, verified with Narrator
 
@@ -50,4 +55,7 @@ Completion check: python scripts/devops.py check
 
 - [2026-12-08] **[Implement]**
   Added renderRegion, the region markup, strings, and focus radius; Narrator verification is T0055.
+
+- [2026-12-08] **[Review]**
+  Round 1 requested (mode: agent).
 
