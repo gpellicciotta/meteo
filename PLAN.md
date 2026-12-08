@@ -12,7 +12,7 @@ An overview of all tasks and their planning.
 - [x] T0049 Replace meteo's theme.js and inline theme boot with the shared theme-boot and theme-switch modules.
 - [x] T0047 Replace meteo's local buttons and close buttons with the shared button and icon-button components.
 - [x] T0046 Drop every meteo override of bright contract tokens, adopting the refreshed bright palette and its AA labels.
-- [~] T0043 [owner: @claude] Replace the meteo icons, favicons, and manifest icons with the shared support.webapp hexagon icon set.
+- [x] T0043 Replace the meteo icons, favicons, and manifest icons with the shared support.webapp hexagon icon set.
 - [ ] T0051 Replace meteo's changelog renderer in the About view with the shared release-notes component.
 - [ ] T0053 [needs: T0051] Rebuild the About view on the shared help-page component, with its guide as FAQ topics and release notes.
 
