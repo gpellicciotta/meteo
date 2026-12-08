@@ -11,6 +11,11 @@ ended_at: —
 review: agent
 preview: none
 protocol: standard
+usage:
+  worker: {turns: 1, duration_s: 1005.7, input: 118, output: 53430, cache_read: 8411108, cache_write: 160368}
+review_status: pending
+review_round: 1
+review_requested_at: "2026-12-08T11:03:24Z"
 ---
 # T0049: Replace meteo's theme.js and inline theme boot with the shared theme-boot and theme-switch modules
 
@@ -64,4 +69,7 @@ Completion check: python scripts/devops.py check
   Settings theme applies and stores at once through the shared switch, while the accent keeps preview and save.
   - The package key meteo.theme replaces meteo_preferences.theme.
   - The key test now allows meteo.theme.
+
+- [2026-12-08] **[Review]**
+  Round 1 requested (mode: agent).
 
