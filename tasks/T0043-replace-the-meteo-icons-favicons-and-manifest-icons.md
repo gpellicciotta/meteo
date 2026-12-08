@@ -11,6 +11,11 @@ ended_at: —
 review: agent
 preview: none
 protocol: standard
+usage:
+  worker: {turns: 1, duration_s: 291.0, input: 76, output: 19772, cache_read: 3779202, cache_write: 97938}
+review_status: pending
+review_round: 1
+review_requested_at: "2026-12-08T12:27:25Z"
 ---
 # T0043: Replace the meteo icons, favicons, and manifest icons with the shared support.webapp hexagon icon set
 
@@ -59,4 +64,7 @@ Retire `scripts/generate-pwa-icons.py`, since support.webapp now generates every
   - Files touched: 5.
   - Lines touched: 27.
   - Reopenings: 0.
+
+- [2026-12-08] **[Review]**
+  Round 1 requested (mode: agent).
 
