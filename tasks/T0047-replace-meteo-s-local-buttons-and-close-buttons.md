@@ -11,6 +11,11 @@ ended_at: —
 review: agent
 preview: none
 protocol: standard
+usage:
+  worker: {turns: 1, duration_s: 1144.2, input: 104, output: 25834, cache_read: 5513630, cache_write: 113760}
+review_status: pending
+review_round: 1
+review_requested_at: "2026-12-08T11:41:37Z"
 ---
 # T0047: Replace meteo's local buttons and close buttons with the shared button and icon-button components
 
@@ -52,4 +57,7 @@ Completion check: python scripts/devops.py check
 
 - [2026-12-08] **[Doc]**
   Updated both changelogs and the visual style guide.
+
+- [2026-12-08] **[Review]**
+  Round 1 requested (mode: agent).
 
