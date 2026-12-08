@@ -91,3 +91,10 @@ describe("replaced local button styles", () => {
     expect([...doc.querySelectorAll("button, button *")].filter((n) => n.hasAttribute("style"))).toEqual([]);
   });
 });
+
+describe("settings action bar", () => {
+  it("puts the Save button at the end edge", () => {
+    const rule = css.match(/\.config-actions\s*\{([^}]*)\}/)?.[1] ?? "";
+    expect(rule).toMatch(/justify-content:\s*flex-end/);
+  });
+});
