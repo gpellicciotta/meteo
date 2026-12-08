@@ -13,9 +13,13 @@ preview: none
 protocol: standard
 usage:
   worker: {turns: 1, duration_s: 1005.7, input: 118, output: 53430, cache_read: 8411108, cache_write: 160368}
-review_status: pending
+  review: {turns: 1, duration_s: 368.8, input: 192315, output: 21349, cache_read: 3373625}
+review_status: rejected
 review_round: 1
 review_requested_at: "2026-12-08T11:03:24Z"
+reviewed_by: "@gemini"
+review_session: antigravity-20261208-586eff
+work_duration: 1389.7
 ---
 # T0049: Replace meteo's theme.js and inline theme boot with the shared theme-boot and theme-switch modules
 
@@ -72,4 +76,13 @@ Completion check: python scripts/devops.py check
 
 - [2026-12-08] **[Review]**
   Round 1 requested (mode: agent).
+
+- [2026-12-08] **[Review]**
+  Round 1 rejected by @gemini: The core theme migration and shared-module integration (`theme-boot.js`, `theme-switch.js`, `theme-migrate.js`, `boot-params.js`, `theme-color.js`, `theme-setup.js`, System dark CSS mirror, service worker regeneration,.
+  - Findings: [review-findings-1.md](T0049-replace-meteo-s-theme-js-and-inline-theme/review-findings-1.md).
+
+- [2026-12-08] **[Implement]**
+  Removed the bare label rule leaking margin and weight into segmented options; added a browser assertion, regenerated sw.js, and reran all checks.
+  - Review round 1 blocking defect fixed.
+  - Style guide now names the segmented theme switch.
 

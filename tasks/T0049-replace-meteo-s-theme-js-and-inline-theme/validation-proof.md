@@ -74,3 +74,34 @@ ok - a theme stored in the old preferences keeps applying
 Command: python scripts/devops.py lint (exit 0): All 6 markdown files passed linting.
 
 
+
+## Review round 1 rework: bare label rule removed
+
+Red: the new theme-options assertion against the old css/style.css (git show HEAD version restored temporarily):
+
+```text
+Check failed: the theme options have no bottom margin (6px, 6px, 6px)
+```
+
+Green: python scripts/devops.py check (exit 0)
+
+```text
+> meteo@1.3.1-pre test
+> vitest run
+ RUN  v5.0.5 C:/Dev-Projects/meteo/.plan/work/T0049-replace-meteo-s-theme-js-and-inline-theme
+ Test Files  13 passed (13)
+      Tests  298 passed (298)
+   Start at  12:12:46
+   Duration  4.42s (environment 77%, tests 19%, import 3%, worker 1%, transform 1%)
+    Isolate  13 workers spawned · ~1.61s startup each (spawn + environment, per file)
+             at least ~1.38s faster with isolate: false — reuses workers across files instead of one per file
+```
+
+Green: npm run test:browser (exit 0; 484 ok lines, 0 failed checks), including:
+
+```text
+ok - the theme options have no bottom margin (0px, 0px, 0px)
+ok - only the checked theme option is semibold (system 400, light 400, dark 600)
+ok - the theme options sit evenly inside their track (top 4,4,4, bottom 4,4,4)
+```
+
