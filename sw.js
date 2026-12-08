@@ -1,5 +1,5 @@
 // Service Worker for the Meteo PWA
-const CACHE_NAME = "meteo-v1.4.0-pre-483c30ea3a79a3cc";
+const CACHE_NAME = "meteo-v1.4.0-126287690bd1bc9b";
 
 const PRECACHE_ASSETS = [
   "./",

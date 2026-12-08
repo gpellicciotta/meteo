@@ -12,7 +12,7 @@ Een beknopt overzicht van alle wijzigingen, per versie van dit project.
 
 ---
 
-## v1.4.0-pre
+## v1.4.0 [released: 2026-12-08]
 - FrontEnd: De knop Opslaan in Instellingen staat nu aan de rechterkant van de actiebalk.
 - DevEx: De reviewserver levert webbestanden met vaste MIME-types, zodat Windows-registers die `.js` aan `text/plain` koppelen modulescripts niet meer breken.
 - DevEx: De vaste wachttijd van 100 ms in de browsercontrole van de gidsbadges is vervangen door wachten op een stabiele opmaak, zodat die controle op 320 px niet meer willekeurig faalt.
