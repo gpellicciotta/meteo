@@ -11,6 +11,11 @@ ended_at: —
 review: agent
 preview: none
 protocol: standard
+usage:
+  worker: {turns: 1, duration_s: 893.5, input: 58, output: 15557, cache_read: 2092250, cache_write: 58883}
+review_status: pending
+review_round: 1
+review_requested_at: "2026-12-08T10:41:05Z"
 ---
 # T0052: Replace meteo's i18n.js with the shared i18n module, keeping the data-i18n markup and both catalogs
 
@@ -57,4 +62,7 @@ Completion check: python scripts/devops.py check
 
 - [2026-12-08] **[Implement]**
   Added js/language.js, removed js/i18n.js, switched seven callers and two test mocks, and regenerated sw.js.
+
+- [2026-12-08] **[Review]**
+  Round 1 requested (mode: agent).
 
