@@ -1,15 +1,11 @@
-import { el } from "./dom.js";
 import { t } from "../vendor/design/js/i18n.js";
-import { setSpriteUrl } from "../vendor/design/js/icon.js";
-import { createReleaseNotes } from "../vendor/design/js/release-notes.js";
+import { setAboutReleases, setAboutStatus, setAboutVersion } from "./about-help.js";
 import { getLang } from "./language.js";
 
-const SPRITE_URL = "vendor/design/looks/bright/icons.svg";
 const AREA_PATTERN = /^([A-Za-z]+):\s*(.*)$/;
 const STATUSES = ["released", "frozen", "in-development", "broken"];
 
 let cache = null;
-let controller = null;
 
 /**
  * Resolve the changelog file name for a UI language.
@@ -82,7 +78,7 @@ function areaLabels(releases) {
 }
 
 /**
- * Draw the parsed releases with the shared release-notes component.
+ * Show the parsed releases in the release notes of the About help page.
  *
  * Releases are collapsible with the newest open, show a status chip and date, and have no filter or paging,
  * because the changelog has no user-facing marker and the column is narrow.
@@ -91,10 +87,8 @@ function areaLabels(releases) {
  * @returns {void}
  */
 function showReleases(releases) {
-  controller?.destroy();
-  setSpriteUrl(SPRITE_URL);
-  controller = createReleaseNotes(document, {
-    releases,
+  setAboutStatus("");
+  setAboutReleases(releases, {
     showFilter: false,
     showStatus: true,
     showLatest: false,
@@ -107,29 +101,25 @@ function showReleases(releases) {
       otherArea: t("changelog.area_other")
     }
   });
-  el.aboutChangelogBody.replaceChildren(controller.element);
 }
 
 /**
- * Load, render and display the changelog for the active language.
+ * Load and show the changelog for the active language.
  *
  * The parsed releases are cached per language. A missing translation falls back to the English
- * changelog, and a failed load shows an error with a direct file link. The version badge on the
- * About screen is updated as well.
+ * changelog, and a failed load shows an error with a direct file link. The version badge in the
+ * release notes section is updated as well.
  *
  * @returns {Promise<void>} Resolves once the changelog or an error message is shown.
  */
 export async function loadChangelog() {
   const lang = getLang();
   if (cache?.lang === lang) {
+    setAboutVersion(cache.version);
     showReleases(cache.releases);
     return;
   }
-  controller?.destroy();
-  controller = null;
-  if (el.aboutChangelogBody) {
-    el.aboutChangelogBody.innerHTML = `<p class="modal-desc">${t("changelog.loading")}</p>`;
-  }
+  setAboutStatus(t("changelog.loading"));
   try {
     let res = await fetch(changelogPathForLang(lang));
     if (!res.ok && lang !== "en") {
@@ -139,25 +129,14 @@ export async function loadChangelog() {
       throw new Error(`Failed to load CHANGELOG.md: ${res.status}`);
     }
     const md = await res.text();
-    if (el.aboutVersionTag) {
-      el.aboutVersionTag.textContent = extractVersionFromChangelog(md);
-    }
-    cache = { lang, releases: parseChangelog(md) };
-    if (el.aboutChangelogBody) {
-      showReleases(cache.releases);
-    }
+    cache = { lang, version: extractVersionFromChangelog(md), releases: parseChangelog(md) };
+    setAboutVersion(cache.version);
+    showReleases(cache.releases);
   }
   catch (err) {
     console.warn("Failed to load changelog:", err);
     cache = null;
-    if (el.aboutVersionTag) {
-      el.aboutVersionTag.textContent = t("version.unknown");
-    }
-    if (el.aboutChangelogBody) {
-      el.aboutChangelogBody.innerHTML = `
-        <p class="error">${t("changelog.error")}</p>
-        <p class="modal-desc">${t("changelog.error_link").replace("CHANGELOG.md", '<a href="CHANGELOG.md" target="_blank" rel="noopener noreferrer">CHANGELOG.md</a>')}</p>
-      `;
-    }
+    setAboutVersion(t("version.unknown"));
+    setAboutStatus(t("changelog.error"), { text: t("changelog.error_link"), href: "CHANGELOG.md" });
   }
 }

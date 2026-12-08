@@ -14,6 +14,7 @@ A summarized overview of all changes, per version of this project.
 ---
 
 ## v1.3.1-pre
+- FrontEnd: Rebuilt the About view on the shared help page: search, topic chips, and FAQ items now hold the forecast guide, the icon meanings, the data sources, the support links, and the release notes, while the numbered sample card, its hover tips, and every translation stay; the About cards and their styles are gone.
 - FrontEnd: Replaced the About view's own changelog renderer `js/changelog.js` and its `.changelog-*` styles with the shared release-notes component: releases collapse with the newest open, show a status chip and date, and keep the area names as badges, while links in entries now show as plain text.
 - FrontEnd: Moved the dark card tokens from the old Tailwind slate to the bright dark surfaces: cards are `#132c37`, subtle cards `#05222e`, and card and subtle borders `#294350`, in both the Dark theme and the System copy.
 - FrontEnd: Aligned the `theme-color` meta, the manifest `theme_color`, and the manifest `background_color` with the bright look: the accent fills are now `#006796`, `#b88000`, and `#db2157`, dark uses the `#132c37` top-bar surface, and the splash background is `#f4f7f9`.

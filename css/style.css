@@ -466,36 +466,14 @@ input[type="text"]:focus {
 
 /* ==========================================================================
    9. About Screen (#screen-about)
+   The screen is the shared help page (js/about-help.js). These rules style what meteo adds to it:
+   the numbered sample card of the guide, and the glyphs of the interface icons.
    ========================================================================== */
 
 .about-title {
   font-size: var(--font-size-lg);
   font-weight: 700;
   color: var(--color-primary);
-}
-
-.about-content {
-  display: flex;
-  flex-direction: column;
-  gap: 20px;
-}
-
-.about-version-card,
-.about-sources-card,
-.about-support-card,
-.about-guide-card,
-.about-icons-card {
-  background: var(--color-card-subtle);
-  border: 1px solid var(--color-card-border);
-  border-radius: var(--radius);
-  padding: 14px;
-}
-
-.about-icons-desc {
-  margin: 0 0 12px 0;
-  font-size: var(--font-size-sm);
-  color: var(--color-muted);
-  line-height: 1.5;
 }
 
 /* The sample card keeps side gutters for the numbered badges. */
@@ -550,18 +528,14 @@ input[type="text"]:focus {
   right: 0;
 }
 
-.guide-list {
-  list-style: none;
-  margin: 0;
-  padding: 0;
-  display: grid;
-  gap: 8px;
+/* The badge of an FAQ item takes its number from the attribute, so the question text stays the plain title. */
+.guide-badge[data-number]::after {
+  content: attr(data-number);
 }
 
-.guide-item {
-  display: flex;
-  align-items: flex-start;
-  gap: 10px;
+.help-page__faq-question-text .guide-badge {
+  margin-inline-end: var(--space-2);
+  vertical-align: text-bottom;
 }
 
 /* Hover explanation of a sample section, for mouse pointers. */
@@ -614,7 +588,7 @@ input[type="text"]:focus {
 }
 
 .guide-sample .is-guide-active,
-.guide-item.is-guide-active {
+.guide-faq.is-guide-active {
   border-radius: var(--radius-chip);
   background: var(--color-primary-tint);
   box-shadow: 0 0 0 3px var(--color-primary-tint);
@@ -668,231 +642,30 @@ input[type="text"]:focus {
   line-height: 1.35;
 }
 
-.guide-item .guide-badge {
-  margin-top: 1px;
-}
-
-.about-icons-list {
-  list-style: none;
-  margin: 0;
-  padding: 0;
-  display: grid;
-  grid-template-columns: 1fr;
-  gap: 10px;
-}
-
-@media (min-width: 500px) {
-  .about-icons-list {
-    grid-template-columns: repeat(2, 1fr);
-  }
-}
-
-.about-icon-item {
-  display: flex;
-  align-items: flex-start;
-  gap: 10px;
-  padding: 8px 10px;
-  background: var(--color-card);
-  border: 1px solid var(--color-card-border);
-  border-radius: var(--radius-tile);
-}
-
-.about-icon-badge {
+/* The round accent glyph in front of an interface icon question; the language button shows its text. */
+.about-glyph {
   display: inline-flex;
   align-items: center;
   justify-content: center;
-  width: 38px;
-  height: 38px;
-  min-width: 38px;
-  max-width: 38px;
-  flex: 0 0 38px;
+  width: 28px;
+  height: 28px;
+  margin-inline-end: var(--space-2);
   border-radius: var(--radius-round);
-  border: 1px solid var(--color-primary);
   background: var(--color-primary);
   color: var(--color-on-primary);
-  box-shadow: 0 2px 5px var(--color-primary-shadow);
-  margin-top: 2px;
-}
-
-.about-icon-svg {
-  display: flex;
-  align-items: center;
-  justify-content: center;
-  flex-shrink: 0;
-}
-
-.about-icon-badge svg {
-  width: 18px;
-  height: 18px;
-  min-width: 18px;
-  max-width: 18px;
-  min-height: 18px;
-  max-height: 18px;
-  flex-shrink: 0;
-}
-
-.about-icon-badge-text {
-  font-size: 0.75rem;
+  font-size: 0.6875rem;
   font-weight: 700;
-  letter-spacing: 0.5px;
+  vertical-align: middle;
 }
 
-.about-icon-info {
-  display: flex;
-  flex-direction: column;
-  gap: 2px;
-  min-width: 0;
+.about-glyph[data-glyph]::after {
+  content: attr(data-glyph);
 }
 
-.about-icon-name {
-  font-size: var(--font-size-sm);
-  font-weight: 600;
-  color: var(--color-text);
-  line-height: 1.3;
-}
-
-.about-icon-detail {
-  font-size: var(--font-size-xs);
-  color: var(--color-muted);
-  line-height: 1.35;
-  margin: 0;
-}
-
-.about-support-desc {
-  margin: 0 0 14px 0;
-  font-size: var(--font-size-sm);
-  color: var(--color-muted);
-  line-height: 1.5;
-}
-
-.about-support-actions {
-  display: flex;
-  flex-wrap: wrap;
-  justify-content: center;
-  gap: 10px;
-}
-
-.about-support-link {
-  display: inline-flex;
-  align-items: center;
-  gap: 8px;
-  padding: 8px 14px;
-  background: var(--color-card);
-  border: 1px solid var(--color-card-border);
-  border-radius: var(--radius-tile);
-  color: var(--color-primary);
-  font-weight: 600;
-  font-size: var(--font-size-sm);
-  text-decoration: none;
-  transition: all var(--duration-fast) var(--ease-standard);
-}
-
-.about-support-link:hover,
-.about-support-link:focus-visible {
-  background: var(--color-primary-tint);
-  border-color: var(--color-primary);
-  color: var(--color-primary-dark);
-  text-decoration: none;
-}
-
-.about-support-link .support-icon {
-  display: inline-flex;
-  align-items: center;
-  color: var(--color-primary);
-}
-
-.about-support-link .source-icon {
-  display: inline-flex;
-  align-items: center;
-  opacity: 0.7;
-}
-
-.about-version-header {
-  display: flex;
-  align-items: center;
-  gap: 10px;
-  margin-bottom: 14px;
-}
-
-.about-version-label {
-  font-weight: 600;
-  font-size: var(--font-size-sm);
-  color: var(--color-muted);
-}
-
-.about-version-tag {
-  display: inline-flex;
-  align-items: center;
-  background: var(--color-primary-tint);
-  color: var(--color-primary-text);
-  border: 1px solid var(--color-primary-border);
-  border-radius: var(--radius-full);
-  padding: 2px 10px;
-  font-size: var(--font-size-xs);
-  font-weight: 700;
-  letter-spacing: 0.02em;
-}
-
-.about-section-heading {
-  font-size: var(--font-size-md);
-  font-weight: 700;
-  color: var(--color-text-strong);
-  margin: 0 0 12px 0;
-}
-
-.about-changelog-body {
-  max-height: 320px;
-  overflow-y: auto;
-  background: var(--color-card);
-  border: 1px solid var(--color-card-border);
-  border-radius: var(--radius-tile);
-  padding: 14px 18px;
-  font-size: var(--font-size-sm);
-  line-height: 1.5;
-  color: var(--color-text);
-}
-
-.about-sources-list {
-  list-style: none;
-  padding: 0;
-  margin: 0 0 14px 0;
-  display: flex;
-  flex-direction: column;
-  gap: 12px;
-}
-
-.about-source-item {
-  padding-bottom: 12px;
-  border-bottom: 1px solid var(--color-border-subtle);
-}
-
-.about-source-item:last-child {
-  padding-bottom: 0;
-  border-bottom: none;
-}
-
-.about-source-link {
-  display: inline-flex;
-  align-items: center;
-  gap: 6px;
-  font-weight: 600;
-  color: var(--color-primary);
-  text-decoration: none;
-  font-size: var(--font-size-sm);
-  transition: color var(--duration-fast) var(--ease-standard);
-}
-
-.about-source-link:hover,
-.about-source-link:focus-visible {
-  color: var(--color-primary-dark);
-  text-decoration: underline;
-}
-
-.about-source-desc {
-  margin: 3px 0 0 0;
-  font-size: var(--font-size-xs);
-  color: var(--color-muted);
-  line-height: 1.4;
+/* The service icon and the external link icon sit inline with the title of a link card. */
+.help-page__link .card__title .app-icon {
+  display: inline-block;
+  vertical-align: -0.15em;
 }
 
 .about-footer {
@@ -959,19 +732,7 @@ input[type="text"]:focus {
 
 
 /* ==========================================================================
-   11. Changelog
-   ========================================================================== */
-
-.modal-desc {
-  margin: 0 0 12px;
-  font-size: var(--font-size-sm);
-  color: var(--color-muted);
-  line-height: 1.4;
-  white-space: pre-line;
-}
-
-/* ==========================================================================
-   12. Responsive Layout Enhancements (Mobile-First Breakpoints)
+   11. Responsive Layout Enhancements (Mobile-First Breakpoints)
    ========================================================================== */
 
 /* Narrow Phone Breakpoint (< 380px) */
@@ -997,11 +758,6 @@ input[type="text"]:focus {
     font-size: var(--font-size-xl);
   }
 
-  .about-version-card,
-  .about-sources-card,
-  .about-support-card,
-  .about-guide-card,
-  .about-icons-card,
   .config-section {
     padding: 20px;
   }
@@ -1017,7 +773,7 @@ input[type="text"]:focus {
 }
 
 /* ==========================================================================
-   13. Print Media Styles
+   12. Print Media Styles
    ========================================================================== */
 
 @media print {

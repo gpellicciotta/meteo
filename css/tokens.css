@@ -19,7 +19,6 @@
   --color-text-strong: #0f172a;
   --color-muted: #6b7280;
   --color-control-border: #cbd5e1;
-  --color-border-subtle: #e2e8f0;
 
   /* Tooltip & Popover Surface Tokens */
   --color-tooltip-bg: #0f172a;
@@ -36,7 +35,6 @@
   --font-size-xs: 0.75rem;
   --font-size-sm: 0.875rem;
   --font-size-base: 1rem;
-  --font-size-md: 1.125rem;
   --font-size-lg: 1.25rem;
   --font-size-xl: 1.5rem;
   --font-size-2xl: 1.75rem;
@@ -44,7 +42,6 @@
   /* Border Radius Tokens; --radius-chip (4px) comes from the bright look */
   --radius-tile: 6px;
   --radius: 10px;
-  --radius-full: 9999px;
 
   /* Shadows & Elevation */
   --shadow-md: 0 4px 12px rgba(0, 0, 0, 0.05);
@@ -53,31 +50,19 @@
 /* Accent Variant: Blue, the default when the root carries no data-accent */
 :root,
 :root[data-accent="blue"] {
-  --color-primary-dark: #004c6f;
   --color-primary-tint: #eff6ff;
-  --color-primary-border: #bae6fd;
-  --color-primary-text: #0369a1;
-  --color-primary-shadow: rgba(0, 103, 150, 0.25);
 }
 
 /* Accent Variant: Yellow */
 :root[data-accent="yellow"] {
-  --color-primary-dark: #a16207;
   --color-primary-tint: #fefce8;
-  --color-primary-border: #fde047;
-  --color-primary-text: #854d0e;
-  --color-primary-shadow: rgba(184, 128, 0, 0.28);
   --color-rain: #b88000;
   --color-rain-text: #854d0e;
 }
 
 /* Accent Variant: Red */
 :root[data-accent="red"] {
-  --color-primary-dark: #b71747;
   --color-primary-tint: #fef2f2;
-  --color-primary-border: #fca5a5;
-  --color-primary-text: #991b1b;
-  --color-primary-shadow: rgba(219, 33, 87, 0.28);
   --color-rain: #ef4444;
   --color-rain-text: #b91c1c;
 }
@@ -93,7 +78,6 @@
   --color-text-strong: #ffffff;
   --color-muted: #94a3b8;
   --color-control-border: #475569;
-  --color-border-subtle: #294350;
 
   --color-wrong: #ef4444;
 
@@ -105,31 +89,19 @@
 /* Dark Theme + Blue (default) */
 :root[data-theme="dark"][data-accent="blue"],
 :root[data-theme="dark"]:not([data-accent="yellow"]):not([data-accent="red"]) {
-  --color-primary-dark: #7bc9fc;
   --color-primary-tint: #172554;
-  --color-primary-border: #1e40af;
-  --color-primary-text: #7bc9fc;
-  --color-primary-shadow: rgba(0, 173, 246, 0.3);
 }
 
 /* Dark Theme + Yellow */
 :root[data-theme="dark"][data-accent="yellow"] {
-  --color-primary-dark: #fbbf24;
   --color-primary-tint: #451a03;
-  --color-primary-border: #78350f;
-  --color-primary-text: #fde68a;
-  --color-primary-shadow: rgba(217, 119, 6, 0.3);
   --color-rain: #fbbf24;
   --color-rain-text: #fde68a;
 }
 
 /* Dark Theme + Red */
 :root[data-theme="dark"][data-accent="red"] {
-  --color-primary-dark: #fba4af;
   --color-primary-tint: #450a0a;
-  --color-primary-border: #991b1b;
-  --color-primary-text: #fca5a5;
-  --color-primary-shadow: rgba(247, 112, 134, 0.3);
   --color-rain: #f87171;
   --color-rain-text: #fca5a5;
 }
@@ -148,7 +120,6 @@
     --color-text-strong: #ffffff;
     --color-muted: #94a3b8;
     --color-control-border: #475569;
-    --color-border-subtle: #294350;
 
     --color-wrong: #ef4444;
 
@@ -160,31 +131,19 @@
   /* System Dark + Blue (default) */
   :root:not([data-theme])[data-accent="blue"],
   :root:not([data-theme]):not([data-accent="yellow"]):not([data-accent="red"]) {
-    --color-primary-dark: #7bc9fc;
     --color-primary-tint: #172554;
-    --color-primary-border: #1e40af;
-    --color-primary-text: #7bc9fc;
-    --color-primary-shadow: rgba(0, 173, 246, 0.3);
   }
 
   /* System Dark + Yellow */
   :root:not([data-theme])[data-accent="yellow"] {
-    --color-primary-dark: #fbbf24;
     --color-primary-tint: #451a03;
-    --color-primary-border: #78350f;
-    --color-primary-text: #fde68a;
-    --color-primary-shadow: rgba(217, 119, 6, 0.3);
     --color-rain: #fbbf24;
     --color-rain-text: #fde68a;
   }
 
   /* System Dark + Red */
   :root:not([data-theme])[data-accent="red"] {
-    --color-primary-dark: #fba4af;
     --color-primary-tint: #450a0a;
-    --color-primary-border: #991b1b;
-    --color-primary-text: #fca5a5;
-    --color-primary-shadow: rgba(247, 112, 134, 0.3);
     --color-rain: #f87171;
     --color-rain-text: #fca5a5;
   }

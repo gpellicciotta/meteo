@@ -29,10 +29,10 @@ const PAGES = {
   },
   about: {
     query: "&view=about",
-    ready: "#about-changelog-body [data-release-notes-release]",
-    selectors: [".about-title", "#btn-about-back", ".about-guide-card", ".about-section-heading", ".guide-badge", ".about-icon-badge",
-      ".about-source-link", ".about-support-link", ".about-version-tag", ".about-copyright",
-      "#btn-about-back svg", ".about-icon-badge svg", ".guide-icon-svg svg", ".about-source-link svg", ".about-support-link .support-icon svg"],
+    ready: "[data-help-page-release-notes] [data-release-notes-release]",
+    selectors: [".about-title", "#btn-about-back", ".help-page__search-control", ".help-page__filters .chip", ".help-page__section", ".help-page .card__title",
+      ".guide-badge", ".about-glyph", ".help-page__faq-question", ".help-page__link", "#about-version-tag", ".about-copyright",
+      "#btn-about-back svg", ".about-glyph svg", ".help-page__link svg"],
   },
   config: {
     query: "&config=1",

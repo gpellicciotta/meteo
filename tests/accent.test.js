@@ -256,10 +256,8 @@ describe("palette", () => {
     }
   });
 
-  it.each(CASES)("%s: the app's accent text and rain colors pass on their grounds", (label) => {
+  it.each(CASES)("%s: the app's rain colors pass on their grounds", (label) => {
     const check = (fg, bg, minimum) => expect(contrast(effective(label, fg), effective(label, bg)), `${label} ${fg} on ${bg}`).toBeGreaterThanOrEqual(minimum);
-    check("--color-primary-text", "--color-primary-tint", 4.5);
-    check("--color-primary-dark", "--color-primary-tint", 4.5);
     check("--color-rain-text", "--color-bg", 4.5);
     check("--color-rain-text", "--color-card", 4.5);
     check("--color-rain", "--color-card", 3);

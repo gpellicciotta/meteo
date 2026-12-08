@@ -2,13 +2,13 @@ import { el } from "./dom.js";
 import { initTheme } from "./theme-setup.js";
 import { currentScreen, showScreen } from "./screens.js";
 import { initConfigView, openConfigView, closeConfigView, saveConfig, previewAccent, touchUnits } from "./config-view.js";
+import { mountAbout } from "./about-help.js";
 import { loadChangelog } from "./about-changelog.js";
 import { registerServiceWorker, updateOnlineStatus, syncInstallButtonState } from "./pwa.js";
 import { t } from "../vendor/design/js/i18n.js";
 import { setLang, detectLang, getLang, applyAll, SUPPORTED_LANGS } from "./language.js";
 import { renderDataIcons } from "./icons.js";
 import { initForecastView } from "./forecast-view.js";
-import { initGuide } from "./guide.js";
 import { initTooltips, refreshTooltips, setTooltipText } from "./tooltips.js";
 
 initTooltips();
@@ -130,6 +130,8 @@ document.addEventListener("languagechange", () => {
   applyAll();
   refreshTooltips();
   updateLangButton();
+  // The About help page takes its texts from the catalog, so it is built again, before its changelog loads.
+  mountAbout();
   if (currentScreen() === "about") {
     loadChangelog();
   }
@@ -143,7 +145,6 @@ setLang(detectLang())
     syncInstallButtonState();
     checkAutoStart();
     initForecastView();
-    initGuide();
   })
   .catch((err) => {
     console.error(err);

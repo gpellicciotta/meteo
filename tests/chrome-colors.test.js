@@ -74,7 +74,6 @@ describe("dark card tokens follow the bright dark surfaces", () => {
     "--color-card": primitive("slate-900"),
     "--color-card-subtle": primitive("slate-925"),
     "--color-card-border": primitive("slate-800"),
-    "--color-border-subtle": primitive("slate-800"),
   };
 
   it("takes the dark card, sunken card, and border from the bright look's dark values", () => {

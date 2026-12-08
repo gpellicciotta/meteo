@@ -42,7 +42,7 @@ try {
   check(await page.evaluate(() => localStorage.getItem("lang") === null), "the language is not stored under the shared key \"lang\"");
 
   await page.click("#btn-about");
-  await page.waitForFunction(() => document.getElementById("about-changelog-body").textContent.includes("gestart"));
+  await page.waitForFunction(() => document.querySelector("[data-help-page-release-notes]").textContent.includes("gestart"));
   check(true, "About shows the Dutch changelog in Dutch");
   await page.click("#btn-about-back");
 

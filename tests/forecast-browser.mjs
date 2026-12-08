@@ -456,7 +456,8 @@ function measureStartLayout(page) {
     // Descriptions come from aria-describedby, and the old CSS data-tooltip and title copies are gone.
     const described = await page.getByRole("button", { name: "Open settings", description: "Settings", exact: true }).count();
     const langDescribed = await page.getByRole("button", { name: "Switch language", description: "Language: [EN] → NL", exact: true }).count();
-    const leftovers = await page.evaluate(() => document.querySelectorAll("[data-tooltip], button[title]").length);
+    // The shared help page in the About view keeps the native title of its clear-search button, so it stays out.
+    const leftovers = await page.evaluate(() => [...document.querySelectorAll("[data-tooltip], button[title]")].filter((node) => !node.closest("#screen-about")).length);
     check(described === 1 && langDescribed === 1 && leftovers === 0,
       `the settings and language buttons expose their tooltip as a description, with no data-tooltip or title (${described}, ${langDescribed}, ${leftovers})`);
     check(problems.length === 0, `no console, page or network errors${problems.length ? `:\n${problems.join("\n")}` : ""}`);
@@ -944,7 +945,7 @@ function measureStartLayout(page) {
     check(await page.isHidden("#location-form"), "a start with a saved place hides the search row");
 
     await page.click("#btn-about");
-    check((await page.textContent("[data-i18n='about.icon_search_title']")) === "Search", "About lists the search icon");
+    check((await page.textContent("[aria-controls='about-faq-icon-search'] .help-page__faq-question-text")).trim() === "Search", "About lists the search icon");
     await page.click("#btn-about-back");
     check(problems.length === 0, `no search row console, page or network errors${problems.length ? `:\n${problems.join("\n")}` : ""}`);
   }
@@ -1225,6 +1226,11 @@ function measureStartLayout(page) {
       "guide scenario receives HTTP 200");
     await page.waitForSelector("#screen-about:not(.hidden)");
     const guideView = () => page.evaluate(() => {
+      // The sky item holds the icon list, which only has a size once its FAQ item is open.
+      const sky = document.querySelectorAll(".guide-faq > button")[5];
+      if (sky.getAttribute("aria-expanded") !== "true") {
+        sky.click();
+      }
       const sample = document.getElementById("guide-sample");
       const center = (node) => {
         const rect = node.getBoundingClientRect();
@@ -1241,7 +1247,7 @@ function measureStartLayout(page) {
         sample.querySelector(".guide-place"), sample.querySelector(".guide-updated"),
       ];
       const badges = [...sample.querySelectorAll(".guide-badge")];
-      const items = [...document.querySelectorAll(".guide-list > li")];
+      const items = [...document.querySelectorAll(".guide-faq")];
       return {
         hidden: sample.getAttribute("aria-hidden"),
         summary: sample.querySelector(".forecast-summary").textContent.trim(),
@@ -1267,7 +1273,7 @@ function measureStartLayout(page) {
             contained: Boolean(rect && rect.width > 0 && rect.left >= 0 && rect.right <= innerWidth),
           };
         }),
-        items: items.map((item) => [item.querySelector(".guide-item-title").textContent.trim(),
+        items: items.map((item) => [item.querySelector(".help-page__faq-question-text").textContent.trim(),
           item.querySelector(".guide-item-text").textContent.trim()]),
       };
     });
@@ -1380,7 +1386,7 @@ function measureStartLayout(page) {
     await captureViews(page, "units-imperial");
     await page.click("#btn-about");
     check((await page.textContent("#guide-summary")).includes("°F."), "the guide sample follows the chosen units");
-    const amountText = await page.textContent("[data-guide-text='about.guide_amount_desc']");
+    const amountText = await page.textContent("#about-faq-guide-amount .guide-item-text");
     check(amountText === "Rain or snow expected in that hour (in). Shown from 0.0039 in.", `the guide texts name the chosen units (${amountText})`);
     await page.click("#btn-about-back");
 
@@ -1436,7 +1442,7 @@ function measureStartLayout(page) {
       const tip = document.querySelector("#guide-sample .guide-tip");
       const sample = document.getElementById("guide-sample").getBoundingClientRect();
       const rect = tip ? tip.getBoundingClientRect() : null;
-      const items = [...document.querySelectorAll(".guide-list > li")];
+      const items = [...document.querySelectorAll(".guide-faq")];
       return {
         visible: Boolean(tip && !tip.classList.contains("hidden") && rect.width > 0),
         text: tip ? [...tip.querySelectorAll(".guide-tip-title, .guide-tip-text")].map((part) => part.textContent).join(" ") : "",
@@ -1444,7 +1450,7 @@ function measureStartLayout(page) {
         activeTemps: document.querySelectorAll("#guide-sample .forecast-temp.is-guide-active").length,
         active: document.querySelectorAll("#guide-sample .is-guide-active").length,
         activeItems: items.map((item, i) => (item.classList.contains("is-guide-active") ? i + 1 : 0)).filter(Boolean),
-        explanations: items.map((item) => [item.querySelector(".guide-item-title").textContent.trim(),
+        explanations: items.map((item) => [item.querySelector(".help-page__faq-question-text").textContent.trim(),
           item.querySelector(".guide-item-text").textContent.trim()]),
       };
     });
@@ -1462,7 +1468,7 @@ function measureStartLayout(page) {
       const [title, text] = view.explanations[i];
       check(view.visible && view.text.startsWith(`${i + 1}. ${title}`) && view.text.endsWith(text) && view.inside,
         `hovering section ${i + 1} explains ${title} in a tooltip inside the sample (${view.text.slice(0, 40)})`);
-      check(view.activeItems.join(",") === String(i + 1), `hovering section ${i + 1} highlights its list item`);
+      check(view.activeItems.join(",") === String(i + 1), `hovering section ${i + 1} highlights its FAQ item`);
       if (i === 6) {
         check(view.activeTemps === 12, `hovering a temperature highlights all twelve temperatures (${view.activeTemps})`);
         await captureViews(page, "guide-hover-temp");
@@ -1472,7 +1478,7 @@ function measureStartLayout(page) {
     check((await tipView()).text.startsWith("6. Sky"), "hovering badge 6 shows the sky explanation");
     check(await page.locator("#guide-sample .guide-tip .guide-icons svg").count() === 9, "the sky tooltip shows the nine weather icons");
     await captureViews(page, "guide-hover-sky");
-    await page.hover("#screen-about .about-section-heading");
+    await page.hover("#screen-about .help-page__toolbar");
     const left = await tipView();
     check(!left.visible && left.active === 0 && left.activeItems.length === 0, "leaving the sample hides the tooltip and highlights");
     check(problems.length === 0, `no guide hover console, page or network errors${problems.length ? `:\n${problems.join("\n")}` : ""}`);

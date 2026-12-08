@@ -65,7 +65,7 @@ describe("language module", () => {
 
   it("replaces meteo's own i18n.js with the vendored module", () => {
     expect(existsSync(join(ROOT, "js/i18n.js"))).toBe(false);
-    for (const file of ["app.js", "config-view.js", "forecast-view.js", "about-changelog.js", "guide.js", "pwa.js", "tooltips.js"]) {
+    for (const file of ["app.js", "config-view.js", "forecast-view.js", "about-changelog.js", "about-help.js", "guide.js", "pwa.js", "tooltips.js"]) {
       expect(read(`js/${file}`), file).not.toMatch(/from "\.\/i18n\.js"/);
     }
   });
