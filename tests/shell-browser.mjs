@@ -11,7 +11,11 @@ try {
   check((await page.textContent("#start-title")) === "Meteo", "start view shows the Meteo title");
   check((await page.getAttribute("html", "lang")) === "nl", "Dutch is active with ?lang=nl");
   await captureViews(page, "start");
-  for (const asset of ["manifest.webmanifest", "assets/favicon.svg", "favicon.ico", "assets/icons/icon-192.png"]) {
+  const manifest = await (await page.request.get(`${server.url}manifest.webmanifest`)).json();
+  const headIcons = await page.$$eval("link[rel~='icon'], link[rel='apple-touch-icon']", (links) => links.map((link) => link.getAttribute("href")));
+  const iconUrls = [...new Set(["manifest.webmanifest", ...headIcons, ...manifest.icons.map((icon) => icon.src)])];
+  check(iconUrls.length >= 7, `the page and manifest reference ${iconUrls.length} distinct icon files`);
+  for (const asset of iconUrls) {
     check((await page.request.get(`${server.url}${asset}`)).status() === 200, `${asset} loads with HTTP 200`);
   }
 

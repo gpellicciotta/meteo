@@ -127,6 +127,6 @@ describe("app icon and manifest", () => {
     const svg = read("assets/favicon.svg");
     expect(svg).toMatch(/^<svg\s[^>]*xmlns="http:\/\/www\.w3\.org\/2000\/svg"/);
     expect(svg).not.toMatch(/Calque_1|Illustrator|#0071B3/i);
-    expect(svg).toMatch(/<title>Meteo<\/title>/);
+    expect(svg).toMatch(/<title>meteo<\/title>/);
   });
 });

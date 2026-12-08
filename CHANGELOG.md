@@ -14,6 +14,8 @@ A summarized overview of all changes, per version of this project.
 ---
 
 ## v1.3.1-pre
+- FrontEnd: Replaced the app icon with the shared hexagon icon set from support.webapp v0.6.0: the flat blue icon for the tab, `favicon.ico`, and `assets/favicon.svg`, and the dimensional blue icon for the apple touch icon and the manifest `any` and `maskable` icons, keeping every file path and removing the redundant PNG icon link from the head.
+- Tooling: Retired `scripts/generate-pwa-icons.py`, since support.webapp renders every icon rendition, and regenerated [sw.js](sw.js) so installed clients fetch the new icons.
 - FrontEnd: Replaced `js/i18n.js` with the shared i18n module, keeping the `data-i18n` markup, both string catalogs, the `meteo_lang` stored key, and the language-change event; language detection and catalog loading moved to [js/language.js](js/language.js).
 - FrontEnd: Replaced the CSS and native title tooltips of the icon buttons with the shared tooltip, so screen readers announce the settings, install, and language tooltips as descriptions and the other buttons show their name.
 - FrontEnd: Precached the vendored Lexend font files in the service worker, so the font works offline.

@@ -13,6 +13,8 @@ Een beknopt overzicht van alle wijzigingen, per versie van dit project.
 ---
 
 ## v1.3.1-pre
+- FrontEnd: Het app-pictogram is vervangen door de gedeelde zeshoekige pictogramset uit support.webapp v0.6.0: het platte blauwe pictogram voor het tabblad, `favicon.ico` en `assets/favicon.svg`, en het dimensionale blauwe pictogram voor het apple-touch-pictogram en de manifestpictogrammen `any` en `maskable`, met behoud van alle bestandspaden en zonder de overbodige PNG-pictogramlink in de head.
+- Tooling: `scripts/generate-pwa-icons.py` is vervallen, omdat support.webapp elke pictogramvariant genereert, en [sw.js](sw.js) is opnieuw gegenereerd zodat geïnstalleerde clients de nieuwe pictogrammen ophalen.
 - FrontEnd: `js/i18n.js` is vervangen door de gedeelde i18n-module, met behoud van de `data-i18n`-markup, beide tekstcatalogi, de bewaarde sleutel `meteo_lang` en de taalwijzigingsgebeurtenis; taaldetectie en het laden van catalogi staan nu in [js/language.js](js/language.js).
 - FrontEnd: De CSS- en title-tooltips van de pictogramknoppen zijn vervangen door de gedeelde tooltip, zodat schermlezers de tooltips van instellingen, installeren en taal als beschrijving voorlezen en de andere knoppen hun naam tonen.
 - FrontEnd: De meegeleverde Lexend-lettertypebestanden staan nu in de cache van de service worker, zodat het lettertype offline werkt.

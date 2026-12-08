@@ -106,6 +106,13 @@ Regenerate the service worker after adding, removing or changing any precached f
 python scripts/devops.py sw
 ```
 
+### App Icons
+The icons are the `meteo` hexagon set of the [app icons spec](https://github.com/gpellicciotta/support.webapp/blob/main/docs/specs/app-icons.md), copied once from support.webapp `src/img/app-icons/` at tag v0.6.0, since releases leave them out.
+- `blue-flat`: [assets/favicon.svg](assets/favicon.svg) and [favicon.ico](favicon.ico).
+- `blue-dimensional`: the apple touch icon and the manifest icons in [assets/icons](assets/icons).
+
+Regenerate them in support.webapp, then copy the files again and regenerate the service worker.
+
 ## Design System
 The app uses the [support.webapp](https://github.com/gpellicciotta/support.webapp) design system with its `bright` look.
 A pinned release is vendored in [vendor/design](vendor/design); [design.json](design.json) records its version and look.
