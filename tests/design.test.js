@@ -79,10 +79,18 @@ function page() {
 }
 
 describe("vendored design system", () => {
-  it("pins support.webapp 0.1.0 with the bright look and checks the app stylesheets", () => {
-    expect(JSON.parse(read("design.json"))).toEqual({ version: "0.1.0", look: "bright", target: "vendor/design", styles: ["css"] });
-    expect(JSON.parse(read("vendor/design/manifest.json")).version).toBe("0.1.0");
+  it("pins support.webapp 0.6.0 with the bright look and checks the app stylesheets", () => {
+    expect(JSON.parse(read("design.json"))).toEqual({ version: "0.6.0", look: "bright", target: "vendor/design", styles: ["css"] });
+    expect(JSON.parse(read("vendor/design/manifest.json")).version).toBe("0.6.0");
     expect(existsSync(join(ROOT, "vendor/design/bin/check.mjs"))).toBe(true);
+  });
+
+  it("precaches the font files the stylesheets declare, so the self-hosted font works offline", () => {
+    const fonts = closure("css/style.css", imports).flatMap((file) => [...read(file).matchAll(/url\(\s*["']?([^"')]+\.woff2?)["']?\s*\)/g)]
+      .map((m) => posix.join(posix.dirname(file), m[1])));
+    expect(fonts.length).toBeGreaterThan(0);
+    expect(fonts.filter((file) => !existsSync(join(ROOT, file)))).toEqual([]);
+    expect(fonts.filter((file) => !precached().includes(file))).toEqual([]);
   });
 
   it("imports the public bright entry point before the app tokens, and no private file", () => {
@@ -176,6 +184,16 @@ describe("app stylesheets", () => {
   it("keep no copy of the offline indicator the banner replaces", () => {
     const css = ["css/style.css", "css/tokens.css"].map(read).join("\n");
     expect(css).not.toMatch(/offline-indicator|offline-icon|--color-notice-border/);
+  });
+
+  it("keep the shared focus glow on every focus rule that sets a box-shadow", () => {
+    const css = read("css/style.css").replace(/\/\*[\s\S]*?\*\//g, "");
+    const focusRules = [...css.matchAll(/([^{}]+)\{([^{}]*)\}/g)]
+      .map((m) => ({ selector: m[1].trim().replace(/\s+/g, " "), body: m[2] }))
+      .filter((rule) => /:focus(-visible)?(?![\w-])/.test(rule.selector) && !rule.selector.includes("::") && /box-shadow\s*:/.test(rule.body));
+    expect(focusRules.length).toBeGreaterThan(5);
+    expect(focusRules.filter((rule) => !/box-shadow\s*:[^;]*var\(--focus-glow\)/.test(rule.body)).map((rule) => rule.selector)).toEqual([]);
+    expect(focusRules.filter((rule) => /:hover/.test(rule.selector)).map((rule) => rule.selector)).toEqual([]);
   });
 
   it("use no private bright primitives, such as --radius-sm and --radius-md", () => {

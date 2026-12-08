@@ -32,55 +32,55 @@ Every contract token that [tokens.css](../../css/tokens.css) overrides, with the
 Tokens missing here keep the look's value, such as `--color-link-hover` for blue.
 The token test of support.webapp does not cover these overrides; the ratios below come from meteo's tests.
 
-| Case         | Token                    | meteo     | bright    | Reason                                                |
-| :----------- | :----------------------- | :-------- | :-------- | :---------------------------------------------------- |
-| Default      | `--color-bg`             | `#f5f7fa` | `#f5f7fa` | Equal to bright; meteo's own rules read it too.       |
-| Default      | `--color-text`           | `#1f2933` | `#0f172a` | Keeps meteo's text color, at 13.75 or more.           |
-| Default      | `--color-text-muted`     | `#6b7280` | `#596270` | Keeps meteo's muted text, at 4.50 or more.            |
-| Default      | `--radius-round`         | `50%`     | `50%`     | Equal to bright; meteo's own rules read it too.       |
-| Light blue   | `--color-primary`        | `#1a56db` | `#1a56db` | Equal to bright.                                      |
-| Light blue   | `--color-primary-hover`  | `#163f9e` | `#163f9e` | Equal to bright.                                      |
-| Light blue   | `--color-primary-active` | `#163f9e` | `#163f9e` | Equal to bright; meteo repeats hover when pressed.    |
-| Light blue   | `--color-on-primary`     | `#ffffff` | `#ffffff` | Equal to bright.                                      |
-| Light blue   | `--color-link`           | `#1a56db` | `#163f9e` | Keeps meteo's accent links, at 5.76 or more.          |
-| Light blue   | `--color-focus`          | `#1a56db` | `#1a56db` | Equal to bright.                                      |
-| Light yellow | `--color-primary`        | `#b88000` | `#b88000` | Equal to bright, replacing meteo's `#ca8a04`.         |
-| Light yellow | `--color-primary-hover`  | `#a16207` | `#b88000` | Keeps meteo's darker hover; bright's equals its fill. |
-| Light yellow | `--color-primary-active` | `#a16207` | `#b88000` | Repeats hover, as meteo's pressed controls do.        |
-| Light yellow | `--color-on-primary`     | `#ffffff` | `#111827` | Keeps white labels: a deliberate AA exception.        |
-| Light yellow | `--color-link`           | `#a16207` | `#163f9e` | Yellow links; meteo's `#ca8a04` fails AA.             |
-| Light yellow | `--color-link-hover`     | `#854d0e` | `#163f9e` | Darker yellow on hover, meteo's AA text color.        |
-| Light yellow | `--color-focus`          | `#b88000` | `#1a56db` | Yellow ring at bright's fill, at 3.19 or more.        |
-| Light red    | `--color-primary`        | `#dc2626` | `#dc2626` | Equal to bright.                                      |
-| Light red    | `--color-primary-hover`  | `#b91c1c` | `#b91c1c` | Equal to bright.                                      |
-| Light red    | `--color-primary-active` | `#b91c1c` | `#b91c1c` | Equal to bright.                                      |
-| Light red    | `--color-on-primary`     | `#ffffff` | `#ffffff` | Equal to bright.                                      |
-| Light red    | `--color-link`           | `#b91c1c` | `#163f9e` | Red links; meteo's `#dc2626` fails AA on `bg`.        |
-| Light red    | `--color-link-hover`     | `#991b1b` | `#163f9e` | Darker red on hover, meteo's AA text color.           |
-| Light red    | `--color-focus`          | `#dc2626` | `#1a56db` | Red ring, at 4.49 or more.                            |
-| Dark         | `--color-bg`             | `#0f172a` | `#0f172a` | Equal to bright; meteo's own rules read it too.       |
-| Dark         | `--color-text`           | `#f1f5f9` | `#f5f7fa` | Keeps meteo's text color, at 13.35 or more.           |
-| Dark         | `--color-text-muted`     | `#94a3b8` | `#94a3b8` | Equal to bright.                                      |
-| Dark blue    | `--color-primary`        | `#60a5fa` | `#60a5fa` | Equal to bright; removes the dark-blue AA exception.  |
-| Dark blue    | `--color-primary-hover`  | `#93c5fd` | `#93c5fd` | Equal to bright; removes the dark-blue AA exception.  |
-| Dark blue    | `--color-primary-active` | `#bfdbfe` | `#bfdbfe` | Equal to bright; removes the dark-blue AA exception.  |
-| Dark blue    | `--color-on-primary`     | `#0f172a` | `#0f172a` | Equal to bright; removes the dark-blue AA exception.  |
-| Dark blue    | `--color-link`           | `#93c5fd` | `#93c5fd` | Equal to bright; meteo's `#2563eb` fails AA as text.  |
-| Dark blue    | `--color-focus`          | `#60a5fa` | `#60a5fa` | Equal to bright.                                      |
-| Dark yellow  | `--color-primary`        | `#d97706` | `#d97706` | Equal to bright.                                      |
-| Dark yellow  | `--color-primary-hover`  | `#b45309` | `#d97706` | Keeps meteo's darker hover; bright's equals its fill. |
-| Dark yellow  | `--color-primary-active` | `#b45309` | `#d97706` | Repeats hover, as meteo's pressed controls do.        |
-| Dark yellow  | `--color-on-primary`     | `#ffffff` | `#111827` | Keeps white labels: a deliberate AA exception.        |
-| Dark yellow  | `--color-link`           | `#d97706` | `#93c5fd` | Yellow links, at 4.59 or more.                        |
-| Dark yellow  | `--color-link-hover`     | `#fde68a` | `#93c5fd` | Light yellow on hover; meteo's `#b45309` fails AA.    |
-| Dark yellow  | `--color-focus`          | `#d97706` | `#60a5fa` | Yellow ring, at 4.59 or more.                         |
-| Dark red     | `--color-primary`        | `#dc2626` | `#f87171` | Keeps meteo's fill; as an icon, at 3.02 or more.      |
-| Dark red     | `--color-primary-hover`  | `#b91c1c` | `#fca5a5` | Keeps meteo's hover, with white labels at 6.47.       |
-| Dark red     | `--color-primary-active` | `#b91c1c` | `#fecaca` | Repeats hover, as meteo's pressed controls do.        |
-| Dark red     | `--color-on-primary`     | `#ffffff` | `#0f172a` | Keeps white labels, at 4.83 on the fill.              |
-| Dark red     | `--color-link`           | `#fca5a5` | `#93c5fd` | Light red links; meteo's `#dc2626` fails AA as text.  |
-| Dark red     | `--color-link-hover`     | `#fca5a5` | `#93c5fd` | Equal to the link; meteo's `#b91c1c` fails AA.        |
-| Dark red     | `--color-focus`          | `#dc2626` | `#60a5fa` | Red ring, at 3.02 or more.                            |
+| Case         | Token                    | meteo     | bright    | Reason                                                        |
+| :----------- | :----------------------- | :-------- | :-------- | :------------------------------------------------------------ |
+| Default      | `--color-bg`             | `#f5f7fa` | `#f4f7f9` | Keeps meteo's background; meteo's own rules read it too.      |
+| Default      | `--color-text`           | `#1f2933` | `#011a26` | Keeps meteo's text color, at 13.74 or more.                   |
+| Default      | `--color-text-muted`     | `#6b7280` | `#53646c` | Keeps meteo's muted text, at 4.50 or more.                    |
+| Default      | `--radius-round`         | `50%`     | `50%`     | Equal to bright; meteo's own rules read it too.               |
+| Light blue   | `--color-primary`        | `#1a56db` | `#006796` | Keeps meteo's blue fill, which predates bright's cerulean.    |
+| Light blue   | `--color-primary-hover`  | `#163f9e` | `#004c6f` | Keeps meteo's darker blue hover.                              |
+| Light blue   | `--color-primary-active` | `#163f9e` | `#004c6f` | Repeats hover, as meteo's pressed controls do.                |
+| Light blue   | `--color-on-primary`     | `#ffffff` | `#ffffff` | Equal to bright.                                              |
+| Light blue   | `--color-link`           | `#1a56db` | `#004c6f` | Keeps meteo's accent links, at 5.75 or more.                  |
+| Light blue   | `--color-focus`          | `#1a56db` | `#006796` | Keeps meteo's blue ring.                                      |
+| Light yellow | `--color-primary`        | `#b88000` | `#b88000` | Equal to bright, replacing meteo's `#ca8a04`.                 |
+| Light yellow | `--color-primary-hover`  | `#a16207` | `#b88000` | Keeps meteo's darker hover; bright's equals its fill.         |
+| Light yellow | `--color-primary-active` | `#a16207` | `#b88000` | Repeats hover, as meteo's pressed controls do.                |
+| Light yellow | `--color-on-primary`     | `#ffffff` | `#111827` | Keeps white labels: a deliberate AA exception.                |
+| Light yellow | `--color-link`           | `#a16207` | `#004c6f` | Yellow links, at 4.58 or more; meteo's `#ca8a04` fails AA.    |
+| Light yellow | `--color-link-hover`     | `#854d0e` | `#004c6f` | Darker yellow on hover, meteo's AA text color.                |
+| Light yellow | `--color-focus`          | `#b88000` | `#006796` | Yellow ring in the accent fill, at 3.19 or more.              |
+| Light red    | `--color-primary`        | `#dc2626` | `#db2157` | Keeps meteo's red fill, which predates bright's raspberry.    |
+| Light red    | `--color-primary-hover`  | `#b91c1c` | `#b71747` | Keeps meteo's darker red hover.                               |
+| Light red    | `--color-primary-active` | `#b91c1c` | `#b71747` | Repeats hover, as meteo's pressed controls do.                |
+| Light red    | `--color-on-primary`     | `#ffffff` | `#ffffff` | Equal to bright.                                              |
+| Light red    | `--color-link`           | `#b91c1c` | `#004c6f` | Red links; meteo's `#dc2626` fails AA on `bg`.                |
+| Light red    | `--color-link-hover`     | `#991b1b` | `#004c6f` | Darker red on hover, meteo's AA text color.                   |
+| Light red    | `--color-focus`          | `#dc2626` | `#006796` | Red ring, at 4.49 or more.                                    |
+| Dark         | `--color-bg`             | `#0f172a` | `#011a26` | Keeps meteo's navy background; meteo's own rules read it too. |
+| Dark         | `--color-text`           | `#f1f5f9` | `#f4f7f9` | Keeps meteo's text color, at 13.28 or more.                   |
+| Dark         | `--color-text-muted`     | `#94a3b8` | `#8ba6b3` | Keeps meteo's muted text, at 5.67 or more.                    |
+| Dark blue    | `--color-primary`        | `#60a5fa` | `#00adf6` | Keeps meteo's light blue fill, which passes AA.               |
+| Dark blue    | `--color-primary-hover`  | `#93c5fd` | `#7bc9fc` | Keeps meteo's lighter blue hover.                             |
+| Dark blue    | `--color-primary-active` | `#bfdbfe` | `#b2dffd` | Keeps meteo's lightest blue for pressed shared controls.      |
+| Dark blue    | `--color-on-primary`     | `#0f172a` | `#011a26` | Keeps meteo's navy labels, which pass AA.                     |
+| Dark blue    | `--color-link`           | `#93c5fd` | `#7bc9fc` | Light blue links; meteo's `#2563eb` fails AA as text.         |
+| Dark blue    | `--color-focus`          | `#60a5fa` | `#00adf6` | Keeps meteo's blue ring.                                      |
+| Dark yellow  | `--color-primary`        | `#d97706` | `#d97706` | Equal to bright.                                              |
+| Dark yellow  | `--color-primary-hover`  | `#b45309` | `#d97706` | Keeps meteo's darker hover; bright's equals its fill.         |
+| Dark yellow  | `--color-primary-active` | `#b45309` | `#d97706` | Repeats hover, as meteo's pressed controls do.                |
+| Dark yellow  | `--color-on-primary`     | `#ffffff` | `#111827` | Keeps white labels: a deliberate AA exception.                |
+| Dark yellow  | `--color-link`           | `#d97706` | `#7bc9fc` | Yellow links, at 4.56 or more.                                |
+| Dark yellow  | `--color-link-hover`     | `#fde68a` | `#7bc9fc` | Light yellow on hover; meteo's `#b45309` fails AA.            |
+| Dark yellow  | `--color-focus`          | `#d97706` | `#00adf6` | Yellow ring, at 4.56 or more.                                 |
+| Dark red     | `--color-primary`        | `#dc2626` | `#f77086` | Keeps meteo's fill; as an icon, at 3.01 or more.              |
+| Dark red     | `--color-primary-hover`  | `#b91c1c` | `#fba4af` | Keeps meteo's hover, with white labels at 6.47.               |
+| Dark red     | `--color-primary-active` | `#b91c1c` | `#fdcace` | Repeats hover, as meteo's pressed controls do.                |
+| Dark red     | `--color-on-primary`     | `#ffffff` | `#011a26` | Keeps white labels, at 4.82 on the fill.                      |
+| Dark red     | `--color-link`           | `#fca5a5` | `#7bc9fc` | Light red links; meteo's `#dc2626` fails AA as text.          |
+| Dark red     | `--color-link-hover`     | `#fca5a5` | `#7bc9fc` | Equal to the link; meteo's `#b91c1c` fails AA.                |
+| Dark red     | `--color-focus`          | `#dc2626` | `#00adf6` | Red ring, at 3.01 or more.                                    |
 
 ## AA exceptions
 Every contrast pair in meteo's palette that misses WCAG 2.2 AA.
@@ -94,22 +94,24 @@ ADR-0002 rounds instead, giving 3.43 and 3.19 for the yellow labels.
 | Dark yellow  | `--color-on-primary` | `--color-primary` | 3.18  | 4.5     | Deliberate: white labels on yellow, as in light.                |
 | Light yellow | `--color-primary`    | `--color-bg`      | 3.19  | 4.5     | Accent headings; the component switch moves them to an AA role. |
 | Light red    | `--color-primary`    | `--color-bg`      | 4.49  | 4.5     | Accent headings; the component switch moves them to an AA role. |
-| Dark red     | `--color-primary`    | `--color-surface` | 3.02  | 4.5     | Accent headings; the component switch moves them to an AA role. |
+| Dark red     | `--color-primary`    | `--color-surface` | 3.01  | 4.5     | Accent headings; the component switch moves them to an AA role. |
 
 The yellow hover and pressed fills keep white labels at AA: 4.92 in light and 5.02 in dark.
 
 ## Component gaps
-Meteo's own controls draw their focus states until the shared components replace them.
-These ratios were measured with the WCAG 2.2 formula on 2026-11-13:
-- Inputs and selects add a 3 px glow in `--color-primary-focus`, at 1.22 to 1.51 against `surface`.
-- Close buttons add a ring in `--color-primary-border`, at 1.23 to 2.15.
-- Their `outline: none` hides the look's 2 px `--color-focus` ring.
-- Where the accent passes 3:1, the input border in `--color-primary` carries the indicator.
+Meteo's own controls draw their hover and resting looks until the shared components replace them.
+Their keyboard focus uses the shared `--focus-glow`, a 2 px `--color-focus` contour with a soft halo:
+- Inputs, selects, close buttons, and place choices set `box-shadow: var(--focus-glow)` while focused.
+- Buttons and meta items list the glow before their elevation shadow, as the shared floating button does.
+- The transparent outline stays, so forced colors still draw the ring.
+- A unit test fails when a focus rule sets a `box-shadow` without the glow.
 
 ## Decisions
 - Meteo keeps its accents and colors where they pass AA, else the look's value or meteo's AA text color.
 - White labels on yellow stay by choice, as ADR-0002 allows meteo through an app override.
-- **[Decided]** Dark blue adopts bright's `#60a5fa` fill and `#0f172a` labels after verified AA contrast.
+- **[Decided]** Dark blue keeps meteo's `#60a5fa` fill and `#0f172a` labels, which pass AA.
   Hover uses `#93c5fd`; pressed shared controls use `#bfdbfe`.
+- **[Decided]** Support.webapp v0.3.0 refreshed bright's blue, red, and slate primitives, so the bright column differs from meteo's overrides.
+  Meteo keeps the overrides for now; dropping them adopts the refreshed palette.
 - Headings keep `--color-primary` until the component switch moves them to an AA text role.
 - The `?theme-color=` parameter and the stored `themeColor` preference keep their names, so links and settings survive.

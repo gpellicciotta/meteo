@@ -46,6 +46,7 @@ JS_DIR = REPO_ROOT / "js"
 SW_PATH = REPO_ROOT / "sw.js"
 CSS_ENTRY = "css/style.css"
 CSS_IMPORT = re.compile(r"""@import\s+url\(\s*["']?([^"')]+)["']?\s*\)""")
+FONT_URL = re.compile(r"""url\(\s*["']?([^"')]+\.woff2?)["']?\s*\)""")
 VENDOR_DIR = "vendor/design"
 MODULE_IMPORT = re.compile(r"""^\s*(?:import|export)\s[^;]*?from\s+["'](\.{1,2}/[^"']+)["']""", re.MULTILINE)
 VENDORED_REFERENCE = re.compile(r"""(?:href|src)="(vendor/design/[^"#?]+)""")
@@ -64,6 +65,17 @@ def stylesheet_assets(entry: str = CSS_ENTRY) -> list[str]:
 
     visit(entry)
     return assets
+
+
+def stylesheet_font_assets(entry: str = CSS_ENTRY) -> list[str]:
+    """Lists the font files the stylesheets reach, such as the look's self-hosted Lexend, so they work offline."""
+    fonts: list[str] = []
+    for rel in stylesheet_assets(entry):
+        for target in FONT_URL.findall((REPO_ROOT / rel).read_text(encoding="utf-8")):
+            path = posixpath.normpath(posixpath.join(posixpath.dirname(rel), target))
+            if path not in fonts:
+                fonts.append(path)
+    return fonts
 
 
 def vendored_module_assets(modules: list[str]) -> list[str]:
@@ -102,6 +114,7 @@ def build_sw_content(version: str) -> tuple[str, int]:
         "index.html",
         "manifest.webmanifest",
         *stylesheet_assets(),
+        *stylesheet_font_assets(),
         *vendored_page_assets(),
         *js_modules,
         "assets/icons.svg",

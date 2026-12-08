@@ -91,7 +91,7 @@ input[type="text"] {
 
 input[type="text"]:focus {
   border-color: var(--color-primary);
-  box-shadow: 0 0 0 3px var(--color-primary-focus);
+  box-shadow: var(--focus-glow);
 }
 
 /* ==========================================================================
@@ -147,7 +147,15 @@ input[type="text"]:focus {
 .btn-primary:hover,
 .btn-primary:focus-visible {
   background: var(--color-primary-dark);
+}
+
+.btn-primary:hover {
   box-shadow: 0 3px 8px var(--color-primary-shadow-hover);
+}
+
+/* Keyboard focus keeps the shared glow, over the elevation. */
+.btn-primary:focus-visible {
+  box-shadow: var(--focus-glow), 0 3px 8px var(--color-primary-shadow-hover);
 }
 
 /* Accessible Tooltips via CSS pseudo-elements */
@@ -337,7 +345,7 @@ body.suppress-tooltips [data-tooltip]::before {
 .modal-close:focus-visible {
   color: var(--color-primary);
   background-color: var(--color-btn-tint-hover);
-  box-shadow: 0 0 0 3px var(--color-primary-border);
+  box-shadow: var(--focus-glow);
 }
 
 /* ==========================================================================
@@ -400,7 +408,7 @@ body.suppress-tooltips [data-tooltip]::before {
 
 .location-input:focus {
   border-color: var(--color-primary);
-  box-shadow: 0 0 0 3px var(--color-primary-focus);
+  box-shadow: var(--focus-glow);
 }
 
 .btn-start-arrow {
@@ -427,7 +435,14 @@ body.suppress-tooltips [data-tooltip]::before {
 .btn-start-arrow:focus-visible {
   background: var(--color-primary-dark);
   transform: translateY(-1px);
+}
+
+.btn-start-arrow:hover {
   box-shadow: 0 3px 8px var(--color-primary-shadow-hover);
+}
+
+.btn-start-arrow:focus-visible {
+  box-shadow: var(--focus-glow), 0 3px 8px var(--color-primary-shadow-hover);
 }
 
 .start-bottom-meta {
@@ -488,7 +503,14 @@ body.suppress-tooltips [data-tooltip]::before {
   color: var(--color-primary);
   background: var(--color-primary-tint);
   transform: translateY(-1px);
+}
+
+.start-meta-item:hover {
   box-shadow: 0 3px 8px var(--color-primary-shadow);
+}
+
+.start-meta-item:focus-visible {
+  box-shadow: var(--focus-glow), 0 3px 8px var(--color-primary-shadow);
 }
 
 .start-meta-btn-action:hover,
@@ -497,7 +519,14 @@ body.suppress-tooltips [data-tooltip]::before {
   border-color: var(--color-primary-dark);
   color: var(--color-on-primary);
   transform: translateY(-1px);
+}
+
+.start-meta-btn-action:hover {
   box-shadow: 0 4px 10px var(--color-primary-shadow-hover);
+}
+
+.start-meta-btn-action:focus-visible {
+  box-shadow: var(--focus-glow), 0 4px 10px var(--color-primary-shadow-hover);
 }
 
 /* The app's own icons, sized by their SVG attributes; the vendored icon class sizes sprite icons only. */
@@ -621,7 +650,14 @@ body.suppress-tooltips [data-tooltip]::before {
 .place-choice:hover,
 .place-choice:focus-visible {
   border-color: var(--color-primary);
+}
+
+.place-choice:hover {
   box-shadow: 0 0 0 3px var(--color-primary-focus);
+}
+
+.place-choice:focus-visible {
+  box-shadow: var(--focus-glow);
 }
 
 /* The place and update time sit below the card, where scrolling them off matters least. */
@@ -1320,7 +1356,7 @@ body.suppress-tooltips [data-tooltip]::before {
 
 .config-select:focus {
   border-color: var(--color-primary);
-  box-shadow: 0 0 0 3px var(--color-primary-focus);
+  box-shadow: var(--focus-glow);
 }
 
 .config-check {

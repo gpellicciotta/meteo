@@ -14,6 +14,7 @@ A summarized overview of all changes, per version of this project.
 ---
 
 ## v1.3.1-pre
+- FrontEnd: Moved the vendored design system to v0.6.0, adding the Lexend font, the focus glow, and refreshed component and banner spacing.
 
 ## v1.3.0 [released: 2026-11-15]
 - FrontEnd: Adopted accessible light-blue fills and dark labels for dark blue, removing its contrast exceptions.

@@ -1004,8 +1004,10 @@ function measureStartLayout(page) {
         buttonText: ["btn-search", "btn-config"].map((id) => getComputedStyle(document.getElementById(id)).color),
         buttonFill: getComputedStyle(document.getElementById("btn-config")).backgroundColor,
       }), column);
-      check(colors.buttonText.every((color) => color === rgb("#ffffff")),
-        `${theme} ${accent} buttons use white text (${colors.buttonText.join(", ")})`);
+      // Dark blue takes dark labels on its light fill, as the style guide's palette table lists.
+      const label = theme === "dark" && accent === "blue" ? "#0f172a" : "#ffffff";
+      check(colors.buttonText.every((color) => color === rgb(label)),
+        `${theme} ${accent} buttons use ${label} text (${colors.buttonText.join(", ")})`);
       if (accent === "yellow") {
         // Light yellow takes the bright look's AA-adjusted fill (support.webapp ADR-0002), kept by the T0031 overrides.
         const fill = theme === "light" ? "#b88000" : "#d97706";

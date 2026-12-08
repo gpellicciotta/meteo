@@ -200,11 +200,29 @@ for (const width of [390, 1440]) {
       await sizedPage.keyboard.press("Tab");
       const ring = await sizedPage.evaluate(() => {
         const style = getComputedStyle(document.activeElement);
-        return { id: document.activeElement.id, style: style.outlineStyle, width: style.outlineWidth, color: style.outlineColor };
+        return { id: document.activeElement.id, style: style.outlineStyle, width: style.outlineWidth, shadow: style.boxShadow };
       });
+      // The shared focus glow: a solid 2px contour in --color-focus drawn as a shadow, over a transparent outline kept for forced colors.
       const focusColor = await resolveColor(sizedPage, "var(--color-focus)");
-      check(ring.id === "btn-current-location" && ring.style === "solid" && ring.width === "2px" && ring.color === focusColor,
-        `keyboard focus shows the shared 2px focus ring at ${size} (${ring.style} ${ring.width} ${ring.color})`);
+      check(ring.id === "btn-current-location" && ring.style === "solid" && ring.width === "2px" && ring.shadow.startsWith(`${focusColor} 0px 0px 0px 2px`),
+        `keyboard focus shows the shared 2px focus glow at ${size} (${ring.style} ${ring.width} ${ring.shadow})`);
+
+      // Controls that set their own box-shadow must keep the glow too; script focus after a key press matches :focus-visible.
+      const glowOf = async (selector) => sizedPage.evaluate((target) => {
+        document.querySelector(target).focus();
+        return getComputedStyle(document.querySelector(target)).boxShadow;
+      }, selector);
+      for (const selector of ["#btn-search", "#btn-config", "#btn-about", "#btn-lang", "#location-input"]) {
+        const shadow = await glowOf(selector);
+        check(shadow.startsWith(`${focusColor} 0px 0px 0px 2px`), `keyboard focus keeps the focus glow on ${selector} at ${size} (${shadow})`);
+      }
+      await sizedPage.focus("#btn-config");
+      await sizedPage.keyboard.press("Enter");
+      for (const selector of ["#config-language", "#btn-config-save", "#btn-config-close"]) {
+        const shadow = await glowOf(selector);
+        check(shadow.startsWith(`${focusColor} 0px 0px 0px 2px`), `keyboard focus keeps the focus glow on ${selector} at ${size} (${shadow})`);
+      }
+      await sizedPage.keyboard.press("Escape");
 
       const durations = await sizedPage.$$eval(".btn-start-arrow, .start-meta-item, .location-input, .config-select",
         (nodes) => nodes.map((node) => getComputedStyle(node).transitionDuration));
@@ -225,7 +243,7 @@ for (const width of [390, 1440]) {
 // The palette overrides of T0031 on the shared contract tokens; docs/specs/visual-style-guide.md lists them.
 const PALETTE = {
   "light blue": { primary: "#1a56db", "primary-hover": "#163f9e", "primary-active": "#163f9e", "on-primary": "#ffffff", link: "#1a56db", "link-hover": "#1a56db", focus: "#1a56db" },
-  "dark blue": { primary: "#2563eb", "primary-hover": "#1d4ed8", "primary-active": "#1d4ed8", "on-primary": "#ffffff", link: "#93c5fd", "link-hover": "#93c5fd", focus: "#60a5fa" },
+  "dark blue": { primary: "#60a5fa", "primary-hover": "#93c5fd", "primary-active": "#bfdbfe", "on-primary": "#0f172a", link: "#93c5fd", "link-hover": "#93c5fd", focus: "#60a5fa" },
   "light yellow": { primary: "#b88000", "primary-hover": "#a16207", "primary-active": "#a16207", "on-primary": "#ffffff", link: "#a16207", "link-hover": "#854d0e", focus: "#b88000" },
   "dark yellow": { primary: "#d97706", "primary-hover": "#b45309", "primary-active": "#b45309", "on-primary": "#ffffff", link: "#d97706", "link-hover": "#fde68a", focus: "#d97706" },
   "light red": { primary: "#dc2626", "primary-hover": "#b91c1c", "primary-active": "#b91c1c", "on-primary": "#ffffff", link: "#b91c1c", "link-hover": "#991b1b", focus: "#dc2626" },

@@ -1,5 +1,5 @@
 // Service Worker for the Meteo PWA
-const CACHE_NAME = "meteo-v1.3.0-6f64d4b02f9c3c16";
+const CACHE_NAME = "meteo-v1.3.1-pre-e6cc0f45e07c7957";
 
 const PRECACHE_ASSETS = [
   "./",
@@ -10,6 +10,7 @@ const PRECACHE_ASSETS = [
   "vendor/design/css/style.css",
   "vendor/design/css/base.css",
   "vendor/design/css/reset.css",
+  "vendor/design/css/page.css",
   "vendor/design/css/deprecated.css",
   "vendor/design/css/components/icon.css",
   "vendor/design/css/components/button.css",
@@ -34,10 +35,18 @@ const PRECACHE_ASSETS = [
   "vendor/design/css/components/row.css",
   "vendor/design/css/components/list.css",
   "vendor/design/css/components/selection.css",
+  "vendor/design/css/components/inbox.css",
+  "vendor/design/css/components/view-header.css",
+  "vendor/design/css/components/toolbar.css",
   "vendor/design/css/components/table.css",
+  "vendor/design/css/components/pager.css",
+  "vendor/design/css/components/entry-list.css",
+  "vendor/design/css/components/detail-panel.css",
   "vendor/design/css/components/card.css",
   "vendor/design/css/components/icon-tile.css",
   "vendor/design/css/components/collapsible.css",
+  "vendor/design/css/components/release-notes.css",
+  "vendor/design/css/components/help-page.css",
   "vendor/design/css/components/tabs.css",
   "vendor/design/css/components/avatar.css",
   "vendor/design/css/components/dialog.css",
@@ -49,8 +58,11 @@ const PRECACHE_ASSETS = [
   "vendor/design/css/components/toast.css",
   "vendor/design/css/shell.css",
   "vendor/design/looks/bright/primitives.css",
+  "vendor/design/looks/bright/fonts.css",
   "vendor/design/looks/bright/look.css",
   "css/tokens.css",
+  "vendor/design/looks/bright/fonts/lexend/lexend-latin-ext-wght-normal.woff2",
+  "vendor/design/looks/bright/fonts/lexend/lexend-latin-wght-normal.woff2",
   "vendor/design/looks/bright/icons.svg",
   "js/app.js",
   "js/changelog.js",
@@ -72,6 +84,7 @@ const PRECACHE_ASSETS = [
   "js/weather-api.js",
   "assets/icons.svg",
   "vendor/design/js/toast.js",
+  "vendor/design/js/file-download.js",
   "vendor/design/js/live-region.js",
   "vendor/design/js/sw-update.js",
   "data/strings.en.json",

@@ -13,6 +13,7 @@ Een beknopt overzicht van alle wijzigingen, per versie van dit project.
 ---
 
 ## v1.3.1-pre
+- FrontEnd: Het meegeleverde ontwerpsysteem staat nu op v0.6.0, met het lettertype Lexend, de focusgloed en vernieuwde componenten- en bannerafstanden.
 
 ## v1.3.0 [released: 2026-11-15]
 - FrontEnd: Donkerblauw gebruikt nu toegankelijke lichtblauwe vlakken met donkere labels, zonder contrastuitzonderingen.

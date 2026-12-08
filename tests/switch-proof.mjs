@@ -18,7 +18,7 @@ const PROPERTIES = [
 const PAGES = {
   start: {
     query: "",
-    selectors: ["body", "#start-title", "#start-desc", "#location-input", "#btn-search", "#btn-current-location", "#btn-config", ".start-copyright",
+    selectors: ["body", ".app__top-bar", ".app__action-bar", "#start-title", "#start-desc", "#location-input", "#btn-search", "#btn-current-location", "#btn-config", ".start-copyright",
       "#btn-current-location svg", "#btn-config svg", "#btn-about svg"],
   },
   forecast: {
