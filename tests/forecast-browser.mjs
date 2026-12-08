@@ -160,6 +160,33 @@ async function resizeViewport(page, width, height) {
   await page.evaluate(() => window.resizedTo);
 }
 
+/**
+ * Wait until the page has laid out at the given viewport size and rendered the frame that followed.
+ *
+ * ResizeObserver callbacks, such as the placement of the guide badges, run in the rendering step of the frame
+ * after a layout change. A fixed pause can end before that frame under load, so the badges still show the old layout.
+ *
+ * @param {object} page - Playwright page.
+ * @param {number} width - Viewport width in CSS pixels that the page must have reached.
+ * @param {number} height - Viewport height in CSS pixels that the page must have reached.
+ * @returns {Promise<void>} Resolves once two frames rendered at that size.
+ */
+function settleLayout(page, width, height) {
+  return page.evaluate(([w, h]) => new Promise((resolve) => {
+    let frames = 0;
+    const tick = () => {
+      frames = innerWidth === w && innerHeight === h ? frames + 1 : 0;
+      if (frames === 2) {
+        resolve();
+      }
+      else {
+        requestAnimationFrame(tick);
+      }
+    };
+    requestAnimationFrame(tick);
+  }), [width, height]);
+}
+
 const server = await startStaticServer();
 let failed = false;
 
@@ -1308,7 +1335,7 @@ function measureStartLayout(page) {
 
     for (const [width, height] of [[390, 844], [320, 568], [1280, 800], [390, 600]]) {
       await page.setViewportSize({ width, height });
-      await page.waitForTimeout(100);
+      await settleLayout(page, width, height);
       const view = await guideView();
       const size = `${width}x${height}`;
       check(view.hidden === "true" && view.summaryIcons === 1 && view.summary.split("\n").length === 3
@@ -1328,6 +1355,27 @@ function measureStartLayout(page) {
         await captureViews(page, "guide");
       }
     }
+
+    // The badges move in the rendering step after a layout change, never in the same task, so a reader must wait a frame.
+    const narrowed = await page.evaluate(() => new Promise((resolve) => {
+      const sample = document.getElementById("guide-sample");
+      const offset = () => {
+        const center = (node) => {
+          const rect = node.getBoundingClientRect();
+          return (rect.top + rect.bottom) / 2;
+        };
+        return Math.abs(center(sample.querySelector(".guide-badge")) - center(sample.querySelector(".forecast-summary")));
+      };
+      sample.style.width = "230px";
+      const sync = offset();
+      requestAnimationFrame(() => requestAnimationFrame(() => {
+        const settled = offset();
+        sample.style.width = "";
+        resolve({ sync, settled });
+      }));
+    }));
+    check(narrowed.sync > 2 && narrowed.settled <= 2,
+      `the guide badges follow a layout change after the next frame (${narrowed.sync.toFixed(1)}px at once, ${narrowed.settled.toFixed(1)}px after)`);
 
     await page.click("#btn-about-back");
     await page.click("#btn-lang");
