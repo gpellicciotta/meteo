@@ -200,7 +200,7 @@ function showPlaceChoices(matches, query = "") {
     button.addEventListener("click", () => {
       showPlaceChoices([]);
       el.locationInput.value = match.name;
-      loadForecast(placeFromMatch(match));
+      loadForecast(placeFromMatch(match), { focus: true });
     });
     item.append(button);
     el.placeList.append(item);
@@ -472,6 +472,17 @@ function renderForecast(event = "rendered") {
 }
 
 /**
+ * Move focus to the forecast region, so a screen reader announces the new prediction at once.
+ *
+ * Asks for the focus ring explicitly, because a script focus after a pointer click would otherwise hide it.
+ *
+ * @returns {void}
+ */
+function focusForecast() {
+  el.forecast.focus({ focusVisible: true });
+}
+
+/**
  * Fetch and show the forecast for a place, remembering it for the next visit.
  *
  * A quiet load refreshes the shown place in the background and shows no status line.
@@ -479,10 +490,11 @@ function renderForecast(event = "rendered") {
  * 6 hours of it lie ahead; otherwise the chart is hidden and the error shown.
  *
  * @param {object} place - Place to show, as built by placeFromMatch() or a coordinates place.
- * @param {{quiet?: boolean}} [options] - Set quiet for a background refresh.
+ * @param {{quiet?: boolean, focus?: boolean}} [options] - Set quiet for a background refresh, and focus
+ *        for a place the user picked, so the forecast region takes focus once its forecast renders.
  * @returns {Promise<void>} Resolves once the forecast or an error is shown.
  */
-async function loadForecast(place, { quiet = false } = {}) {
+async function loadForecast(place, { quiet = false, focus = false } = {}) {
   const requestId = ++view.requestId;
   if (!quiet) {
     setError(null);
@@ -500,6 +512,9 @@ async function loadForecast(place, { quiet = false } = {}) {
       lastForecast: { placeKey: placeKey(view.place), fetchedAt: view.updatedAt.toISOString(), forecast },
     });
     renderForecast(quiet ? "rendered" : "chosen");
+    if (focus) {
+      focusForecast();
+    }
   }
   catch (err) {
     if (requestId !== view.requestId) {
@@ -573,9 +588,11 @@ async function refreshIfStale() {
  * Search the typed place and show its forecast, or the matches to choose from.
  *
  * @param {string} query - Place name or postal code.
+ * @param {{focus?: boolean}} [options] - Set focus for a search the user submitted, so a single match
+ *        moves focus to the forecast region.
  * @returns {Promise<void>} Resolves once the result is shown.
  */
-async function searchAndShow(query) {
+async function searchAndShow(query, { focus = false } = {}) {
   const trimmed = query.trim();
   const requestId = ++view.requestId;
   showPlaceChoices([]);
@@ -596,7 +613,7 @@ async function searchAndShow(query) {
       setError("forecast.error_not_found", { query: trimmed });
     }
     else if (matches.length === 1) {
-      await loadForecast(placeFromMatch(matches[0]));
+      await loadForecast(placeFromMatch(matches[0]), { focus });
     }
     else {
       showPlaceChoices(matches, trimmed);
@@ -624,7 +641,7 @@ async function showCurrentLocation() {
     const { latitude, longitude } = await getCurrentCoordinates();
     if (requestId === view.requestId) {
       const place = { kind: "coords", latitude, longitude };
-      const loading = loadForecast(place);
+      const loading = loadForecast(place, { focus: true });
       // The forecast never waits for the name.
       nameCurrentLocation(place);
       await loading;
@@ -743,7 +760,7 @@ function showSavedForecast(place) {
 export function initForecastView() {
   el.locationForm.addEventListener("submit", (e) => {
     e.preventDefault();
-    searchAndShow(el.locationInput.value);
+    searchAndShow(el.locationInput.value, { focus: true });
   });
   el.btnCurrentLocation.addEventListener("click", showCurrentLocation);
   el.btnChangePlace.addEventListener("click", () => {

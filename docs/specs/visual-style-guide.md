@@ -61,6 +61,7 @@ Keyboard focus uses the shared `--focus-glow`, a 2 px `--color-focus` contour wi
 - The buttons use the shared components, which draw their own focus glow.
 - The search input, the settings selects, the settings checkboxes, and the theme switch use the shared `field`, `checkbox`, and `segmented` components, which draw their own focus glow.
 - The forecast region is focusable with Tab and draws the same glow, rounded to the card radius through `.forecast`.
+- The forecast region also takes focus, with the ring shown, once the forecast of a place the user picked renders; start-up, refreshes, and language or settings changes never move focus.
 - The transparent outline stays, so forced colors still draw the ring.
 - A unit test fails when a focus rule sets a `box-shadow` without the glow.
 

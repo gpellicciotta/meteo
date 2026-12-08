@@ -245,6 +245,10 @@ let failed = false;
     check(choices.length === 2 && choices[0] === "Gent, Flanders, Belgium", "two matches are offered to pick from");
     await page.click("#place-choices li:first-child button");
     await page.waitForSelector("#forecast:not(.hidden)");
+    check(await page.evaluate(() => document.activeElement?.id) === "forecast", "picking a place from the list focuses the forecast region");
+    check(await page.$eval("#forecast", (node) => node.matches(":focus-visible") && getComputedStyle(node).boxShadow !== "none"),
+      "the focused forecast region shows its focus ring after a pointer pick");
+    await page.focus("#btn-lang");
     check((await page.$$("#forecast-chart > li")).length === 12, "the chart shows 12 hourly bars");
     check((await page.textContent("#forecast-place")).includes("Gent, Flanders, Belgium"), "the chosen place is the heading");
     check((await page.textContent("#forecast-summary")).includes("13:00"), "the summary names the first rainy hour");
@@ -358,6 +362,7 @@ let failed = false;
     await page.goto(`${server.url}?lang=en`, { waitUntil: "networkidle" });
     await page.click("#btn-current-location");
     await page.waitForSelector("#forecast:not(.hidden)");
+    check(await page.evaluate(() => document.activeElement?.id) === "forecast", "the current location button focuses the forecast region");
     check(urls.some((u) => u.includes("latitude=50.85") && u.includes("longitude=4.35")), "the forecast uses the device position");
     check(await page.isHidden("#location-form"), "the current location forecast hides the search row");
     await page.waitForFunction(() => document.getElementById("forecast-place").textContent.includes("Sint-Niklaas"));

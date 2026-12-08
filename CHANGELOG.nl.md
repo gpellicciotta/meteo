@@ -13,6 +13,7 @@ Een beknopt overzicht van alle wijzigingen, per versie van dit project.
 ---
 
 ## v1.3.1-pre
+- FrontEnd: De focus gaat naar de voorspellingsregio zodra de voorspelling van een door de gebruiker gekozen plaats getoond wordt, via de lijst, een enkel zoekresultaat of de knop voor de huidige locatie, zodat een schermlezer de nieuwe voorspelling meteen voorleest; bij het opstarten, achtergrondverversing, taal- of eenheidswissel en een offline getoonde opgeslagen voorspelling blijft de focus staan.
 - FrontEnd: De voorspelling is nu een regio die met Tab focus krijgt, zodat een schermlezer de naam voorleest, met plaats, temperatuur en weertype als dat getoond wordt, en de beschrijving, de samenvatting van de voorspelling; beide volgen taal, eenheden en instellingen.
 - FrontEnd: Het Over-scherm is herbouwd op de gedeelde helppagina: zoeken, onderwerpchips en FAQ-items bevatten nu de voorspellingsgids, de iconen, de gegevensbronnen, de steunlinks en de release notes, terwijl het genummerde voorbeeld, de hovertips en alle vertalingen blijven; de Over-kaarten en hun stijlen zijn verdwenen.
 - FrontEnd: De eigen changelog-weergave `js/changelog.js` en de `.changelog-*`-stijlen van het Over-scherm zijn vervangen door het gedeelde release-notes-onderdeel: versies klappen in met de nieuwste open, tonen een statuslabel en datum en houden de gebiedsnamen als badge, terwijl links in items nu als gewone tekst verschijnen.
