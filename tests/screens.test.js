@@ -7,7 +7,7 @@ import { fileURLToPath } from "node:url";
 const ROOT = resolve(dirname(fileURLToPath(import.meta.url)), "..");
 const SCREENS = ["start", "about", "config"];
 
-vi.mock("../js/changelog.js", () => ({ loadChangelog: vi.fn() }));
+vi.mock("../js/about-changelog.js", () => ({ loadChangelog: vi.fn() }));
 
 let screens;
 let changelog;
@@ -27,7 +27,7 @@ beforeAll(async () => {
   const html = readFileSync(join(ROOT, "index.html"), "utf-8").replace(/<link[^>]*>|<script[\s\S]*?<\/script>/g, "");
   document.documentElement.innerHTML = html.replace(/^[\s\S]*?<html[^>]*>/, "").replace(/<\/html>[\s\S]*$/, "");
   screens = await import("../js/screens.js");
-  changelog = await import("../js/changelog.js");
+  changelog = await import("../js/about-changelog.js");
 });
 
 beforeEach(() => {

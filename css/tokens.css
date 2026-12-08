@@ -7,10 +7,6 @@
 :root {
   /* Semantic Feedback & State Colors */
   --color-wrong: #c81e1e;
-  --color-wrong-bg: #fef2f2;
-  --color-wrong-text: #b91c1c;
-  --color-notice-bg: #fef3c7;
-  --color-notice-text: #92400e;
 
   /* Rain Chart Colors, following the accent color */
   --color-rain: #3b82f6;
@@ -31,14 +27,6 @@
   --color-tooltip-border: transparent;
 
   /* Categorical / Changelog Badge Tokens */
-  --color-badge-purple-bg: #f3e8ff;
-  --color-badge-purple-text: #6b21a8;
-  --color-badge-green-bg: #dcfce7;
-  --color-badge-green-text: #166534;
-  --color-badge-indigo-bg: #e0e7ff;
-  --color-badge-indigo-text: #3730a3;
-  --color-badge-teal-bg: #ccfbf1;
-  --color-badge-teal-text: #115e59;
 
   /* Print Colors */
   --color-print-bg: #ffffff;
@@ -108,23 +96,10 @@
   --color-border-subtle: #294350;
 
   --color-wrong: #ef4444;
-  --color-wrong-bg: rgba(153, 27, 27, 0.28);
-  --color-wrong-text: #f87171;
-  --color-notice-bg: #451a03;
-  --color-notice-text: #fde68a;
 
   --color-tooltip-bg: #0f172a;
   --color-tooltip-text: #f1f5f9;
   --color-tooltip-border: #334155;
-
-  --color-badge-purple-bg: #3b0764;
-  --color-badge-purple-text: #d8b4fe;
-  --color-badge-green-bg: #052e16;
-  --color-badge-green-text: #86efac;
-  --color-badge-indigo-bg: #1e1b4b;
-  --color-badge-indigo-text: #a5b4fc;
-  --color-badge-teal-bg: #042f2e;
-  --color-badge-teal-text: #5eead4;
 }
 
 /* Dark Theme + Blue (default) */
@@ -176,23 +151,10 @@
     --color-border-subtle: #294350;
 
     --color-wrong: #ef4444;
-    --color-wrong-bg: rgba(153, 27, 27, 0.28);
-    --color-wrong-text: #f87171;
-    --color-notice-bg: #451a03;
-    --color-notice-text: #fde68a;
 
     --color-tooltip-bg: #0f172a;
     --color-tooltip-text: #f1f5f9;
     --color-tooltip-border: #334155;
-
-    --color-badge-purple-bg: #3b0764;
-    --color-badge-purple-text: #d8b4fe;
-    --color-badge-green-bg: #052e16;
-    --color-badge-green-text: #86efac;
-    --color-badge-indigo-bg: #1e1b4b;
-    --color-badge-indigo-text: #a5b4fc;
-    --color-badge-teal-bg: #042f2e;
-    --color-badge-teal-text: #5eead4;
   }
 
   /* System Dark + Blue (default) */

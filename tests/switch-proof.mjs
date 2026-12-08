@@ -29,7 +29,7 @@ const PAGES = {
   },
   about: {
     query: "&view=about",
-    ready: "#about-changelog-body .changelog-version-title",
+    ready: "#about-changelog-body [data-release-notes-release]",
     selectors: [".about-title", "#btn-about-back", ".about-guide-card", ".about-section-heading", ".guide-badge", ".about-icon-badge",
       ".about-source-link", ".about-support-link", ".about-version-tag", ".about-copyright",
       "#btn-about-back svg", ".about-icon-badge svg", ".guide-icon-svg svg", ".about-source-link svg", ".about-support-link .support-icon svg"],

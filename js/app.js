@@ -2,7 +2,7 @@ import { el } from "./dom.js";
 import { initTheme } from "./theme-setup.js";
 import { currentScreen, showScreen } from "./screens.js";
 import { initConfigView, openConfigView, closeConfigView, saveConfig, previewAccent, touchUnits } from "./config-view.js";
-import { loadChangelog } from "./changelog.js";
+import { loadChangelog } from "./about-changelog.js";
 import { registerServiceWorker, updateOnlineStatus, syncInstallButtonState } from "./pwa.js";
 import { t } from "../vendor/design/js/i18n.js";
 import { setLang, detectLang, getLang, applyAll, SUPPORTED_LANGS } from "./language.js";

@@ -38,7 +38,7 @@ Meteo reuses a shared design system and keeps only a few local app colors.
 
 ## Palette overrides
 None. Meteo overrides no contract token, so the bright look alone sets the palette in both themes and every accent.
-[tokens.css](../../css/tokens.css) holds only app tokens the contract lacks: feedback and rain colors, the changelog badges, and each accent's tint, border, text, dark, and shadow companions.
+[tokens.css](../../css/tokens.css) holds only app tokens the contract lacks: feedback and rain colors and each accent's tint, border, text, dark, and shadow companions.
 A test fails when a contract token appears in it, also in the System copy.
 
 ## AA exceptions

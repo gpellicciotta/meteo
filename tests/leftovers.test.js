@@ -28,8 +28,6 @@ const REMOVED_TOKENS = [
   "--color-correct", "--color-correct-bg", "--color-correct-border", "--color-correct-text",
   "--color-wrong-border", "--color-warning", "--color-overlay", "--radius-lg", "--shadow-modal",
 ];
-// Built from the changelog area names at run time, so no markup or script names them.
-const DYNAMIC_CLASS = /^changelog-badge-/;
 
 /**
  * Build a pattern matching a name that is not part of a longer identifier.
@@ -83,7 +81,7 @@ describe("quiz leftovers", () => {
   });
 
   it("every stylesheet class is used by the markup or the scripts", () => {
-    const unused = cssClasses.filter((c) => !DYNAMIC_CLASS.test(c) && !markupClasses.has(c) && !whole(c).test(classScripts));
+    const unused = cssClasses.filter((c) => !markupClasses.has(c) && !whole(c).test(classScripts));
     expect(unused).toEqual([]);
   });
 

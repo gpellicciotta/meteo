@@ -1,4 +1,4 @@
-import { loadChangelog } from "./changelog.js";
+import { loadChangelog } from "./about-changelog.js";
 
 /**
  * Show one top-level screen and hide all the others.
