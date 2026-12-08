@@ -60,6 +60,7 @@ The search and Save buttons, the close and meta icon buttons, and the place choi
 Keyboard focus uses the shared `--focus-glow`, a 2 px `--color-focus` contour with a soft halo:
 - The buttons use the shared components, which draw their own focus glow.
 - The search input, the settings selects, the settings checkboxes, and the theme switch use the shared `field`, `checkbox`, and `segmented` components, which draw their own focus glow.
+- The forecast region is focusable with Tab and draws the same glow, rounded to the card radius through `.forecast`.
 - The transparent outline stays, so forced colors still draw the ring.
 - A unit test fails when a focus rule sets a `box-shadow` without the glow.
 

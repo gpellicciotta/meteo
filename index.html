@@ -75,7 +75,8 @@
         <ul id="place-list" class="place-list"></ul>
       </div>
 
-      <section id="forecast" class="forecast hidden" aria-labelledby="forecast-place">
+      <!-- A focusable region: forecast-view.js sets its name (place, temperature, conditions) and its description (the summary). -->
+      <section id="forecast" class="forecast hidden" role="region" tabindex="0">
         <!-- Shown below the card through the flex order in style.css. -->
         <div class="forecast-meta">
           <h2 id="forecast-place" class="forecast-place"></h2>

@@ -283,6 +283,8 @@ input[type="text"]:focus {
   width: 100%;
   max-width: 640px;
   margin: 16px auto 0;
+  /* The region takes keyboard focus, so the shared focus glow follows a rounded box. */
+  border-radius: var(--radius);
 }
 
 .forecast-card {

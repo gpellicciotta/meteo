@@ -250,6 +250,26 @@ let failed = false;
     check((await page.textContent("#forecast-summary")).includes("13:00"), "the summary names the first rainy hour");
     check((await page.textContent("#forecast-summary")).endsWith("°C.\nWind up to 40 km/h, gusts up to 70 km/h."), "English wind and gust maxima follow the temperature");
     check(urls.some((u) => new URL(u).searchParams.get("hourly")?.includes("wind_speed_10m,wind_gusts_10m")), "the request includes both wind variables");
+    const region = () => page.$eval("#forecast", (node) => ({
+      role: node.getAttribute("role"), tabindex: node.getAttribute("tabindex"), name: node.getAttribute("aria-label"),
+      description: node.getAttribute("aria-description"), labelledby: node.getAttribute("aria-labelledby"),
+      heading: document.getElementById("forecast-place").textContent,
+      summary: document.getElementById("forecast-summary").textContent.replaceAll("\n", " "),
+    }));
+    let focused = false;
+    for (let i = 0; i < 30 && !focused; i++) {
+      await page.keyboard.press("Tab");
+      focused = await page.evaluate(() => document.activeElement?.id === "forecast");
+    }
+    check(focused, "Tab reaches the forecast region");
+    check(await page.$eval("#forecast", (node) => getComputedStyle(node).boxShadow !== "none" && node.matches(":focus-visible")),
+      "the focused forecast region shows the shared focus ring");
+    let announced = await region();
+    check(announced.role === "region" && announced.tabindex === "0" && announced.labelledby === null,
+      "the forecast is a focusable region named by script");
+    check(announced.name === "Gent, Flanders, Belgium, 10 °C", `the region name holds the place and the temperature (${announced.name})`);
+    check(announced.description === announced.summary && announced.description.includes("13:00"),
+      `the region description is the prediction summary (${announced.description})`);
     const label = await page.textContent("#forecast-chart > li:nth-child(5) .sr-only");
     check(label === "14:00: 1.2 mm rain, 70% chance, 12 °C, wind 20 km/h from the southwest", `bars carry a screen reader description (${label})`);
     const updated = await page.textContent("#forecast-updated");
@@ -267,6 +287,11 @@ let failed = false;
     check((await page.textContent("#forecast-summary")).endsWith("°C.\nWind tot 40 km/u, windstoten tot 70 km/u."), "the wind summary re-renders in Dutch");
     await page.waitForFunction(() => document.getElementById("forecast-place").textContent.includes("Vlaanderen"));
     check(true, "the place name follows the language switch");
+    announced = await region();
+    check(announced.name === `${announced.heading}, 10 °C` && announced.name.includes("Vlaanderen"),
+      `the region name follows the language switch (${announced.name})`);
+    check(announced.description === announced.summary && announced.description.includes("Regen verwacht"),
+      `the region description follows the language switch (${announced.description})`);
     await captureViews(page, "forecast-nl");
 
     await openSearch(page);
@@ -1378,6 +1403,27 @@ function measureStartLayout(page) {
     check(view.temps[0] === "49°" && view.amounts[3] === "0.02" && view.amounts[10] === "<0.01" && view.wind[0] === "25",
       `the chart uses °F, in and mph (${view.temps[0]}, ${view.amounts[3]}, ${view.amounts[10]}, ${view.wind[0]})`);
     check(view.description === "14:00: 0.05 in rain, 70% chance, 53 °F, wind 12 mph from the southwest", `the hour description uses the units (${view.description})`);
+    const regionOf = () => page.$eval("#forecast", (node) => ({
+      name: node.getAttribute("aria-label"), description: node.getAttribute("aria-description"),
+      heading: document.getElementById("forecast-place").textContent,
+      summary: document.getElementById("forecast-summary").textContent.replaceAll("\n", " "),
+    }));
+    let announced = await regionOf();
+    check(announced.name === `${announced.heading}, 49 °F`, `the region name follows the units (${announced.name})`);
+    check(announced.description === announced.summary && announced.description.includes("°F."),
+      `the region description follows the units (${announced.description})`);
+    await page.evaluate(() => {
+      const prefs = JSON.parse(localStorage.getItem("meteo_preferences"));
+      localStorage.setItem("meteo_preferences", JSON.stringify({ ...prefs, showConditions: true }));
+      document.dispatchEvent(new Event("settingschange"));
+    });
+    announced = await regionOf();
+    check(announced.name === `${announced.heading}, 49 °F, rain`, `the region name adds the conditions when shown (${announced.name})`);
+    await page.evaluate(() => {
+      const prefs = JSON.parse(localStorage.getItem("meteo_preferences"));
+      localStorage.setItem("meteo_preferences", JSON.stringify({ ...prefs, showConditions: false }));
+      document.dispatchEvent(new Event("settingschange"));
+    });
     check(JSON.stringify(await storedUnits()) === JSON.stringify({ temperature: "f", precipitation: "in", wind: "mph" }),
       "localStorage remembers the chosen units");
     await page.reload({ waitUntil: "networkidle" });

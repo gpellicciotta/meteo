@@ -357,7 +357,7 @@ function updateSearchRow(event) {
  * @param {Array<object>} hours - Visible forecast hours.
  * @param {boolean} startsNow - True when the first hour is the current hour.
  * @param {{showWind: boolean, showConditions: boolean, units: object}} settings - Display settings and units.
- * @returns {void}
+ * @returns {string} The summary sentences without the icon, one per line.
  */
 export function renderSummary(target, hours, startsNow, settings) {
   const { units } = settings;
@@ -395,12 +395,40 @@ export function renderSummary(target, hours, startsNow, settings) {
     sentences.push(t("forecast.summary_gusts", { gusts: formatUnitValue("wind", wind.maxGusts, units), unit: windUnit }));
   }
 
-  target.textContent = sentences.join("\n");
+  const text = sentences.join("\n");
+  target.textContent = text;
   const condition = hours[0].condition;
   if (settings.showConditions && condition) {
     target.prepend(buildConditionIcon(condition, "forecast-condition", true));
   }
   target.classList.toggle("is-wet", Boolean(rain.firstRainLabel));
+  return text;
+}
+
+/**
+ * Name and describe the focusable forecast region for screen readers.
+ *
+ * The name holds the place, the first hour's temperature, and its condition when conditions are shown.
+ * The description is the prediction summary on one line, without the condition icon's name.
+ *
+ * @param {HTMLElement} target - Forecast region.
+ * @param {string} place - Place heading.
+ * @param {{temperature: number|null, condition: {name: string}|null}} hour - First visible hour.
+ * @param {{showConditions: boolean, units: object}} settings - Display settings and units.
+ * @param {string} summary - Summary sentences, one per line.
+ * @returns {void}
+ */
+export function renderRegion(target, place, hour, settings, summary) {
+  const { units } = settings;
+  let name = place;
+  if (hour.temperature !== null) {
+    const vars = { place, temp: formatUnitValue("temperature", hour.temperature, units), temp_unit: unitLabel("temperature", units) };
+    name = settings.showConditions && hour.condition
+      ? t("forecast.region_name_condition", { ...vars, condition: t(`forecast.condition_${hour.condition.name}`).toLocaleLowerCase(getLang()) })
+      : t("forecast.region_name", vars);
+  }
+  target.setAttribute("aria-label", name);
+  target.setAttribute("aria-description", summary.replaceAll("\n", " "));
 }
 
 /**
@@ -436,7 +464,8 @@ function renderForecast(event = "rendered") {
   el.forecastUpdated.textContent = t("forecast.updated", {
     time: view.updatedAt.toLocaleTimeString(getLang(), { hour: "2-digit", minute: "2-digit", hourCycle: "h23" }),
   });
-  renderSummary(el.forecastSummary, hours, startsNow, settings);
+  const summary = renderSummary(el.forecastSummary, hours, startsNow, settings);
+  renderRegion(el.forecast, placeLabel(), hours[0], settings, summary);
   renderChart(el.forecastChart, hours, startsNow, settings);
   el.forecast.classList.remove("hidden");
   updateSearchRow(event);

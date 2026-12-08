@@ -14,6 +14,7 @@ A summarized overview of all changes, per version of this project.
 ---
 
 ## v1.3.1-pre
+- FrontEnd: Made the forecast a focusable region that Tab reaches, so a screen reader announces its name, the place, temperature, and condition when conditions are shown, and its description, the prediction summary; both follow the language, units, and settings.
 - FrontEnd: Rebuilt the About view on the shared help page: search, topic chips, and FAQ items now hold the forecast guide, the icon meanings, the data sources, the support links, and the release notes, while the numbered sample card, its hover tips, and every translation stay; the About cards and their styles are gone.
 - FrontEnd: Replaced the About view's own changelog renderer `js/changelog.js` and its `.changelog-*` styles with the shared release-notes component: releases collapse with the newest open, show a status chip and date, and keep the area names as badges, while links in entries now show as plain text.
 - FrontEnd: Moved the dark card tokens from the old Tailwind slate to the bright dark surfaces: cards are `#132c37`, subtle cards `#05222e`, and card and subtle borders `#294350`, in both the Dark theme and the System copy.
