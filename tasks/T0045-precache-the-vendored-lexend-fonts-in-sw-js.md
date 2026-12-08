@@ -11,6 +11,11 @@ ended_at: —
 review: agent
 preview: none
 protocol: standard
+usage:
+  worker: {turns: 1, duration_s: 213.6, input: 38, output: 6156, cache_read: 1140993, cache_write: 38891}
+review_status: pending
+review_round: 1
+review_requested_at: "2026-12-08T09:54:44Z"
 ---
 # T0045: Precache the vendored Lexend fonts in sw.js and make the precache test follow font url() references
 
@@ -48,4 +53,7 @@ See the technical specification for files and tests.
 
 - [2026-12-08] **[Doc]**
   Added matching bullets to CHANGELOG.md and CHANGELOG.nl.md under v1.3.1-pre.
+
+- [2026-12-08] **[Review]**
+  Round 1 requested (mode: agent).
 
