@@ -12,8 +12,11 @@ review: agent
 preview: none
 protocol: standard
 usage:
-  worker: {turns: 1, duration_s: 55.5, input: 22, output: 4460, cache_read: 663431, cache_write: 60339}
+  worker: {turns: 2, duration_s: 591.7, input: 90, output: 26525, cache_read: 4600066, cache_write: 169925}
 work_duration: 63.3
+review_status: pending
+review_round: 1
+review_requested_at: "2026-12-08T15:18:24Z"
 ---
 # T0051: Replace meteo's changelog renderer in the About view with the shared release-notes component
 
@@ -78,4 +81,7 @@ Completion check: python scripts/devops.py check
   - Files touched: 12.
   - Lines touched: 135.
   - Reopenings: 0.
+
+- [2026-12-08] **[Review]**
+  Round 1 requested (mode: agent).
 
