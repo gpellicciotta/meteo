@@ -107,11 +107,10 @@ ADR-0002 rounds instead, giving 3.43 and 3.19 for the yellow labels.
 The yellow hover and pressed fills keep white labels at AA: 4.92 in light and 5.02 in dark.
 
 ## Component gaps
-Meteo's own controls draw their hover and resting looks until the shared components replace them.
-Their keyboard focus uses the shared `--focus-glow`, a 2 px `--color-focus` contour with a soft halo:
-- Close buttons and place choices set `box-shadow: var(--focus-glow)` while focused.
+The search and Save buttons, the close and meta icon buttons, and the place choices use the shared `button` and `icon-button` components, with no local look.
+Keyboard focus uses the shared `--focus-glow`, a 2 px `--color-focus` contour with a soft halo:
+- The buttons use the shared components, which draw their own focus glow.
 - The search input, the settings selects, the settings checkboxes, and the theme switch use the shared `field`, `checkbox`, and `segmented` components, which draw their own focus glow.
-- Buttons and meta items list the glow before their elevation shadow, as the shared floating button does.
 - The transparent outline stays, so forced colors still draw the ring.
 - A unit test fails when a focus rule sets a `box-shadow` without the glow.
 
@@ -123,6 +122,8 @@ Their keyboard focus uses the shared `--focus-glow`, a 2 px `--color-focus` cont
 - **[Decided]** Support.webapp v0.3.0 refreshed bright's blue, red, and slate primitives, so the bright column differs from meteo's overrides.
   Meteo keeps the overrides for now; dropping them adopts the refreshed palette.
 - **[Decided]** The two forecast toggles use the shared `checkbox`, not the `switch`, because the Save button commits them.
+- **[Decided]** The meta bar buttons are plain icon buttons, so they lose their filled accent circles; the language button shows its code as the glyph.
+- **[Decided]** No meteo control is a secondary text action, so the shared `link-button` stays unused.
 - **[Decided]** The search input keeps the small `--font-size-sm` text, so its placeholder fits between the two buttons at 390 px.
 - Headings keep `--color-primary` until the component switch moves them to an AA text role.
 - The `?theme-color=` parameter and the stored `themeColor` preference keep their names, so links and settings survive.

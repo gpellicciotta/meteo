@@ -195,7 +195,7 @@ function showPlaceChoices(matches, query = "") {
     const item = document.createElement("li");
     const button = document.createElement("button");
     button.type = "button";
-    button.className = "place-choice";
+    button.className = "button button--secondary place-choice";
     button.textContent = formatPlace(match);
     button.addEventListener("click", () => {
       showPlaceChoices([]);

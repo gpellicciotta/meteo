@@ -191,7 +191,7 @@ describe("app stylesheets", () => {
     const focusRules = [...css.matchAll(/([^{}]+)\{([^{}]*)\}/g)]
       .map((m) => ({ selector: m[1].trim().replace(/\s+/g, " "), body: m[2] }))
       .filter((rule) => /:focus(-visible)?(?![\w-])/.test(rule.selector) && !rule.selector.includes("::") && /box-shadow\s*:/.test(rule.body));
-    expect(focusRules.length).toBeGreaterThan(5);
+    expect(focusRules.length).toBeGreaterThan(0);
     expect(focusRules.filter((rule) => !/box-shadow\s*:[^;]*var\(--focus-glow\)/.test(rule.body)).map((rule) => rule.selector)).toEqual([]);
     expect(focusRules.filter((rule) => /:hover/.test(rule.selector)).map((rule) => rule.selector)).toEqual([]);
   });

@@ -31,8 +31,8 @@
   <h1 class="app__title about-title hidden" data-screen="about" data-i18n="about.title">About Meteo</h1>
   <h1 id="config-title" class="app__title config-title hidden" data-screen="config" data-i18n="config.title">Settings</h1>
   <div class="app__top-actions">
-    <button id="btn-about-back" class="btn-about-close modal-close view-close-btn hidden" data-screen="about" type="button" aria-label="Close" data-i18n-aria="about.btn_close_aria" data-label-tooltip><span class="modal-close-icon" data-icon="close" aria-hidden="true"></span></button>
-    <button type="button" id="btn-config-close" class="btn-config-close modal-close view-close-btn hidden" data-screen="config" aria-label="Close" data-i18n-aria="config.btn_close_aria" data-label-tooltip><span class="modal-close-icon" data-icon="close" aria-hidden="true"></span></button>
+    <button id="btn-about-back" class="icon-button hidden" data-screen="about" type="button" aria-label="Close" data-i18n-aria="about.btn_close_aria" data-label-tooltip><span data-icon="close" aria-hidden="true"></span></button>
+    <button type="button" id="btn-config-close" class="icon-button hidden" data-screen="config" aria-label="Close" data-i18n-aria="config.btn_close_aria" data-label-tooltip><span data-icon="close" aria-hidden="true"></span></button>
   </div>
 </header>
 
@@ -53,18 +53,18 @@
       <form id="location-form" class="location-form" role="search">
         <div class="start-action-row">
           <!-- First in the markup so the keyboard order matches the visual order. -->
-          <button type="button" id="btn-current-location" class="btn-current-location"
+          <button type="button" id="btn-current-location" class="icon-button start-locate"
                   aria-label="Use current location"
                   data-i18n-aria="forecast.btn_current_location"
                   data-label-tooltip>
-            <span class="btn-current-location-icon" data-icon="locate" data-icon-width="16" data-icon-height="16" aria-hidden="true"></span>
+            <span data-icon="locate" aria-hidden="true"></span>
           </button>
           <div class="field start-search-field">
             <label for="location-input" class="field__label field__label--hidden" data-i18n="forecast.search_aria">Place name or postal code</label>
             <input type="search" id="location-input" class="field__control" autocomplete="off" enterkeyhint="search"
                    placeholder="City, town or postal code" data-i18n-placeholder="forecast.search_placeholder">
           </div>
-          <button type="submit" id="btn-search" class="btn-primary btn-start-arrow" data-i18n="forecast.btn_search">Show</button>
+          <button type="submit" id="btn-search" class="button start-submit" data-i18n="forecast.btn_search">Show</button>
         </div>
       </form>
 
@@ -459,44 +459,44 @@
 
 <!-- Action bar: one group per screen -->
 <div class="app__action-bar">
-  <!-- Start: meta bar with circle buttons and subtle copyright -->
+  <!-- Start: meta bar with icon buttons and subtle copyright -->
   <div class="screen-actions start-bottom-meta" data-screen="start">
     <div class="start-meta-bar" role="region" aria-label="Settings and information" data-i18n-aria="start.meta_bar_aria">
       <div class="start-meta-group start-meta-actions">
-        <button type="button" id="btn-change-place" class="start-meta-item start-meta-btn start-meta-btn-action hidden"
+        <button type="button" id="btn-change-place" class="icon-button hidden"
                 aria-controls="location-form" aria-expanded="true"
                 aria-label="Search another place"
                 data-i18n-aria="start.btn_change_place_aria"
                 data-label-tooltip>
-          <span class="start-meta-svg" data-icon="search" aria-hidden="true"></span>
+          <span data-icon="search" aria-hidden="true"></span>
         </button>
 
-        <button type="button" id="btn-config" class="start-meta-item start-meta-btn start-meta-btn-action"
+        <button type="button" id="btn-config" class="icon-button"
                 aria-label="Open settings"
                 data-i18n-aria="start.btn_config_aria"
                 data-i18n-tooltip="start.btn_config_tooltip">
-          <span class="start-meta-svg" data-icon="settings" aria-hidden="true"></span>
+          <span data-icon="settings" aria-hidden="true"></span>
         </button>
 
-        <button type="button" id="btn-lang" class="start-meta-item start-meta-btn start-meta-btn-action btn-lang"
+        <button type="button" id="btn-lang" class="icon-button"
                 aria-label="Switch language"
                 data-i18n-aria="start.btn_lang_aria"
                 data-runtime-tooltip>
-          <span class="btn-lang-label" aria-hidden="true" style="font-weight: 700; font-size: 0.75rem; letter-spacing: 0.5px;">EN</span>
+          <span class="btn-lang-label" aria-hidden="true">EN</span>
         </button>
 
-        <button type="button" id="btn-about" class="start-meta-item start-about-btn start-meta-btn-action"
+        <button type="button" id="btn-about" class="icon-button"
                 aria-label="About this app (version, release notes &amp; sources)"
                 data-i18n-aria="start.btn_about_aria"
                 data-label-tooltip>
-          <span class="start-meta-svg" data-icon="help" aria-hidden="true"></span>
+          <span data-icon="help" aria-hidden="true"></span>
         </button>
 
-        <button type="button" id="btn-install" class="start-meta-item start-meta-btn start-meta-btn-action btn-install hidden"
+        <button type="button" id="btn-install" class="icon-button hidden"
                 aria-label="Install as app"
                 data-i18n-aria="start.btn_install_aria"
                 data-i18n-tooltip="start.btn_install_tooltip">
-          <span class="start-meta-svg" data-icon="install" aria-hidden="true"></span>
+          <span data-icon="install" aria-hidden="true"></span>
         </button>
       </div>
     </div>
@@ -509,7 +509,7 @@
   </div>
 
   <div class="screen-actions config-actions hidden" data-screen="config">
-    <button type="button" id="btn-config-save" class="btn-primary" data-i18n="config.btn_save">Save</button>
+    <button type="button" id="btn-config-save" class="button" data-i18n="config.btn_save">Save</button>
   </div>
 </div>
 

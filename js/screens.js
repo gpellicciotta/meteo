@@ -12,7 +12,10 @@ import { loadChangelog } from "./changelog.js";
  */
 export function showScreen(name) {
   for (const part of document.querySelectorAll("[data-screen]")) {
-    part.classList.toggle("hidden", part.dataset.screen !== name);
+    const hide = part.dataset.screen !== name;
+    part.classList.toggle("hidden", hide);
+    // The shell's edge inset skips [hidden] siblings, so the shown close button reaches the edge on either screen.
+    part.toggleAttribute("hidden", hide);
   }
   window.scrollTo(0, 0);
   if (name === "about") {

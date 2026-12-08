@@ -65,7 +65,7 @@ h2 {
   color: var(--color-primary);
 }
 
-/* Paragraphs and buttons of the app's own areas; shared components in the banners and overlays keep their own. */
+/* Paragraphs of the app's own areas; shared components in the banners and overlays keep their own. */
 :where(.app__main, .app__action-bar) p {
   color: var(--color-muted);
   margin: 0 0 16px 0;
@@ -120,73 +120,11 @@ input[type="text"]:focus {
    4. Buttons & Interactive Controls
    ========================================================================== */
 
-:where(.app__top-bar, .app__main, .app__action-bar) button {
-  font-family: inherit;
-  font-size: var(--font-size-base);
-  border: none;
-  border-radius: var(--radius);
-  padding: 12px 20px;
-  cursor: pointer;
-  transition: all var(--duration-fast) var(--ease-standard);
-}
-
-.btn-primary {
-  background: var(--color-primary);
-  color: var(--color-on-primary);
-  width: 100%;
-  box-shadow: 0 1px 3px var(--color-primary-shadow);
-}
-
-.btn-primary:hover,
-.btn-primary:focus-visible {
-  background: var(--color-primary-dark);
-}
-
-.btn-primary:hover {
-  box-shadow: 0 3px 8px var(--color-primary-shadow-hover);
-}
-
-/* Keyboard focus keeps the shared glow, over the elevation. */
-.btn-primary:focus-visible {
-  box-shadow: var(--focus-glow), 0 3px 8px var(--color-primary-shadow-hover);
-}
-
-/* Close & Back Button with accessible focus rings, at the end of the top bar */
-.btn-about-close,
-.btn-config-close,
-.view-close-btn,
-.modal-close {
-  background: transparent;
-  border: none;
-  font-size: var(--font-size-xl);
-  line-height: 1;
-  color: var(--color-muted);
-  cursor: pointer;
-  border-radius: var(--radius-chip);
-  padding: 4px 8px;
-  transition: color var(--duration-fast) var(--ease-standard), background-color var(--duration-fast) var(--ease-standard), box-shadow var(--duration-fast) var(--ease-standard);
-  display: inline-flex;
-  align-items: center;
-  justify-content: center;
-  width: auto;
-  height: auto;
-}
-
-.btn-about-close:hover,
-.btn-config-close:hover,
-.view-close-btn:hover,
-.modal-close:hover {
-  color: var(--color-primary);
-  background-color: var(--color-btn-tint-hover);
-}
-
-.btn-about-close:focus-visible,
-.btn-config-close:focus-visible,
-.view-close-btn:focus-visible,
-.modal-close:focus-visible {
-  color: var(--color-primary);
-  background-color: var(--color-btn-tint-hover);
-  box-shadow: var(--focus-glow);
+/* The language button shows its code as a text glyph in the icon button. */
+.btn-lang-label {
+  font-size: var(--text-xs);
+  font-weight: 700;
+  letter-spacing: 0.5px;
 }
 
 /* ==========================================================================
@@ -243,38 +181,9 @@ input[type="text"]:focus {
   font-size: var(--font-size-sm);
 }
 
-.btn-start-arrow {
+.start-submit {
   grid-area: submit;
-  display: inline-flex;
-  align-items: center;
-  justify-content: center;
-  padding: 0 18px;
-  font-size: var(--font-size-sm);
-  font-weight: 600;
   white-space: nowrap;
-  border-radius: var(--radius);
-  flex-shrink: 0;
-  height: 42px;
-  margin-top: 0;
-  width: auto;
-  background: var(--color-primary);
-  color: var(--color-on-primary);
-  box-shadow: 0 1px 3px var(--color-primary-shadow);
-  cursor: pointer;
-}
-
-.btn-start-arrow:hover,
-.btn-start-arrow:focus-visible {
-  background: var(--color-primary-dark);
-  transform: translateY(-1px);
-}
-
-.btn-start-arrow:hover {
-  box-shadow: 0 3px 8px var(--color-primary-shadow-hover);
-}
-
-.btn-start-arrow:focus-visible {
-  box-shadow: var(--focus-glow), 0 3px 8px var(--color-primary-shadow-hover);
 }
 
 .start-bottom-meta {
@@ -296,70 +205,6 @@ input[type="text"]:focus {
   gap: 12px;
 }
 
-.start-meta-item {
-  position: relative;
-  display: inline-flex;
-  align-items: center;
-  justify-content: center;
-  width: 38px;
-  height: 38px;
-  border-radius: var(--radius-round);
-  border: 1px solid var(--color-control-border);
-  background: var(--color-card);
-  color: var(--color-text);
-  box-shadow: var(--shadow-sm);
-  transition: all var(--duration-fast) var(--ease-standard);
-  cursor: default;
-  user-select: none;
-  padding: 0;
-  margin: 0;
-}
-
-.start-about-btn,
-.start-meta-btn {
-  cursor: pointer;
-  padding: 0;
-  margin: 0;
-}
-
-.start-meta-btn-action {
-  background: var(--color-primary);
-  border-color: var(--color-primary);
-  color: var(--color-on-primary);
-  box-shadow: 0 2px 5px var(--color-primary-shadow);
-}
-
-.start-meta-item:hover,
-.start-meta-item:focus-visible {
-  border-color: var(--color-primary);
-  color: var(--color-primary);
-  background: var(--color-primary-tint);
-  transform: translateY(-1px);
-}
-
-.start-meta-item:hover {
-  box-shadow: 0 3px 8px var(--color-primary-shadow);
-}
-
-.start-meta-item:focus-visible {
-  box-shadow: var(--focus-glow), 0 3px 8px var(--color-primary-shadow);
-}
-
-.start-meta-btn-action:hover,
-.start-meta-btn-action:focus-visible {
-  background: var(--color-primary-dark);
-  border-color: var(--color-primary-dark);
-  color: var(--color-on-primary);
-  transform: translateY(-1px);
-}
-
-.start-meta-btn-action:hover {
-  box-shadow: 0 4px 10px var(--color-primary-shadow-hover);
-}
-
-.start-meta-btn-action:focus-visible {
-  box-shadow: var(--focus-glow), 0 4px 10px var(--color-primary-shadow-hover);
-}
 
 /* The app's own icons, sized by their SVG attributes; the vendored icon class sizes sprite icons only. */
 .app-icon {
@@ -367,9 +212,6 @@ input[type="text"]:focus {
   flex-shrink: 0;
 }
 
-.start-meta-svg {
-  flex-shrink: 0;
-}
 
 .start-copyright,
 .about-copyright {
@@ -394,25 +236,8 @@ input[type="text"]:focus {
   margin: 0 auto;
 }
 
-.btn-current-location {
+.start-locate {
   grid-area: locate;
-  display: inline-flex;
-  align-items: center;
-  justify-content: center;
-  width: 42px;
-  height: 42px;
-  padding: 0;
-  border: 1.5px solid var(--color-control-border);
-  border-radius: var(--radius);
-  background: var(--color-card);
-  color: var(--color-primary);
-  cursor: pointer;
-}
-
-.btn-current-location:hover,
-.btn-current-location:focus-visible {
-  border-color: var(--color-primary);
-  background: var(--color-primary-tint);
 }
 
 .forecast-status {
@@ -447,27 +272,8 @@ input[type="text"]:focus {
 
 .place-choice {
   width: 100%;
-  padding: 10px 14px;
-  border: 1px solid var(--color-card-border);
-  border-radius: var(--radius);
-  background: var(--color-card-subtle);
-  color: var(--color-text);
-  font-size: var(--font-size-sm);
+  justify-content: flex-start;
   text-align: left;
-  cursor: pointer;
-}
-
-.place-choice:hover,
-.place-choice:focus-visible {
-  border-color: var(--color-primary);
-}
-
-.place-choice:hover {
-  box-shadow: 0 0 0 3px var(--color-primary-focus);
-}
-
-.place-choice:focus-visible {
-  box-shadow: var(--focus-glow);
 }
 
 /* The place and update time sit below the card, where scrolling them off matters least. */
@@ -1151,12 +957,6 @@ input[type="text"]:focus {
   padding: 10px 0;
 }
 
-.config-actions #btn-config-save {
-  margin-top: 0;
-  width: auto;
-  padding: 10px 28px;
-  font-size: var(--font-size-sm);
-}
 
 /* ==========================================================================
    11. Changelog

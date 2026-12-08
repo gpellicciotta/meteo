@@ -1007,8 +1007,8 @@ function measureStartLayout(page) {
         bar: getComputedStyle(document.querySelector(`${selector} .forecast-bar`)).backgroundColor,
         amount: getComputedStyle(document.querySelector(`${selector} .forecast-amount`)).color,
         summary: getComputedStyle(document.getElementById("forecast-summary")).color,
-        buttonText: ["btn-search", "btn-config"].map((id) => getComputedStyle(document.getElementById(id)).color),
-        buttonFill: getComputedStyle(document.getElementById("btn-config")).backgroundColor,
+        buttonText: ["btn-search"].map((id) => getComputedStyle(document.getElementById(id)).color),
+        buttonFill: getComputedStyle(document.getElementById("btn-search")).backgroundColor,
       }), column);
       // Dark blue takes dark labels on its light fill, as the style guide's palette table lists.
       const label = theme === "dark" && accent === "blue" ? "#0f172a" : "#ffffff";

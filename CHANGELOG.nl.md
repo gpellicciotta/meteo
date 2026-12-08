@@ -21,6 +21,7 @@ Een beknopt overzicht van alle wijzigingen, per versie van dit project.
 - FrontEnd: De installatieknop gebruikt nu de gedeelde installatiemodule, die de knop verbergt in de geïnstalleerde app en na een geweigerde melding.
 - FrontEnd: `js/theme.js` en het inline startscript zijn vervangen door de gedeelde modules theme-boot en theme-switch; Instellingen biedt Systeem, Licht en Donker nu als gesegmenteerde keuze die direct wordt toegepast en bewaard, en het systeemthema volgt het besturingssysteem via CSS. Het bewaarde thema is verhuisd van `meteo_preferences` naar `meteo.theme` en wordt eenmalig overgezet, `?theme=` en `?theme-color=` overschrijven nog steeds voor een bezoek, en `data-accent` en de accentinstelling zijn ongewijzigd.
 - FrontEnd: De algemene `label`-regel is verwijderd uit [css/style.css](css/style.css); die lekte marge en vet lettergewicht naar de gedeelde labels van de gesegmenteerde keuze, de velden en de selectievakjes.
+- FrontEnd: De eigen knoppen, sluitknoppen en knoppen van de infobalk zijn vervangen door de gedeelde knop- en pictogramknopcomponenten, waardoor de pictogrammen van de infobalk hun gevulde accentcirkels verliezen; hun stijlen en ongebruikte tokens zijn verwijderd.
 
 ## v1.3.0 [released: 2026-11-15]
 - FrontEnd: Donkerblauw gebruikt nu toegankelijke lichtblauwe vlakken met donkere labels, zonder contrastuitzonderingen.
