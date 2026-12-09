@@ -1,11 +1,11 @@
 ---
 id: T0059
-owner: ~
+owner: "@claude"
 needs: []
-branch: —
-worktree: —
-status: ready
-started_at: —
+branch: task/T0059-let-the-forecast-card-expand-to-use-all
+worktree: .plan/work/T0059-let-the-forecast-card-expand-to-use-all
+status: active
+started_at: "2026-12-09T06:48:46Z"
 ended_at: —
 review: agent
 preview: none
