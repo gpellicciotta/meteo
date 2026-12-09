@@ -1,0 +1,17 @@
+{"schema": 1,
+ "completed": [
+  {"item": "Browser check hovering and focusing every tooltip trigger with classic scroll bars, en and nl, 4 widths", "evidence": "tests/tooltip-browser.mjs, uncommitted in worktree"},
+  {"item": "Reproduced before the fix: Close label tooltip leaves the visible viewport under the scroll bar at 320 and 390 px, no horizontal scroll", "evidence": "node tests/tooltip-browser.mjs exit 1, 16 failures"},
+  {"item": "Fix in app code only: tooltips re-clamped to the width without the scroll bar", "evidence": "js/tooltips.js keepInView; node tests/tooltip-browser.mjs exit 0, 3 ok lines"},
+  {"item": "Changelog entries in both languages and test:browser script updated", "evidence": "CHANGELOG.md, CHANGELOG.nl.md, package.json uncommitted"}
+ ],
+ "remaining": [
+  "Run python scripts/devops.py check to completion; the 10 minute run stopped while vitest was still running",
+  "Run node tests/forecast-browser.mjs",
+  "Write validation-proof.md with verbatim before and after output",
+  "Check execution steps, log progress, run plan tasks validate --completion",
+  "Commit the work to the task branch"
+ ],
+ "next_action": "Commit the current work, then start python scripts/devops.py check under plan tasks supervise with a long timeout, and run the forecast browser suite",
+ "blocker": null,
+ "scope": null}

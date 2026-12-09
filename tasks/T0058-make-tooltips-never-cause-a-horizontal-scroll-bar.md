@@ -11,6 +11,9 @@ ended_at: —
 review: agent
 preview: none
 protocol: standard
+usage:
+  worker: {turns: 1, duration_s: 1800.6, input: 2, output: 6}
+work_duration: 1808.8
 ---
 # T0058: Make tooltips never cause a horizontal scroll bar
 
