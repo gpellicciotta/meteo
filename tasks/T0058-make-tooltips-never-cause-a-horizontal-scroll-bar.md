@@ -12,13 +12,12 @@ review: agent
 preview: none
 protocol: standard
 usage:
-  worker: {turns: 3, duration_s: 2963.3, input: 78, output: 13226, cache_read: 5326049, cache_write: 39436}
+  worker: {turns: 4, duration_s: 3440.9, input: 106, output: 22278, cache_read: 7663188, cache_write: 60000}
   review: {turns: 1, duration_s: 392.6, input: 157506, output: 26051, cache_read: 2746732}
 work_duration: 3412.1
-review_status: rejected
-review_round: 1
-review_requested_at: "2026-12-09T08:01:20Z"
-reviewed_by: "@gemini"
+review_status: pending
+review_round: 2
+review_requested_at: "2026-12-09T08:16:16Z"
 review_session: antigravity-20261209-2445b8
 ---
 # T0058: Make tooltips never cause a horizontal scroll bar
@@ -91,4 +90,7 @@ Completion check: python scripts/devops.py check and node tests/forecast-browser
 
 - [2026-12-09] **[Doc]**
   Updated both changelogs and the validation proof for round 1.
+
+- [2026-12-09] **[Review]**
+  Round 2 requested (mode: agent).
 
