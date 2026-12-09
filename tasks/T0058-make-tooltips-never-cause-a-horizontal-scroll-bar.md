@@ -12,8 +12,8 @@ review: agent
 preview: none
 protocol: standard
 usage:
-  worker: {turns: 1, duration_s: 1800.6, input: 2, output: 6}
-work_duration: 1808.8
+  worker: {turns: 2, duration_s: 1816.7, input: 10, output: 1242, cache_read: 393319, cache_write: 6928}
+work_duration: 1846.6
 ---
 # T0058: Make tooltips never cause a horizontal scroll bar
 
@@ -28,14 +28,43 @@ Fix in app code only; never edit vendor/design.
 Completion check: python scripts/devops.py check and node tests/forecast-browser.mjs
 
 ## Task Execution Steps
-- [ ] **[Read]**      Read js/tooltips.js, js/guide.js, the tooltip CSS in css/style.css, and the vendored tooltip and anchor code.
-- [ ] **[Implement]** Author a browser check hovering and focusing every tooltip trigger with scroll bars shown, in both languages.
-- [ ] **[Verify]**    Run the new check and record whether it fails before any change.
-- [ ] **[Implement]** Fix any overflow or off-screen tooltip in app code, or document that none reproduces.
-- [ ] **[Verify]**    Run python scripts/devops.py check and the forecast browser suite.
-- [ ] **[Doc]**       Update CHANGELOG.md and CHANGELOG.nl.md.
+- [x] **[Read]**      Read js/tooltips.js, js/guide.js, the tooltip CSS in css/style.css, and the vendored tooltip and anchor code.
+- [x] **[Implement]** Author a browser check hovering and focusing every tooltip trigger with scroll bars shown, in both languages.
+- [x] **[Verify]**    Run the new check and record whether it fails before any change.
+- [x] **[Implement]** Fix any overflow or off-screen tooltip in app code, or document that none reproduces.
+- [x] **[Verify]**    Run python scripts/devops.py check and the forecast browser suite.
+- [x] **[Doc]**       Update CHANGELOG.md and CHANGELOG.nl.md.
 - [ ] **[Review]**    Obtain review approval of the finished work before completion.
 
 ## Execution Log
 - [2026-12-09] **[Doc]**
   Companion task file scaffolded at task creation.
+
+- [2026-12-09] **[Verify]**
+  Check failed before the fix: Close tooltip left the viewport under the scroll bar at 320 and 390 px; none scrolled sideways.
+  - Fixed in js/tooltips.js.
+  - devops check, forecast suite, new check pass.
+
+- [2026-12-09] **[Implement]**
+  Observer clamp looped in happy-dom and hung vitest; guarded it and added a unit test.
+
+- [2026-12-09] **[Read]**
+  Read tooltips.js, guide.js, tooltip CSS, and the vendored tooltip and anchor code.
+  - placeLabel and anchorPanel clamp to innerWidth.
+
+- [2026-12-09] **[Implement]**
+  Authored tests/tooltip-browser.mjs with classic scroll bars, hover and focus, en and nl, four widths.
+
+- [2026-12-09] **[Verify]**
+  Ran devops check, vitest, forecast and tooltip browser suites; all pass.
+  - 441 vitest tests, 337 forecast checks.
+
+- [2026-12-09] **[Doc]**
+  Added changelog entries in English and Dutch.
+
+- [2026-12-09] **[Verify]**
+  Recorded task outcomes.
+  - Files touched: 7.
+  - Lines touched: 270.
+  - Reopenings: 0.
+
