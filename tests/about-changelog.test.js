@@ -17,6 +17,21 @@ function read(rel) {
 }
 
 /**
+ * Read a changelog from disk, opened with a development version when it has none.
+ *
+ * The page shows the newest release as in development only while the top heading is a `-pre` version,
+ * which is absent between a release and the next opened version. The tests must not depend on that moment.
+ *
+ * @param {string} rel - Changelog path relative to the repository root.
+ * @returns {string} Changelog text whose top heading is a `-pre` version.
+ */
+function changelog(rel) {
+  const text = read(rel);
+  const top = /^## (\S+)/m.exec(text)[1];
+  return top.endsWith("-pre") ? text : text.replace(/^## /m, "## v99.0.0-pre\n- FrontEnd: An entry of the development version.\n\n## ");
+}
+
+/**
  * Serve the catalogs and changelogs from disk through a fake fetch.
  *
  * @returns {void}
@@ -25,7 +40,7 @@ function stubFetch() {
   vi.stubGlobal("fetch", vi.fn(async (url) => {
     const rel = String(url).replace(/^\.?\//, "");
     if (/^(data\/strings\.\w+\.json|CHANGELOG(\.\w+)?\.md)$/.test(rel) && existsSync(join(ROOT, rel))) {
-      const text = read(rel);
+      const text = rel.startsWith("CHANGELOG") ? changelog(rel) : read(rel);
       return { ok: true, status: 200, text: async () => text, json: async () => JSON.parse(text) };
     }
     return { ok: false, status: 404, text: async () => "", json: async () => ({}) };
@@ -137,7 +152,7 @@ describe("loadChangelog", () => {
     const { about, setLang } = await load();
     await setLang("en");
     await about.loadChangelog();
-    const headings = [...read("CHANGELOG.md").matchAll(/^## /gm)].length;
+    const headings = [...changelog("CHANGELOG.md").matchAll(/^## /gm)].length;
     expect(body().classList.contains("release-notes")).toBe(true);
     expect(body().querySelectorAll("[data-release-notes-release]")).toHaveLength(headings);
     expect(body().querySelector("[data-release-notes-filters]")).toBeNull();
@@ -163,7 +178,7 @@ describe("loadChangelog", () => {
     const { about, setLang } = await load();
     await setLang("en");
     await about.loadChangelog();
-    expect(document.getElementById("about-version-tag").textContent).toBe(read("CHANGELOG.md").match(/^##\s+(\S+)/m)[1]);
+    expect(document.getElementById("about-version-tag").textContent).toBe(changelog("CHANGELOG.md").match(/^##\s+(\S+)/m)[1]);
   });
 
   it("renders the Dutch changelog with Dutch labels", async () => {
@@ -171,7 +186,7 @@ describe("loadChangelog", () => {
     await setLang("nl");
     await about.loadChangelog();
     expect(fetch).toHaveBeenCalledWith("CHANGELOG.nl.md");
-    expect(body().querySelectorAll("[data-release-notes-release]")).toHaveLength([...read("CHANGELOG.nl.md").matchAll(/^## /gm)].length);
+    expect(body().querySelectorAll("[data-release-notes-release]")).toHaveLength([...changelog("CHANGELOG.nl.md").matchAll(/^## /gm)].length);
     expect(body().querySelector("[data-release-notes-status='released']").textContent).toBe("Uitgebracht");
     expect(body().querySelector("[data-release-notes-status='in-development']").textContent).toBe("In ontwikkeling");
     expect(body().textContent).toContain("gestart");
@@ -195,7 +210,7 @@ describe("loadChangelog", () => {
     await about.loadChangelog();
     const count = body().querySelectorAll("[data-release-notes-release]").length;
     help.mountAbout();
-    expect(document.getElementById("about-version-tag").textContent).toBe(read("CHANGELOG.md").match(/^##\s+(\S+)/m)[1]);
+    expect(document.getElementById("about-version-tag").textContent).toBe(changelog("CHANGELOG.md").match(/^##\s+(\S+)/m)[1]);
     expect(body().querySelectorAll("[data-release-notes-release]")).toHaveLength(count);
   });
 
