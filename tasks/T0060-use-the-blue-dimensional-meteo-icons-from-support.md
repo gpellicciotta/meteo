@@ -1,6 +1,7 @@
 ---
 id: T0060
 owner: "@claude"
+session: claude-20261209-aad811
 needs: []
 branch: task/T0060-use-the-blue-dimensional-meteo-icons-from-support
 worktree: .plan/work/T0060-use-the-blue-dimensional-meteo-icons-from-support
@@ -23,14 +24,30 @@ Regenerate sw.js.
 Completion check: python scripts/devops.py check
 
 ## Task Execution Steps
-- [ ] **[Read]**      Compare every meteo icon file with blue-dimensional and list which differ.
-- [ ] **[Implement]** Author a test that the favicon SVG is dimensional with gradients, and the README names blue-dimensional.
-- [ ] **[Verify]**    Run the new test and record that it fails before the copy.
-- [ ] **[Implement]** Copy the dimensional SVG and ico, update the README, and regenerate sw.js.
-- [ ] **[Verify]**    Run python scripts/devops.py check and byte-compare all icons with the source folder.
-- [ ] **[Doc]**       Update CHANGELOG.md and CHANGELOG.nl.md.
+- [x] **[Read]**      Compare every meteo icon file with blue-dimensional and list which differ.
+- [x] **[Implement]** Author a test that the favicon SVG is dimensional with gradients, and the README names blue-dimensional.
+- [x] **[Verify]**    Run the new test and record that it fails before the copy.
+- [x] **[Implement]** Copy the dimensional SVG and ico, update the README, and regenerate sw.js.
+- [x] **[Verify]**    Run python scripts/devops.py check and byte-compare all icons with the source folder.
+- [x] **[Doc]**       Update CHANGELOG.md and CHANGELOG.nl.md.
 - [ ] **[Review]**    Obtain review approval of the finished work before completion.
 
 ## Execution Log
 - [2026-12-09] **[Doc]**
   Companion task file scaffolded at task creation.
+
+- [2026-12-09] **[Verify]**
+  Copied dimensional favicon svg and ico, updated README, tests, changelogs, sw.js; devops check passed with 440 tests; icons byte-identical to source.
+
+- [2026-12-09] **[Read]**
+  Compared meteo icons: only favicon.svg and favicon.ico differed from blue-dimensional; PNGs were identical.
+
+- [2026-12-09] **[Implement]**
+  Added tests for dimensional favicon gradients, ICO header, and README naming blue-dimensional; they failed before the copy.
+
+- [2026-12-09] **[Implement]**
+  Copied dimensional svg and ico, updated the README, and regenerated sw.js.
+
+- [2026-12-09] **[Doc]**
+  Added v1.4.1-pre entries to CHANGELOG.md and CHANGELOG.nl.md.
+
