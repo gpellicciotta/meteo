@@ -4,10 +4,13 @@ round: 1
 verdict: rejected
 blocking: 1
 reviewer: "@gemini"
-reviewed_at: 2026-12-09T08:01:20Z
+reviewed_at: 2026-12-09T08:07:56Z
 reviewed_commit: "1a3b36c"
 base_commit: "880b205"
 branch: task/T0058-make-tooltips-never-cause-a-horizontal-scroll-bar
+session: antigravity-20261209-2445b8
+session_agent: antigravity
+session_created_at: 2026-12-09T08:01:20Z
 ---
 # Review Findings: Task T0058 (Round 1)
 

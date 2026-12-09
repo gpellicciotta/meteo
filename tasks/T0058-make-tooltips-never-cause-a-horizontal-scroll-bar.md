@@ -13,10 +13,13 @@ preview: none
 protocol: standard
 usage:
   worker: {turns: 3, duration_s: 2963.3, input: 78, output: 13226, cache_read: 5326049, cache_write: 39436}
-work_duration: 1846.6
-review_status: pending
+  review: {turns: 1, duration_s: 392.6, input: 157506, output: 26051, cache_read: 2746732}
+work_duration: 3412.1
+review_status: rejected
 review_round: 1
 review_requested_at: "2026-12-09T08:01:20Z"
+reviewed_by: "@gemini"
+review_session: antigravity-20261209-2445b8
 ---
 # T0058: Make tooltips never cause a horizontal scroll bar
 
@@ -73,4 +76,19 @@ Completion check: python scripts/devops.py check and node tests/forecast-browser
 
 - [2026-12-09] **[Review]**
   Round 1 requested (mode: agent).
+
+- [2026-12-09] **[Review]**
+  Round 1 rejected by @gemini: The branch cleanly fixes tooltips sliding under a classic 15 px vertical scroll bar (such as Close on Settings and.
+  - Findings: [review-findings-1.md](T0058-make-tooltips-never-cause-a-horizontal-scroll-bar/review-findings-1.md).
+
+- [2026-12-09] **[Implement]**
+  Round 1 rework: the check now tests each tooltip's own overflow; it failed on the About tooltip and Sky tip.
+  - Fixed with tooltip CSS and guide icon columns.
+
+- [2026-12-09] **[Verify]**
+  Reran devops check, forecast and tooltip browser suites after the CSS fix; all pass.
+  - 441 vitest tests, 337 forecast checks.
+
+- [2026-12-09] **[Doc]**
+  Updated both changelogs and the validation proof for round 1.
 
