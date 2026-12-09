@@ -13,7 +13,7 @@ A summarized overview of all changes, per version of this project.
 
 ---
 
-## v1.4.1-pre
+## v1.5.0-pre
 - FrontEnd: Replaced the flat blue favicon in `assets/favicon.svg` and `favicon.ico` with the blue-dimensional meteo icon from support.webapp, so every app icon now uses that variant, and regenerated [sw.js](sw.js).
 - FrontEnd: Let the forecast card span the whole main column instead of 640 px, and let the hourly bars grow to the height left between the intro and the action bar, never below their old height and without adding a scroll bar.
 - FrontEnd: Kept every tooltip inside the visible viewport beside classic scroll bars, where the Close tooltip on 320 and 390 px screens slid under the scroll bar, by clamping it to the width without the scroll bar in [js/tooltips.js](js/tooltips.js).
