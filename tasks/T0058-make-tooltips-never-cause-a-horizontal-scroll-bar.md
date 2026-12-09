@@ -1,6 +1,7 @@
 ---
 id: T0058
 owner: "@claude"
+session: claude-20261209-b684f0
 needs: []
 branch: task/T0058-make-tooltips-never-cause-a-horizontal-scroll-bar
 worktree: .plan/work/T0058-make-tooltips-never-cause-a-horizontal-scroll-bar
