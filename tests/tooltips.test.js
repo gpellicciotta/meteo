@@ -115,6 +115,16 @@ describe("description tooltips", () => {
     expect(tip.textContent).toBe("t:start.btn_config_tooltip");
   });
 
+  it("moves a tooltip that sits under a scroll bar back into the visible width", async () => {
+    Object.defineProperty(document.documentElement, "clientWidth", { value: 305, configurable: true });
+    Object.defineProperty(document.documentElement, "clientHeight", { value: 600, configurable: true });
+    const tip = descriptionOf("btn-config");
+    tip.getBoundingClientRect = () => ({ left: 300, right: 360, top: 10, bottom: 30, width: 60, height: 20 });
+    document.getElementById("btn-config").focus();
+    await new Promise((resolve) => setTimeout(resolve));
+    expect(tip.style.left).toBe("241px");
+  });
+
   it("creates the tooltips once", () => {
     const count = document.querySelectorAll(".tooltip").length;
     tooltips.initTooltips();

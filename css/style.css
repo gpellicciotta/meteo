@@ -566,6 +566,13 @@ input[type="text"]:focus {
   vertical-align: text-bottom;
 }
 
+/* Shared tooltips never scroll: a popover is `overflow: auto` by default, and a name longer than the tooltip's maximum
+   width, such as the About button's, would show a classic horizontal scroll bar instead of wrapping. */
+.tooltip[role="tooltip"] {
+  overflow: visible;
+  white-space: normal;
+}
+
 /* Hover explanation of a sample section, for mouse pointers. */
 .guide-tip {
   position: absolute;
@@ -595,7 +602,8 @@ input[type="text"]:focus {
 }
 
 .guide-tip .guide-icons {
-  grid-template-columns: repeat(2, max-content);
+  /* Columns shrink below their content in a narrow sample, so the names wrap instead of overflowing the tip. */
+  grid-template-columns: repeat(2, minmax(0, max-content));
   gap: 4px 10px;
   margin-top: 6px;
 }

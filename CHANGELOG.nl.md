@@ -15,6 +15,9 @@ Een beknopt overzicht van alle wijzigingen, per versie van dit project.
 ## v1.4.1-pre
 - FrontEnd: Het platte blauwe favicon in `assets/favicon.svg` en `favicon.ico` is vervangen door het blauwe dimensionale meteo-pictogram uit support.webapp, zodat elk app-pictogram nu die variant gebruikt, en [sw.js](sw.js) is opnieuw gegenereerd.
 - FrontEnd: De voorspellingskaart beslaat nu de hele hoofdkolom in plaats van 640 px, en de uurbalken groeien mee tot de hoogte tussen de intro en de actiebalk, nooit lager dan voorheen en zonder extra schuifbalk.
+- FrontEnd: Elke tooltip blijft naast klassieke schuifbalken binnen het zichtbare venster, waar de tooltip Sluiten op schermen van 320 en 390 px onder de schuifbalk schoof, doordat [js/tooltips.js](js/tooltips.js) hem beperkt tot de breedte zonder schuifbalk.
+- FrontEnd: De tooltip van de knop Over toont met klassieke schuifbalken geen eigen horizontale schuifbalk meer, doordat lange tooltipnamen afbreken en een tooltip nooit scrolt, en de twee pictogramkolommen van de Weerbeeld-tip in de gids krimpen mee, zodat de namen op smalle schermen afbreken.
+- DevEx: [tests/tooltip-browser.mjs](tests/tooltip-browser.mjs) is toegevoegd; die toont klassieke schuifbalken en controleert in het Engels en Nederlands op 320, 390, 768 en 1280 px dat de tooltip van elke knop en van het voorbeeld in de Over-gids nooit een horizontale schuifbalk op de pagina of in de tooltip geeft, nooit overloopt en nooit buiten het venster valt.
 
 ## v1.4.0 [released: 2026-12-08]
 - FrontEnd: De knop Opslaan in Instellingen staat nu aan de rechterkant van de actiebalk.

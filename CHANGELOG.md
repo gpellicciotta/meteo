@@ -16,6 +16,9 @@ A summarized overview of all changes, per version of this project.
 ## v1.4.1-pre
 - FrontEnd: Replaced the flat blue favicon in `assets/favicon.svg` and `favicon.ico` with the blue-dimensional meteo icon from support.webapp, so every app icon now uses that variant, and regenerated [sw.js](sw.js).
 - FrontEnd: Let the forecast card span the whole main column instead of 640 px, and let the hourly bars grow to the height left between the intro and the action bar, never below their old height and without adding a scroll bar.
+- FrontEnd: Kept every tooltip inside the visible viewport beside classic scroll bars, where the Close tooltip on 320 and 390 px screens slid under the scroll bar, by clamping it to the width without the scroll bar in [js/tooltips.js](js/tooltips.js).
+- FrontEnd: Stopped the About button tooltip from showing its own horizontal scroll bar with classic scroll bars, by letting long tooltip names wrap and by never letting a tooltip scroll, and let the two icon columns of the guide Sky tip shrink so its names wrap on narrow screens.
+- DevEx: Added [tests/tooltip-browser.mjs](tests/tooltip-browser.mjs), which shows classic scroll bars and checks in English and Dutch at 320, 390, 768, and 1280 px that hovering or focusing each tooltip trigger and the About guide sample never adds a horizontal scroll bar to the page or a tooltip, never overflows a tooltip, and never leaves the viewport.
 
 ## v1.4.0 [released: 2026-12-08]
 - FrontEnd: Moved the Save button in Settings to the right edge of the action bar.

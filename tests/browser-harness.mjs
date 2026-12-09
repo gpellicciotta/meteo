@@ -60,10 +60,11 @@ export function startStaticServer(root = ROOT) {
  * Launch Chrome and collect every console error, page error and failed request.
  *
  * @param {object} [contextOptions] - Extra Playwright browser context options.
+ * @param {object} [launchOptions] - Extra Playwright launch options, such as `ignoreDefaultArgs` to show scroll bars.
  * @returns {Promise<{browser: object, context: object, page: object, problems: string[]}>} Browser handles.
  */
-export async function launchBrowser(contextOptions = {}) {
-  const browser = await chromium.launch({ channel: "chrome" });
+export async function launchBrowser(contextOptions = {}, launchOptions = {}) {
+  const browser = await chromium.launch({ channel: "chrome", ...launchOptions });
   const context = await browser.newContext({ serviceWorkers: "block", ...contextOptions });
   const page = await context.newPage();
   const problems = [];

@@ -6,8 +6,43 @@ const DESCRIBED = "[data-i18n-tooltip], [data-runtime-tooltip]";
 /** Buttons whose tooltip would only repeat their name, so it shows the name and describes nothing. */
 const NAMED = "[data-label-tooltip]";
 
+/** Smallest distance between a tooltip and the edge of the visible viewport, in pixels. */
+const EDGE_GAP = 4;
+
 const controllers = new Map();
 let labels = null;
+
+/**
+ * Keep a tooltip inside the visible viewport, which excludes the space of classic scroll bars.
+ *
+ * The shared tooltip code clamps against window.innerWidth, which includes the scroll bar, so beside a scroll bar a
+ * tooltip near the right edge would sit under it. This clamps again after every placement it makes.
+ *
+ * @param {HTMLElement} element - Tooltip element that the shared code places with fixed positioning.
+ * @returns {void}
+ */
+function keepInView(element) {
+  const root = document.documentElement;
+  const fit = () => {
+    if (element.hidden || !element.style.left) {
+      return;
+    }
+    const box = element.getBoundingClientRect();
+    // A tooltip without a layout box has nothing to clamp, and writing would only trigger this observer again.
+    if (box.width === 0 || box.height === 0) {
+      return;
+    }
+    const left = Math.max(EDGE_GAP, Math.min(box.left, root.clientWidth - box.width - EDGE_GAP));
+    const top = Math.max(EDGE_GAP, Math.min(box.top, root.clientHeight - box.height - EDGE_GAP));
+    if (Math.abs(left - box.left) > 0.5 && element.style.left !== `${left}px`) {
+      element.style.left = `${left}px`;
+    }
+    if (Math.abs(top - box.top) > 0.5 && element.style.top !== `${top}px`) {
+      element.style.top = `${top}px`;
+    }
+  };
+  new MutationObserver(fit).observe(element, { attributes: true, attributeFilter: ["style"] });
+}
 
 /**
  * Attach the tooltips of the top bar and action bar buttons.
@@ -23,9 +58,12 @@ export function initTooltips() {
     return;
   }
   for (const trigger of document.querySelectorAll(DESCRIBED)) {
-    controllers.set(trigger, createTooltip(document, { trigger, text: "" }));
+    const controller = createTooltip(document, { trigger, text: "" });
+    keepInView(controller.element);
+    controllers.set(trigger, controller);
   }
   labels = attachLabelTooltips(document, { selector: NAMED });
+  keepInView(labels.element);
   // A screen change or an install hides a button whose hovered tooltip would otherwise stay open and catch Escape.
   new MutationObserver((records) => {
     if (records.some((record) => !record.target.classList?.contains("tooltip"))) {
