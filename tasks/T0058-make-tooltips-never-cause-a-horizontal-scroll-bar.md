@@ -25,13 +25,13 @@ completion-commit: 6e140a2b63f0bbaae6b24e32038d98daa8e98890
 # T0058: Make tooltips never cause a horizontal scroll bar
 
 ## Goals
-Reproduce and prevent horizontal scroll bars caused by tooltips, with classic scroll bars shown.
-Playwright hides them by default, so launch Chrome with ignoreDefaultArgs ["--hide-scrollbars"].
-Cover the button tooltips (label and described), the forecast, and the About guide tip, in English and Dutch.
-Test at 320, 390, 768, and 1280 px wide, by mouse hover and keyboard focus.
-Assert documentElement.scrollWidth stays within clientWidth and each open tooltip sits inside the viewport.
-An earlier probe found no overflow without scroll bars; if the test still finds none, keep it as a guard and report that.
+Never show a scroll bar on a tooltip box or on the page because of a tooltip.
+The user saw the Dutch About button tooltip, "Over deze app (versie, release notes & bronnen)", with its own horizontal scroll bar in Edge; a refresh removed it.
+Probes found none in Chrome, so test with classic scroll bars (launch with ignoreDefaultArgs ["--hide-scrollbars"]) and a stale service worker cache.
+Cover every button tooltip and the About guide tip, in English and Dutch, at 320, 390, 768, and 1280 px, by hover and focus.
+Assert each open tooltip has scrollWidth within clientWidth, sits inside the viewport, and the page does not overflow.
 Fix in app code only; never edit vendor/design.
+If nothing reproduces, keep the test as a guard and report that.
 Completion check: python scripts/devops.py check and node tests/forecast-browser.mjs
 
 ## Task Execution Steps
