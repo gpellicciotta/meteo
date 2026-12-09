@@ -12,8 +12,11 @@ review: agent
 preview: none
 protocol: standard
 usage:
-  worker: {turns: 2, duration_s: 1816.7, input: 10, output: 1242, cache_read: 393319, cache_write: 6928}
+  worker: {turns: 3, duration_s: 2963.3, input: 78, output: 13226, cache_read: 5326049, cache_write: 39436}
 work_duration: 1846.6
+review_status: pending
+review_round: 1
+review_requested_at: "2026-12-09T08:01:20Z"
 ---
 # T0058: Make tooltips never cause a horizontal scroll bar
 
@@ -67,4 +70,7 @@ Completion check: python scripts/devops.py check and node tests/forecast-browser
   - Files touched: 7.
   - Lines touched: 270.
   - Reopenings: 0.
+
+- [2026-12-09] **[Review]**
+  Round 1 requested (mode: agent).
 
