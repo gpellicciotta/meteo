@@ -11,6 +11,11 @@ ended_at: —
 review: agent
 preview: none
 protocol: standard
+usage:
+  worker: {turns: 1, duration_s: 190.1, input: 38, output: 7849, cache_read: 1158102, cache_write: 43973}
+review_status: pending
+review_round: 1
+review_requested_at: "2026-12-09T07:09:09Z"
 ---
 # T0060: Use the blue-dimensional meteo icons from support.webapp for the favicon files
 
@@ -50,4 +55,7 @@ Completion check: python scripts/devops.py check
 
 - [2026-12-09] **[Doc]**
   Added v1.4.1-pre entries to CHANGELOG.md and CHANGELOG.nl.md.
+
+- [2026-12-09] **[Review]**
+  Round 1 requested (mode: agent).
 
