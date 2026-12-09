@@ -1,11 +1,11 @@
 ---
 id: T0058
-owner: ~
+owner: "@claude"
 needs: []
-branch: —
-worktree: —
-status: ready
-started_at: —
+branch: task/T0058-make-tooltips-never-cause-a-horizontal-scroll-bar
+worktree: .plan/work/T0058-make-tooltips-never-cause-a-horizontal-scroll-bar
+status: active
+started_at: "2026-12-09T07:11:05Z"
 ended_at: —
 review: agent
 preview: none
