@@ -1,6 +1,7 @@
 ---
 id: T0059
 owner: "@claude"
+session: claude-20261209-a1b3fc
 needs: []
 branch: task/T0059-let-the-forecast-card-expand-to-use-all
 worktree: .plan/work/T0059-let-the-forecast-card-expand-to-use-all
@@ -23,15 +24,44 @@ Check 320, 390, 768, 1280, and 1920 px wide, in light and dark.
 Completion check: python scripts/devops.py check and node tests/forecast-browser.mjs
 
 ## Task Execution Steps
-- [ ] **[Read]**      Read the forecast and start-content CSS, the forecast view markup, and the existing forecast browser checks.
-- [ ] **[Decide]**    Decide the width cap for ultra-wide screens and how the chart height grows; log the decision.
-- [ ] **[Implement]** Author browser checks: card width and chart height fill the available room at each size, no new scroll bars.
-- [ ] **[Verify]**    Run the new checks and record that they fail before the change.
-- [ ] **[Implement]** Change the CSS so the card and chart use the available width and height.
-- [ ] **[Verify]**    Run python scripts/devops.py check and the forecast browser suite; capture screenshots at each size.
-- [ ] **[Doc]**       Update CHANGELOG.md, CHANGELOG.nl.md, and the visual style guide if it describes the card.
+- [x] **[Read]**      Read the forecast and start-content CSS, the forecast view markup, and the existing forecast browser checks.
+- [x] **[Decide]**    Decide the width cap for ultra-wide screens and how the chart height grows; log the decision.
+- [x] **[Implement]** Author browser checks: card width and chart height fill the available room at each size, no new scroll bars.
+- [x] **[Verify]**    Run the new checks and record that they fail before the change.
+- [x] **[Implement]** Change the CSS so the card and chart use the available width and height.
+- [x] **[Verify]**    Run python scripts/devops.py check and the forecast browser suite; capture screenshots at each size.
+- [x] **[Doc]**       Update CHANGELOG.md, CHANGELOG.nl.md, and the visual style guide if it describes the card.
 - [ ] **[Review]**    Obtain review approval of the finished work before completion.
 
 ## Execution Log
 - [2026-12-09] **[Doc]**
   Companion task file scaffolded at task creation.
+
+- [2026-12-09] **[Decided]**
+  Kept the shell's 55 rem main column as the width cap, since About, Settings, and shell tests pin it; removed the 640 px and 580 px caps. Bar tracks flex to the free height.
+
+- [2026-12-09] **[Verify]**
+  Scenario 19 failed before the CSS change and passes after; devops check and the forecast browser suite exit 0.
+  - Proof and screenshots in companion directory.
+
+- [2026-12-09] **[Doc]**
+  Updated CHANGELOG.md, CHANGELOG.nl.md, and the visual style guide.
+
+- [2026-12-09] **[Read]**
+  Read forecast CSS, start markup, vendored shell widths, and the forecast browser suite; the card sat under a 640 px cap and a 580 px screen cap.
+
+- [2026-12-09] **[Implement]**
+  Added browser scenario 19 measuring card width, bar height, and scroll bars at 320, 390, 768, 1280, and 1920 px in light and dark.
+
+- [2026-12-09] **[Verify]**
+  Scenario 19 failed on the unchanged CSS at 768 px and up, with the card 580 px wide and 115 to 255 px unused.
+
+- [2026-12-09] **[Implement]**
+  Removed both width caps and made the forecast, card, and chart flex, so bar tracks absorb free height above their old minimum.
+
+- [2026-12-09] **[Verify]**
+  Recorded task outcomes.
+  - Files touched: 3.
+  - Lines touched: 150.
+  - Reopenings: 0.
+
