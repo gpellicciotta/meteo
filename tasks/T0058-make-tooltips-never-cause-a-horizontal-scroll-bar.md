@@ -5,20 +5,22 @@ session: claude-20261209-b684f0
 needs: []
 branch: task/T0058-make-tooltips-never-cause-a-horizontal-scroll-bar
 worktree: .plan/work/T0058-make-tooltips-never-cause-a-horizontal-scroll-bar
-status: active
+status: completed
 started_at: "2026-12-09T07:11:05Z"
-ended_at: —
+ended_at: "2026-12-09T08:20:09Z"
 review: agent
 preview: none
 protocol: standard
 usage:
   worker: {turns: 4, duration_s: 3440.9, input: 106, output: 22278, cache_read: 7663188, cache_write: 60000}
-  review: {turns: 1, duration_s: 392.6, input: 157506, output: 26051, cache_read: 2746732}
-work_duration: 3412.1
-review_status: pending
+  review: {turns: 2, duration_s: 621.2, input: 227854, output: 30976, cache_read: 3184235}
+work_duration: 4144.3
+review_status: approved
 review_round: 2
 review_requested_at: "2026-12-09T08:16:16Z"
-review_session: antigravity-20261209-2445b8
+review_session: antigravity-20261209-b471b3
+reviewed_by: "@gemini"
+completion-commit: 6e140a2b63f0bbaae6b24e32038d98daa8e98890
 ---
 # T0058: Make tooltips never cause a horizontal scroll bar
 
@@ -39,7 +41,7 @@ Completion check: python scripts/devops.py check and node tests/forecast-browser
 - [x] **[Implement]** Fix any overflow or off-screen tooltip in app code, or document that none reproduces.
 - [x] **[Verify]**    Run python scripts/devops.py check and the forecast browser suite.
 - [x] **[Doc]**       Update CHANGELOG.md and CHANGELOG.nl.md.
-- [ ] **[Review]**    Obtain review approval of the finished work before completion.
+- [x] **[Review]**    Obtain review approval of the finished work before completion.
 
 ## Execution Log
 - [2026-12-09] **[Doc]**
@@ -93,4 +95,11 @@ Completion check: python scripts/devops.py check and node tests/forecast-browser
 
 - [2026-12-09] **[Review]**
   Round 2 requested (mode: agent).
+
+- [2026-12-09] **[Review]**
+  Round 2 approved by @gemini: Approved.
+  - Findings: [review-findings-2.md](T0058-make-tooltips-never-cause-a-horizontal-scroll-bar/review-findings-2.md).
+
+- [2026-12-09] **[Complete]**
+  Task completed successfully.
 
