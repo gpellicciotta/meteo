@@ -56,6 +56,10 @@ The look's labels pass AA on every fill: the dark labels on yellow in both theme
 Links and focus rings pass on every shared ground, and the rain colors pass on the page and the cards.
 
 ## Component gaps
+- **[Decided]** The forecast card spans the whole main column and ends on the bottom of the column, which the shell caps at `--width-narrow` (55 rem).
+- The hourly bar tracks take the height left below the search row, never below 120 px, or 100 px under 480 px wide.
+- The page keeps its scroll behavior: the card only fills room the window already has.
+
 The search and Save buttons, the close and meta icon buttons, and the place choices use the shared `button` and `icon-button` components, with no local look.
 Keyboard focus uses the shared `--focus-glow`, a 2 px `--color-focus` contour with a soft halo:
 - The buttons use the shared components, which draw their own focus glow.

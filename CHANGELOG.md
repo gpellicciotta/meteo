@@ -14,6 +14,7 @@ A summarized overview of all changes, per version of this project.
 ---
 
 ## v1.4.1-pre
+- FrontEnd: Let the forecast card span the whole main column instead of 640 px, and let the hourly bars grow to the height left between the intro and the action bar, never below their old height and without adding a scroll bar.
 
 ## v1.4.0 [released: 2026-12-08]
 - FrontEnd: Moved the Save button in Settings to the right edge of the action bar.

@@ -1612,5 +1612,112 @@ function measureStartLayout(page) {
   }
 }
 
+/**
+ * Measure how the forecast card fills the main column of the start screen.
+ *
+ * @param {object} page - Playwright page showing a forecast.
+ * @returns {Promise<object>} Content box of the main column, card box, bar track heights, and page overflow in pixels.
+ */
+function measureCardFill(page) {
+  return page.evaluate(() => {
+    const main = document.getElementById("main");
+    const mainBox = main.getBoundingClientRect();
+    const style = getComputedStyle(main);
+    const card = document.querySelector("#forecast .forecast-card").getBoundingClientRect();
+    const forecast = document.getElementById("forecast").getBoundingClientRect();
+    const tracks = [...document.querySelectorAll("#forecast-chart .forecast-bar-track")].map((track) => track.getBoundingClientRect().height);
+    const root = document.documentElement;
+    return {
+      contentLeft: mainBox.left + parseFloat(style.paddingLeft),
+      contentRight: mainBox.right - parseFloat(style.paddingRight),
+      contentBottom: mainBox.bottom - parseFloat(style.paddingBottom),
+      cardLeft: card.left,
+      cardRight: card.right,
+      forecastBottom: forecast.bottom,
+      trackMin: Math.min(...tracks),
+      trackMax: Math.max(...tracks),
+      overflowY: root.scrollHeight - innerHeight,
+      overflowX: root.scrollWidth - innerWidth,
+    };
+  });
+}
+
+// Scenario 19: the forecast card uses the width of the main column and the chart grows to the height left over.
+{
+  const { browser, context, page, problems } = await launchBrowser({ viewport: { width: 1280, height: 800 } });
+  try {
+    await mockOpenMeteo(context);
+    await page.clock.install({ time: MOCK_NOW });
+    check((await page.goto(`${server.url}?lang=en&location=Brussel`, { waitUntil: "networkidle" })).status() === 200,
+      "card fill scenario receives HTTP 200");
+    await page.waitForSelector("#forecast:not(.hidden)");
+    await page.evaluate(() => document.fonts.ready);
+    await page.addStyleTag({ content: "*, *::before, *::after { transition: none !important; animation: none !important; }" });
+    // Before the change the page fit the window without a scroll bar at all five sizes, so none may gain one.
+    const fitting = new Set(["320x568", "390x844", "768x1024", "1280x800", "1920x1080"]);
+    const failures = [];
+    for (const [width, height] of [[320, 568], [390, 844], [768, 1024], [1280, 800], [1920, 1080]]) {
+      if (page.viewportSize().width !== width || page.viewportSize().height !== height) {
+        await resizeViewport(page, width, height);
+      }
+      await settleLayout(page, width, height);
+      for (const scheme of ["light", "dark"]) {
+        await page.emulateMedia({ colorScheme: scheme, reducedMotion: "reduce" });
+        const size = `${width}x${height}/${scheme}`;
+        const fill = await measureCardFill(page);
+        const minTrack = width < 480 ? 100 : 120;
+        if (Math.abs(fill.cardLeft - fill.contentLeft) > 1 || Math.abs(fill.cardRight - fill.contentRight) > 1) {
+          failures.push(`${size}: the card spans ${fill.cardLeft.toFixed(1)}-${fill.cardRight.toFixed(1)}px, not the column ${fill.contentLeft.toFixed(1)}-${fill.contentRight.toFixed(1)}px`);
+        }
+        if (fill.trackMin < minTrack - 0.5) {
+          failures.push(`${size}: the bars shrank to ${fill.trackMin.toFixed(1)}px, below ${minTrack}px`);
+        }
+        if (fill.overflowX > 0) {
+          failures.push(`${size}: the page gained a horizontal scroll bar (${fill.overflowX}px)`);
+        }
+        if (fitting.has(`${width}x${height}`)) {
+          if (fill.overflowY > 0) {
+            failures.push(`${size}: the page gained a vertical scroll bar (${fill.overflowY}px)`);
+          }
+          if (Math.abs(fill.contentBottom - fill.forecastBottom) > 1) {
+            failures.push(`${size}: the forecast ends ${(fill.contentBottom - fill.forecastBottom).toFixed(1)}px above the bottom of the column`);
+          }
+          if (fill.trackMax - fill.trackMin > 0.5) {
+            failures.push(`${size}: the bars differ in height (${fill.trackMin.toFixed(1)}-${fill.trackMax.toFixed(1)}px)`);
+          }
+        }
+        // Before the change these windows left 115 to 255px unused below the card.
+        if (width >= 390 && height >= 800 && fill.trackMin < minTrack + 100) {
+          failures.push(`${size}: the bars stay at ${fill.trackMin.toFixed(1)}px although the window has room`);
+        }
+        if (process.env.SCREENSHOT_DIR) {
+          mkdirSync(process.env.SCREENSHOT_DIR, { recursive: true });
+          await page.screenshot({ path: join(process.env.SCREENSHOT_DIR, `card-fill-${width}-${scheme}.png`), fullPage: true });
+        }
+        if (process.env.CARD_FILL_LOG) {
+          console.log(`${size} ${JSON.stringify(fill)}`);
+        }
+      }
+    }
+    check(failures.length === 0, `the card fills the column width and the chart the free height at 5 sizes in light and dark${failures.length ? `:\n${failures.join("\n")}` : ""}`);
+
+    // The focusable region, summary and place line stay, and the short-screen rules still hide the sky and wind rows.
+    await resizeViewport(page, 1280, 700);
+    await settleLayout(page, 1280, 700);
+    check(await page.$eval("#forecast", (node) => node.getAttribute("role") === "region" && node.tabIndex === 0),
+      "the forecast stays a focusable region while it fills the window");
+    check(await page.evaluate(() => [...document.querySelectorAll("#forecast-chart .forecast-sky, #forecast-chart .forecast-wind")]
+      .every((row) => getComputedStyle(row).display === "none")), "the sky and wind rows stay hidden on a short window");
+    check(problems.length === 0, `no card fill console, page or network errors${problems.length ? `:\n${problems.join("\n")}` : ""}`);
+  }
+  catch (err) {
+    failed = true;
+    console.error(err.message);
+  }
+  finally {
+    await browser.close();
+  }
+}
+
 await server.close();
 process.exit(failed ? 1 : 0);

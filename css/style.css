@@ -281,8 +281,7 @@ input[type="text"]:focus {
   display: flex;
   flex-direction: column;
   width: 100%;
-  max-width: 640px;
-  margin: 16px auto 0;
+  margin: 16px 0 0;
   /* The region takes keyboard focus, so the shared focus glow follows a rounded box. */
   border-radius: var(--radius);
 }
@@ -292,6 +291,28 @@ input[type="text"]:focus {
   background: var(--color-card-subtle);
   border: 1px solid var(--color-card-border);
   border-radius: var(--radius);
+}
+
+/* The shown forecast takes the width of the main column and all the height left below the search row.
+   The hourly bars absorb that height; their tracks never drop below the size they had as a fixed box. */
+#forecast {
+  flex: 1 1 auto;
+}
+
+#forecast .forecast-card {
+  display: flex;
+  flex-direction: column;
+  flex: 1 1 auto;
+}
+
+#forecast .forecast-chart {
+  flex: 1 1 auto;
+}
+
+#forecast .forecast-bar-track {
+  flex: 1 1 auto;
+  height: auto;
+  min-height: 120px;
 }
 
 .forecast-meta {
@@ -451,6 +472,11 @@ input[type="text"]:focus {
 
   .forecast-bar-track {
     height: 100px;
+  }
+
+  #forecast .forecast-bar-track {
+    height: auto;
+    min-height: 100px;
   }
 
   .forecast-amount,
@@ -762,15 +788,6 @@ input[type="text"]:focus {
 
   .config-section {
     padding: 20px;
-  }
-}
-
-/* Desktop Breakpoint (>= 768px): the start screen keeps its narrower column inside the shell's. */
-@media (min-width: 768px) {
-  #screen-start {
-    width: 100%;
-    max-width: 580px;
-    margin: 0 auto;
   }
 }
 

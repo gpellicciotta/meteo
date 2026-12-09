@@ -13,6 +13,7 @@ Een beknopt overzicht van alle wijzigingen, per versie van dit project.
 ---
 
 ## v1.4.1-pre
+- FrontEnd: De voorspellingskaart beslaat nu de hele hoofdkolom in plaats van 640 px, en de uurbalken groeien mee tot de hoogte tussen de intro en de actiebalk, nooit lager dan voorheen en zonder extra schuifbalk.
 
 ## v1.4.0 [released: 2026-12-08]
 - FrontEnd: De knop Opslaan in Instellingen staat nu aan de rechterkant van de actiebalk.
