@@ -107,6 +107,30 @@ describe("shared hexagon icon set", () => {
     expect(svg).toContain("<title>meteo</title>");
   });
 
+  it("uses the blue-dimensional SVG with its gradients as the favicon", () => {
+    const svg = read("assets/favicon.svg");
+    expect(svg.match(/<linearGradient\b/g) ?? []).toHaveLength(2);
+    expect(svg).toMatch(/<polygon [^>]*fill="url\(#gblue-dimensional0\)"/);
+    expect(svg).toContain("<feDropShadow");
+    expect(svg).not.toContain("blue-flat");
+  });
+
+  it("starts favicon.ico with the ICO header", () => {
+    const bytes = readFileSync(join(ROOT, "favicon.ico"));
+    expect(bytes.readUInt16LE(0)).toBe(0);
+    expect(bytes.readUInt16LE(2)).toBe(1);
+    expect(bytes.readUInt16LE(4)).toBeGreaterThan(0);
+  });
+
+  it("names blue-dimensional for every icon in the README, and blue-flat for none", () => {
+    const readme = read("README.md");
+    const section = readme.slice(readme.indexOf("### App Icons")).split(/\n### |\n## /)[0];
+    expect(section).toMatch(/blue-dimensional`[^\n]*assets\/favicon\.svg/);
+    expect(section).toMatch(/blue-dimensional`[^\n]*favicon\.ico/);
+    expect(section).toMatch(/blue-dimensional`[^\n]*assets\/icons/);
+    expect(section).not.toContain("blue-flat");
+  });
+
   it("has retired the icon generation script", () => {
     expect(existsSync(join(ROOT, "scripts", "generate-pwa-icons.py"))).toBe(false);
   });

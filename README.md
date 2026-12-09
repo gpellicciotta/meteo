@@ -108,8 +108,7 @@ python scripts/devops.py sw
 
 ### App Icons
 The icons are the `meteo` hexagon set of the [app icons spec](https://github.com/gpellicciotta/support.webapp/blob/main/docs/specs/app-icons.md), copied once from support.webapp `src/img/app-icons/` at tag v0.6.0, since releases leave them out.
-- `blue-flat`: [assets/favicon.svg](assets/favicon.svg) and [favicon.ico](favicon.ico).
-- `blue-dimensional`: the apple touch icon and the manifest icons in [assets/icons](assets/icons).
+- `blue-dimensional`: [assets/favicon.svg](assets/favicon.svg), [favicon.ico](favicon.ico), the apple touch icon, and the manifest icons in [assets/icons](assets/icons).
 
 Regenerate them in support.webapp, then copy the files again and regenerate the service worker.
 
