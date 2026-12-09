@@ -11,6 +11,11 @@ ended_at: —
 review: agent
 preview: none
 protocol: standard
+usage:
+  worker: {turns: 1, duration_s: 776.1, input: 70, output: 21366, cache_read: 3751013, cache_write: 146457}
+review_status: pending
+review_round: 1
+review_requested_at: "2026-12-09T07:01:52Z"
 ---
 # T0059: Let the forecast card expand to use all available width and height
 
@@ -64,4 +69,7 @@ Completion check: python scripts/devops.py check and node tests/forecast-browser
   - Files touched: 3.
   - Lines touched: 150.
   - Reopenings: 0.
+
+- [2026-12-09] **[Review]**
+  Round 1 requested (mode: agent).
 
