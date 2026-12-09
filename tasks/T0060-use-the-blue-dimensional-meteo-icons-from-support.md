@@ -1,11 +1,11 @@
 ---
 id: T0060
-owner: ~
+owner: "@claude"
 needs: []
-branch: —
-worktree: —
-status: ready
-started_at: —
+branch: task/T0060-use-the-blue-dimensional-meteo-icons-from-support
+worktree: .plan/work/T0060-use-the-blue-dimensional-meteo-icons-from-support
+status: active
+started_at: "2026-12-09T07:05:53Z"
 ended_at: —
 review: agent
 preview: none
