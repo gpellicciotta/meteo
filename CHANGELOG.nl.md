@@ -12,6 +12,8 @@ Een beknopt overzicht van alle wijzigingen, per versie van dit project.
 
 ---
 
+## v1.5.1-pre
+
 ## v1.5.0 [released: 2026-12-09]
 - FrontEnd: Het platte blauwe favicon in `assets/favicon.svg` en `favicon.ico` is vervangen door het blauwe dimensionale meteo-pictogram uit support.webapp, zodat elk app-pictogram nu die variant gebruikt, en [sw.js](sw.js) is opnieuw gegenereerd.
 - FrontEnd: De voorspellingskaart beslaat nu de hele hoofdkolom in plaats van 640 px, en de uurbalken groeien mee tot de hoogte tussen de intro en de actiebalk, nooit lager dan voorheen en zonder extra schuifbalk.
