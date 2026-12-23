@@ -14,6 +14,7 @@ A summarized overview of all changes, per version of this project.
 ---
 
 ## v1.5.1-pre
+- Docs: Adopted the shared MIT license text and listed third-party components in [THIRD-PARTY-NOTICES.md](THIRD-PARTY-NOTICES.md).
 
 ## v1.5.0 [released: 2026-12-09]
 - FrontEnd: Replaced the flat blue favicon in `assets/favicon.svg` and `favicon.ico` with the blue-dimensional meteo icon from support.webapp, so every app icon now uses that variant, and regenerated [sw.js](sw.js).

@@ -13,6 +13,7 @@ Een beknopt overzicht van alle wijzigingen, per versie van dit project.
 ---
 
 ## v1.5.1-pre
+- Docs: De gedeelde MIT-licentietekst is overgenomen en componenten van derden staan nu in [THIRD-PARTY-NOTICES.md](THIRD-PARTY-NOTICES.md).
 
 ## v1.5.0 [released: 2026-12-09]
 - FrontEnd: Het platte blauwe favicon in `assets/favicon.svg` en `favicon.ico` is vervangen door het blauwe dimensionale meteo-pictogram uit support.webapp, zodat elk app-pictogram nu die variant gebruikt, en [sw.js](sw.js) is opnieuw gegenereerd.

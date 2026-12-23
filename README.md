@@ -146,4 +146,4 @@ node tests/switch-proof.mjs --compare {{dir}}/before/styles.json {{dir}}/after/s
 ```
 
 ## License
-[MIT](LICENSE.md)
+[MIT License](LICENSE.md); third-party components are listed in [THIRD-PARTY-NOTICES.md](THIRD-PARTY-NOTICES.md).
